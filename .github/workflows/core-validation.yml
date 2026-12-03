@@ -65,3 +65,24 @@ jobs:
 
       - name: Run Phoenix adapter tests
         run: mix test
+
+  django:
+    name: Django adapter integration tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/django
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Django adapter
+        run: python -m pip install -e .
+
+      - name: Run Django adapter tests
+        run: python -m unittest discover -s tests -v

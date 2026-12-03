@@ -8,7 +8,7 @@ Its purpose is to make composition coherent without making product teams wait fo
 
 ## The model
 
-```text
+\`\`\`text
 Noctilux
 ├── Visual constraints   → tokens and themes
 ├── Proven paths         → opt-in UI recipes
@@ -16,7 +16,7 @@ Noctilux
 └── Composition rules    → code-first guidance for people and AI agents
              ↓
      Product-owned interfaces and workflows
-```
+\`\`\`
 
 | Layer | What it provides | What remains outside |
 |---|---|---|
@@ -28,7 +28,7 @@ Noctilux
 
 ## Repository map
 
-```text
+\`\`\`text
 noctilux/
 ├── docs/                         # Architecture, contracts and adoption guidance
 ├── examples/                     # Runnable/reference integrations
@@ -46,10 +46,11 @@ noctilux/
 │   │   │   └── contracts/           # Contrato estructurado para agentes y validación
 │   │   ├── scripts/
 │   │   └── dist/                 # Generated output; never edit manually
+│   ├── django/                   # Python / Django template integration
 │   ├── phoenix/                  # Phoenix / LiveView integration
 │   └── react/                    # React adapter
 └── README.md
-```
+\`\`\`
 
 ## Start here
 
@@ -63,16 +64,18 @@ noctilux/
 
 ## Development
 
-From `packages/core`:
+From \`packages/core\`:
 
-```sh
+\`\`\`sh
 npm install
 npm run lint
 npm test
 npm run build
-```
+\`\`\`
 
-The base stylesheet is `src/css/noctilux.css`. Optional recipes and themes are emitted separately under `dist/patterns/` and `dist/themes/`. Generated files in `dist/` are outputs, not sources of truth.
+The base stylesheet is \`src/css/noctilux.css\`. Optional recipes and themes are emitted separately under \`dist/patterns/\` and \`dist/themes/\`. Generated files in \`dist/\` are outputs, not sources of truth.
+
+For the Django adapter, see [packages/django/README.md](packages/django/README.md). Its integration tests run independently in CI with Python and Django.
 
 ## Contribution principles
 
@@ -83,4 +86,3 @@ The base stylesheet is `src/css/noctilux.css`. Optional recipes and themes are e
 - Promote a recipe only after evidence of reuse across products.
 - Treat accessibility, responsive behavior and failure states as part of the solution.
 - Never edit generated output directly; rebuild it from source.
-

@@ -2,40 +2,57 @@
 
 Noctilux aporta restricciones visuales, comportamiento reutilizable y recipes opcionales. La aplicación consumidora conserva la composición final y toda la lógica de dominio.
 
-Base de integración: (1) cargar `noctilux.css`, (2) poner `class="nx-root"` en `<body>` o contenedor, (3) opcional `Noctilux.observe()` para comportamientos, (4) tema con `data-nx-theme="ember|paper"` en `<html>`. Las recipes son opt-in: cargar `patterns/ui-recipes.css` solo cuando la aplicación adopte una composición correspondiente.
+Base de integración: (1) cargar \`noctilux.css\`, (2) poner \`class="nx-root"\` en \`<body>\` o contenedor, (3) opcional \`Noctilux.observe()\` para comportamientos, (4) tema con \`data-nx-theme="ember|paper"\` en \`<html>\`. Las recipes son opt-in: cargar \`patterns/ui-recipes.css\` solo cuando la aplicación adopte una composición correspondiente.
 
 ## HTML estático / SSR (Rails, Django, Laravel, Jinja, Astro) / htmx
-Usa `dist/noctilux.css` y `dist/noctilux.iife.js` por `<link>`/`<script>`. `observe()` re-monta tras cada swap de htmx o render parcial. Ver `examples/html/index.html`.
+Usa \`dist/noctilux.css\` y \`dist/noctilux.iife.js\` por \`<link>\`/\`<script>\`. \`observe()\` re-monta tras cada swap de htmx o render parcial. Ver \`examples/html/index.html\`.
+
+## Django (Python)
+Noctilux incluye un adaptador Django delgado en \`packages/django\`. Instálalo con \`python -m pip install ./packages/django\`, agrega \`noctilux_django\` a \`INSTALLED_APPS\` y copia el contenido generado de \`packages/core/dist/\` a \`static/noctilux/\` del proyecto (o configura rutas equivalentes).
+
+En la plantilla base:
+
+\`\`\`django
+{% load noctilux %}
+<head>
+  {% noctilux_assets %}
+</head>
+<body class="nx-root">
+  {% block content %}{% endblock %}
+</body>
+\`\`\`
+
+El tag carga el CSS base y el bundle IIFE con las rutas de Django static. Las rutas se pueden cambiar mediante \`NOCTILUX_CSS_PATH\`, \`NOCTILUX_JS_PATH\` y \`NOCTILUX_INCLUDE_JS\`. Las recipes nunca se cargan implícitamente; usar \`{% noctilux_recipe_assets %}\` solo en páginas que las adopten. Ver \`packages/django/README.md\` para instalación, configuración y pruebas.
 
 ## Bundlers (Vite, esbuild, webpack)
-```js
+\`\`\`js
 import "noctilux/css";
 import Noctilux from "noctilux";
 Noctilux.observe();
-```
+\`\`\`
 
 ## React
-`npm i noctilux @noctilux/react` → `import { Button, Badge, Modal, Progress, Toggle } from "@noctilux/react"`. Para limitador/sortable usa los atributos `data-nx-*` y llama `useNoctilux()` una vez en el layout.
+\`npm i noctilux @noctilux/react\` → \`import { Button, Badge, Modal, Progress, Toggle } from "@noctilux/react"\`. Para limitador/sortable usa los atributos \`data-nx-*\` y llama \`useNoctilux()\` una vez en el layout.
 
 ## Vue / Svelte / Solid / Angular
-No necesitan adaptador: son clases CSS. `<button class="nx-btn nx-btn-primary">`. Para eventos: `@nx:reorder="…"` (Vue), `on:nx:reorder` (Svelte), `(nx:reorder)` (Angular). Los componentes de `@noctilux/react` son una referencia de integración, no una plantilla de composición obligatoria.
+No necesitan adaptador: son clases CSS. \`<button class="nx-btn nx-btn-primary">\`. Para eventos: \`@nx:reorder="…"\` (Vue), \`on:nx:reorder\` (Svelte), \`(nx:reorder)\` (Angular). Los componentes de \`@noctilux/react\` son una referencia de integración, no una plantilla de composición obligatoria.
 
 ## Tailwind
-`presets: [require("noctilux/tailwind")]` expone `bg-nx-surface`, `text-nx-accent`, `rounded-nx`, `shadow-nx-glow-md`, etc., apuntando a las mismas variables. Se puede mezclar con las clases `nx-*`; el lint de «zero-utility» aplica solo a proyectos que adopten el contrato completo.
+\`presets: [require("noctilux/tailwind")]\` expone \`bg-nx-surface\`, \`text-nx-accent\`, \`rounded-nx\`, \`shadow-nx-glow-md\`, etc., apuntando a las mismas variables. Se puede mezclar con las clases \`nx-*\`; el lint de «zero-utility» aplica solo a proyectos que adopten el contrato completo.
 
 ## Phoenix LiveView
-`{:noctilux, path: "../noctilux/packages/phoenix"}` + `import Noctilux.Components`. En `app.js`:
-```js
+\`{:noctilux, path: "../noctilux/packages/phoenix"}\` + \`import Noctilux.Components\`. En \`app.js\`:
+\`\`\`js
 import Noctilux from "noctilux"; import {NoctiluxHooks} from "../../deps/noctilux/assets/js/hooks"
 new LiveSocket("/live", Socket, {hooks: {...NoctiluxHooks(Noctilux)}})
-```
-Pon `phx-hook="Noctilux"` en el contenedor raíz de cada vista que use `data-nx-*`.
+\`\`\`
+Pon \`phx-hook="Noctilux"\` en el contenedor raíz de cada vista que use \`data-nx-*\`.
 
 ## UI Recipes
-Importar `dist/patterns/ui-recipes.css` además de `noctilux.css` cuando se adopten las composiciones descritas en `docs/UI_RECIPES.md`. No forma parte del bundle base: cada aplicación decide si una recipe es adecuada y puede adaptarla o componer otra solución.
+Importar \`dist/patterns/ui-recipes.css\` además de \`noctilux.css\` cuando se adopten las composiciones descritas en \`docs/UI_RECIPES.md\`. No forma parte del bundle base: cada aplicación decide si una recipe es adecuada y puede adaptarla o componer otra solución.
 
 ## Iconos
 Noctilux no impone librería. Los componentes aceptan cualquier SVG/elemento en el slot de icono (Lucide, Heroicons, Phosphor, SVG propio).
 
 ## Temas
-`<html data-nx-theme="ember">`. Crear uno: copiar `themes/ember.css`, cambiar los canales `*-rgb` y superficies. `data-nx-noise="off"` en `.nx-root` desactiva la textura.
+\`<html data-nx-theme="ember">\`. Crear uno: copiar \`themes/ember.css\`, cambiar los canales \`*-rgb\` y superficies. \`data-nx-noise="off"\` en \`.nx-root\` desactiva la textura.
