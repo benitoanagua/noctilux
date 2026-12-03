@@ -5,15 +5,21 @@ type Cn = (string | false | null | undefined)[];
 const cx = (...c: Cn) => c.filter(Boolean).join(" ");
 
 /* ── Button ── */
-type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
-  React.AnchorHTMLAttributes<HTMLAnchorElement> & {
-    variant?: "primary" | "secondary" | "ghost" | "danger" | "success" | "warning";
-    size?: "xs" | "sm" | "md" | "lg";
-    full?: boolean;
-  };
-export function Button({ variant = "primary", size = "md", full, className, href, ...rest }: ButtonProps) {
+type ButtonBaseProps = {
+  variant?: "primary" | "secondary" | "ghost" | "danger" | "success" | "warning";
+  size?: "xs" | "sm" | "md" | "lg";
+  full?: boolean;
+};
+type ButtonProps = ButtonBaseProps & (
+  | (React.ButtonHTMLAttributes<HTMLButtonElement> & { href?: never })
+  | (React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string })
+);
+export function Button(props: ButtonProps) {
+  const { variant = "primary", size = "md", full, className, href, ...rest } = props;
   const cls = cx("nx-btn", `nx-btn-${variant}`, size !== "md" && `nx-btn-${size}`, full && "nx-btn-full", className);
-  return href ? <a className={cls} href={href} {...(rest as any)} /> : <button className={cls} {...(rest as any)} />;
+  return href
+    ? <a className={cls} href={href} {...(rest as React.AnchorHTMLAttributes<HTMLAnchorElement>)} />
+    : <button className={cls} {...(rest as React.ButtonHTMLAttributes<HTMLButtonElement>)} />;
 }
 
 /* ── Badge ── */
@@ -25,8 +31,9 @@ export function Badge({ variant = "neutral", size = "md", className, ...rest }: 
 }
 
 /* ── Progress (el valor viaja como variable CSS, no como estilo inline) ── */
-export function Progress({ value, total = 100, variant = "default", glow, className }: { value: number; total?: number; variant?: string; glow?: boolean; className?: string }) {
-  const pct = total ? Math.min(100, Math.round((value / total) * 100)) : 0;
+type ProgressVariant = "default" | "done" | "success" | "sending" | "info" | "failed" | "danger" | "warning";
+export function Progress({ value, total = 100, variant = "default", glow, className }: { value: number; total?: number; variant?: ProgressVariant; glow?: boolean; className?: string }) {
+  const pct = total > 0 ? Math.max(0, Math.min(100, Math.round((value / total) * 100))) : 0;
   return (
     <div className={cx("nx-progress-bg", className)} role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
       <div className={cx("nx-progress-fill", `nx-${variant}`, glow && "nx-glow")} style={{ ["--nx-progress" as any]: `${pct}%` }} />
@@ -35,7 +42,8 @@ export function Progress({ value, total = 100, variant = "default", glow, classN
 }
 
 /* ── StatCard ── */
-export function StatCard({ label, value, icon, tone = "teal" }: { label: string; value: React.ReactNode; icon?: React.ReactNode; tone?: string }) {
+type StatTone = "teal" | "error" | "blue" | "purple" | "sky" | "yellow" | "cyan" | "pink" | "indigo";
+export function StatCard({ label, value, icon, tone = "teal" }: { label: string; value: React.ReactNode; icon?: React.ReactNode; tone?: StatTone }) {
   return (
     <div className={cx("nx-bc-stat-card", `nx-bento-${tone}`)}>
       {icon && <div className="nx-bento-icon">{icon}</div>}
@@ -70,23 +78,57 @@ export function Toggle({ pressed, onChange, variant = "accent", onLabel = "ON", 
   );
 }
 
-/* ── Modal: controlado por React; el cierre con ESC/backdrop lo gestiona el componente ── */
-export function Modal({ open, onClose, size = "md", children }: { open: boolean; onClose: () => void; size?: "xs" | "sm" | "md" | "lg" | "xl"; children: React.ReactNode }) {
+/* ── Modal: nombre accesible, foco contenido, ESC y backdrop ── */
+type ModalA11y =
+  | { label: string; labelledBy?: never }
+  | { label?: never; labelledBy: string };
+type ModalProps = ModalA11y & {
+  open: boolean;
+  onClose: () => void;
+  size?: "xs" | "sm" | "md" | "lg" | "xl";
+  describedBy?: string;
+  children: React.ReactNode;
+};
+export function Modal({ open, onClose, size = "md", children, label, labelledBy, describedBy }: ModalProps) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
     const prev = document.activeElement as HTMLElement | null;
-    ref.current?.querySelector<HTMLElement>("[autofocus], button, input, select, textarea, [href]")?.focus();
-    const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const initial = ref.current?.querySelector<HTMLElement>("[autofocus], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [href]");
+    (initial ?? ref.current)?.focus();
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const focusable = ref.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (!focusable?.length) {
+        e.preventDefault();
+        ref.current?.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
     document.addEventListener("keydown", key);
     return () => { document.removeEventListener("keydown", key); prev?.focus?.(); };
   }, [open, onClose]);
   if (!open) return null;
   return (
-    <div className="nx-modal-root" role="dialog" aria-modal="true">
+    <div className="nx-modal-root" role="dialog" aria-modal="true" aria-label={label} aria-labelledby={labelledBy} aria-describedby={describedBy}>
       <div className="nx-modal-backdrop" onClick={onClose} aria-hidden="true" />
       <div className="nx-modal-wrapper" onClick={(e) => e.target === e.currentTarget && onClose()}>
-        <div className={cx("nx-modal-container", `nx-modal-${size}`)} ref={ref}><div className="nx-modal-inner-content">{children}</div></div>
+        <div className={cx("nx-modal-container", `nx-modal-${size}`)} ref={ref} tabIndex={-1}>
+          <div className="nx-modal-inner-content">{children}</div>
+        </div>
       </div>
     </div>
   );

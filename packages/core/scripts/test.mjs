@@ -22,4 +22,6 @@ const ev = (type, el) => { const e = new w.Event(type, { bubbles: true, cancelab
 ev("dragstart", $("#a")); ev("drop", $("#b")); assert.deepEqual(JSON.parse(JSON.stringify(got)), { oldIndex: 0, newIndex: 1 }, "reorder");
 await new Promise((r) => setTimeout(r, 60)); assert.equal($("#toast"), null, "toast se autocierra");
 N.mount(); N.mount(); assert.equal(w.document.querySelectorAll(".nx-input-limiter-badge").length, 1, "mount idempotente");
-console.log("✔ 8 comportamientos OK");
+const progressCss = fs.readFileSync("src/css/components/progress.css", "utf8");
+assert.match(progressCss, /\.nx-progress-fill\s*\{[^}]*background:\s*var\(--nx-accent\)/s, "progress default uses accent fill");
+console.log("✔ 9 comportamientos OK");
