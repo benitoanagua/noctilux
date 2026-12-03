@@ -4,87 +4,55 @@
 
 The Experience Artifact is the technology-agnostic, inspectable definition of a product experience. It describes both **UI** (what is presented and how it is organized) and **UX** (what users can do, how the experience responds, and how flows progress).
 
-It is the central source representation that Noctilux can validate, transform and materialize into different design and implementation environments.
+It is the central source representation that Noctilux can validate, transform and materialize into different design and implementation environments. It is not a Figma file, a framework component tree, generated source code or a product's domain model.
 
-The artifact is not a Figma file, a component tree for one framework, generated source code, or a product's domain model.
+## Canonical contract — v0.1.0
 
-## What an artifact describes
+The first contract uses JSON as its canonical interchange representation and JSON Schema Draft 2020-12 for structural validation. This gives people, CLIs, APIs and agents one portable representation without introducing competing canonical syntaxes. Alternative authoring formats may be added later, but must compile to the same artifact.
 
-An artifact may describe the following concerns when they are relevant:
+- Schema: `packages/core/src/contracts/experience.schema.json`
+- Reference artifact: `examples/experience/product-management.json`
+- Cross-reference validator: `packages/core/scripts/validate-experience-artifact.mjs`
+- Published schema: `noctilux/experience.schema`
 
-- **Intent and context:** the user goal, audience, task and constraints.
-- **Information architecture:** regions, hierarchy, content roles and relationships.
-- **Composition:** layout intent, reusable patterns, slots and responsive behavior.
-- **Interaction:** user actions, triggers, outcomes and navigation.
-- **Experience states:** initial, loading, empty, error, success, selected, disabled and other meaningful states.
-- **Behavioral transitions:** how actions and events move the experience between states.
-- **Visual direction:** semantic tokens, themes, density, typography and visual constraints.
-- **Accessibility:** semantics, names, keyboard expectations, focus behavior and relevant assistive-technology requirements.
-- **Adaptation constraints:** requirements that a target must preserve and capabilities that may vary by target.
+Version 0.1.0 is deliberately small and intended to gather implementation feedback; it is not a claim that every possible experience is already representable.
 
-The artifact describes experience intent and presentation behavior. Application-owned data, domain rules, authorization, persistence, integrations and business validation remain in the consuming product.
+## Core concepts
 
-## Model boundaries
+- **Experience:** root identity, name, intent, surfaces and flows. Intent starts from a user goal, not a screen title.
+- **Surface:** a coherent presentation context such as page, workspace, dialog, panel or overlay. It is not a route, framework component or Figma frame.
+- **Region:** a semantic area such as header, navigation, main, aside, footer, toolbar, content, contextual or auxiliary.
+- **Element:** a small semantic vocabulary: group, text, field, collection, action, media and separator. These are not framework components.
+- **State:** a meaningful presentation or interaction condition such as initial, loading, empty, error, ready, success, disabled or selected.
+- **Flow:** a user journey connecting surfaces through actions. Transitions reference stable IDs instead of repeating action definitions.
+- **Visual hints:** optional semantic references for theme, density, emphasis and tokens; never a CSS property bag.
+- **Extensions:** namespaced tool- or target-specific metadata. Not portable unless a translator declares support.
 
-The canonical model must be:
-
-- Serializable and versionable.
-- Independent of a specific programming language or design tool.
-- Structured enough for deterministic validation and transformation.
-- Readable and editable by people and usable by agents.
-- Extensible without making every extension mandatory.
-- Capable of distinguishing portable intent from target-specific extensions.
-
-The model should not encode every possible feature of every target. A target translator maps portable concepts to target capabilities and reports unsupported or lossy mappings rather than silently changing meaning.
+Collections describe item templates, not data sources. Fields describe input intent, not validation or persistence. Actions describe user intent and broad outcomes, not executable business logic.
 
 ## Conventions and resolution
 
-An artifact should contain only decisions that are specific to that experience. Shared conventions and project defaults should be inherited rather than repeated.
-
-The intended resolution order is:
+An artifact contains only experience-specific decisions. Shared conventions and project defaults are inherited rather than repeated. Resolution follows:
 
 1. Noctilux core conventions and sensible defaults.
 2. Project-level configuration and conventions.
 3. Experience-specific declarations.
 4. Explicit target-specific overrides.
 
-More specific declarations override inherited defaults within their scope. A target adapter cannot silently redefine the meaning of the canonical artifact.
+More specific declarations override inherited defaults within their scope. Defaults must not invent consequential product intent. Ambiguity affecting goals, actions, permissions, data or destructive behavior remains explicit.
 
-Defaults may fill structural or presentation gaps, but must not invent consequential product intent. Ambiguity affecting user goals, actions, permissions, data or destructive behavior must remain explicit and be resolved by a person or an authorized application rule.
+## Boundaries
 
-## From artifact to output
+The model is serializable, versionable, technology-independent, inspectable and structured for deterministic validation and transformation. It does not attempt to encode every feature of every target.
 
-A translation pipeline is expected to:
+Application-owned data, domain rules, authorization, persistence, integrations and business validation remain in the consuming product. Translators report unsupported concepts and lossy mappings rather than silently changing meaning.
 
-1. Read and normalize the artifact.
-2. Resolve conventions and defaults.
-3. Validate structure, references and required behavior.
-4. Determine the capabilities of the requested target.
-5. Translate the portable model into target-native structures.
-6. Report unsupported concepts, assumptions and lossy transformations.
-7. Produce an output that can be inspected and tested.
+## Translation lifecycle
 
-Potential targets include design tools such as Figma, web and native frameworks, programming languages, and other tools that can represent parts of an experience.
+Read and normalize the artifact; resolve conventions; validate structure and references; inspect target capabilities; translate portable concepts; report unsupported assumptions or losses; produce inspectable output. Generated output is a materialization, not automatically a replacement for the artifact.
 
-A generated output is a materialization of the artifact, not automatically a replacement for it.
+CLI/scaffold, MCP, libraries/APIs and design/code translators are interfaces over the same core model, not separate sources of truth.
 
-## Interfaces to the same model
+## Out of scope for v0.1.0
 
-Different clients should operate on the same core capabilities and artifact:
-
-- **CLI / scaffold:** create, inspect, validate and generate artifacts from commands and templates.
-- **MCP server:** expose core operations, artifact resources and reusable prompts to AI agents through the Model Context Protocol.
-- **Libraries and APIs:** allow editors, applications and other tools to create or transform artifacts programmatically.
-- **Design and code translators:** materialize the artifact in target-native formats.
-
-The CLI and MCP are interfaces, not separate sources of truth. They must not duplicate model semantics or validation rules.
-
-## Interoperability and round-tripping
-
-Noctilux should support importing or reconciling changes from target tools where their structure can be mapped back to the artifact.
-
-Not every target operation is reversible. Translators must identify unsupported, ambiguous or lossy changes and offer explicit reconciliation rather than claiming perfect bidirectional synchronization.
-
-## Status
-
-This document establishes the architectural intent and boundaries. It does not freeze a serialization format, schema, command syntax, MCP tool names, Figma API strategy or generator implementation. Those decisions require focused design and executable tests before becoming public contracts.
+Pixel-perfect coordinates, arbitrary CSS, framework props, routes, data fetching, persistence, authorization, business validation, executable backend workflows, full design-tool document models, universal visual editing, lossless round-tripping and mandatory AI providers.
