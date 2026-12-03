@@ -1,20 +1,36 @@
-# Híbrido ligero: tokens + UI Recipes + reglas para IA
+# Modelo híbrido de composición: tokens + recipes + reglas
 
-Noctilux adopta un modelo híbrido ligero:
+Noctilux combina cinco enfoques para permitir composición libre dentro de límites compartidos. El modelo es una guía de arquitectura, no una taxonomía obligatoria de componentes.
 
-1. **Tokens** son la fuente única de verdad visual (`--nx-*`). Cambiar tema no implica duplicar componentes.
-2. **UI Recipes** describen flujos recurrentes compuestos con primitivas, estados y reglas de accesibilidad. Son opt-in y no acoplan reglas de negocio.
-3. **Reglas para IA** viven en `docs/DESIGN_BRIEF.md`, `docs/UI_RECIPES.md` y `packages/core/scripts/lint.mjs`. Los agentes deben reutilizar tokens y recipes existentes, proponer composición local para casos nuevos y promover patrones al core solo tras observar reutilización en 2+ proyectos.
+1. **Token-first:** los tokens `--nx-*` establecen restricciones visuales compartidas. Las aplicaciones pueden crear composiciones específicas sin inventar una escala visual paralela.
+2. **UI Recipes:** describen caminos probados para tareas recurrentes, incluidos estados, accesibilidad y puntos de extensión. Son opt-in, adaptables y no implementan lógica de dominio.
+3. **Compositional / headless:** separa semántica y comportamiento accesible de la presentación. La aplicación decide cómo combinar las piezas.
+4. **Flow-driven / JTBD:** prioriza soluciones por tareas y flujos observados, no por cantidad de componentes.
+5. **Code-first + reglas para IA:** las restricciones y decisiones viven en código y documentación accionable. Los agentes pueden proponer composiciones, pero no trasladar dominio ni inventar contratos.
 
-## Lo que Noctilux no es
+## Posicionamiento
 
-No es un catálogo obligatorio de cada posible pantalla, ni un reemplazo de la arquitectura de dominio de las aplicaciones. No debe absorber módulos de chat, CMS, facturación, broadcast, usuarios o administración solo porque comparten una apariencia visual.
+Noctilux es un motor de composición de interfaces basado en restricciones. No es un Design System tradicional, un catálogo de pantallas ni un reemplazo de la arquitectura de las aplicaciones.
 
-## Cómo decidir dónde vive algo
+## Dónde vive cada responsabilidad
 
-- **Token:** valor visual estable compartido (color, espacio, tipo, radio, movimiento).
-- **Primitiva:** control de bajo nivel con semántica de interfaz (button, badge, input, dialog).
-- **Recipe:** composición repetida con intención de usuario y estados explícitos (form flow, confirmation, data table).
-- **Dominio de aplicación:** reglas, datos, permisos, eventos, workflows o vocabulario propio de un producto.
+- **Token:** restricción visual compartida y estable (color, espacio, tipo, radio, movimiento).
+- **Comportamiento headless/semántico:** interacción accesible pequeña y reutilizable, sin imponer la composición completa.
+- **Recipe:** solución para una tarea recurrente con estados y requisitos explícitos.
+- **Composición local:** solución específica de una aplicación o flujo no compartido.
+- **Dominio de aplicación:** datos, permisos, eventos, workflows, validación de negocio y vocabulario propio del producto.
 
-Ver `docs/UI_RECIPES.md` y `docs/MIGRATION_REDMINI_V2.md`.
+## Reglas de promoción
+
+No promover una composición solo porque sea elegante o parezca reutilizable. Exigir evidencia de uso en al menos dos contextos independientes, claridad de estados, accesibilidad y reducción neta de complejidad.
+
+## Límites de dominio
+
+Noctilux no absorbe módulos de chat, CMS, facturación, broadcast, usuarios o administración solo porque comparten apariencia visual. Esos módulos consumen restricciones y patrones sin ceder sus reglas de negocio.
+
+## Guías operativas
+
+- [Modelo de composición](docs/COMPOSITION_MODEL.md)
+- [Reglas para desarrolladores y agentes](docs/AI_COMPOSITION_RULES.md)
+- [Recipes](docs/UI_RECIPES.md)
+- [Plan de adopción Red-Mini](docs/MIGRATION_REDMINI_V2.md)

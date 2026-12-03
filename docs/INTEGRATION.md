@@ -1,6 +1,8 @@
-# Integración por stack
+# Integración del motor de composición
 
-Siempre: (1) cargar `noctilux.css`, (2) poner `class="nx-root"` en `<body>` o contenedor, (3) opcional `Noctilux.observe()` para comportamientos, (4) tema con `data-nx-theme="ember|paper"` en `<html>`. Las UI Recipes son opt-in: cargar `patterns/ui-recipes.css` solo cuando la aplicación use esos flujos.
+Noctilux aporta restricciones visuales, comportamiento reutilizable y recipes opcionales. La aplicación consumidora conserva la composición final y toda la lógica de dominio.
+
+Base de integración: (1) cargar `noctilux.css`, (2) poner `class="nx-root"` en `<body>` o contenedor, (3) opcional `Noctilux.observe()` para comportamientos, (4) tema con `data-nx-theme="ember|paper"` en `<html>`. Las recipes son opt-in: cargar `patterns/ui-recipes.css` solo cuando la aplicación adopte una composición correspondiente.
 
 ## HTML estático / SSR (Rails, Django, Laravel, Jinja, Astro) / htmx
 Usa `dist/noctilux.css` y `dist/noctilux.iife.js` por `<link>`/`<script>`. `observe()` re-monta tras cada swap de htmx o render parcial. Ver `examples/html/index.html`.
@@ -16,7 +18,7 @@ Noctilux.observe();
 `npm i noctilux @noctilux/react` → `import { Button, Badge, Modal, Progress, Toggle } from "@noctilux/react"`. Para limitador/sortable usa los atributos `data-nx-*` y llama `useNoctilux()` una vez en el layout.
 
 ## Vue / Svelte / Solid / Angular
-No necesitan adaptador: son clases CSS. `<button class="nx-btn nx-btn-primary">`. Para eventos: `@nx:reorder="…"` (Vue), `on:nx:reorder` (Svelte), `(nx:reorder)` (Angular). Los componentes de `@noctilux/react` son la plantilla de 1:1 si se desea portar.
+No necesitan adaptador: son clases CSS. `<button class="nx-btn nx-btn-primary">`. Para eventos: `@nx:reorder="…"` (Vue), `on:nx:reorder` (Svelte), `(nx:reorder)` (Angular). Los componentes de `@noctilux/react` son una referencia de integración, no una plantilla de composición obligatoria.
 
 ## Tailwind
 `presets: [require("noctilux/tailwind")]` expone `bg-nx-surface`, `text-nx-accent`, `rounded-nx`, `shadow-nx-glow-md`, etc., apuntando a las mismas variables. Se puede mezclar con las clases `nx-*`; el lint de «zero-utility» aplica solo a proyectos que adopten el contrato completo.
@@ -30,7 +32,7 @@ new LiveSocket("/live", Socket, {hooks: {...NoctiluxHooks(Noctilux)}})
 Pon `phx-hook="Noctilux"` en el contenedor raíz de cada vista que use `data-nx-*`.
 
 ## UI Recipes
-Importar `dist/patterns/ui-recipes.css` además de `noctilux.css` cuando se utilicen los patrones de `docs/UI_RECIPES.md`. No forma parte del bundle base: cada aplicación elige las recipes que necesita.
+Importar `dist/patterns/ui-recipes.css` además de `noctilux.css` cuando se adopten las composiciones descritas en `docs/UI_RECIPES.md`. No forma parte del bundle base: cada aplicación decide si una recipe es adecuada y puede adaptarla o componer otra solución.
 
 ## Iconos
 Noctilux no impone librería. Los componentes aceptan cualquier SVG/elemento en el slot de icono (Lucide, Heroicons, Phosphor, SVG propio).
