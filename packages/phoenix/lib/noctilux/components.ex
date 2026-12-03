@@ -77,7 +77,7 @@ defmodule Noctilux.Components do
 
   @doc "Avatar con icono y punto de estado opcional."
   attr :icon, :string, default: "user"
-  attr :status, :string, values: ~w(online busy away), default: nil
+  attr :status, :string, values: [nil, "online", "busy", "away"], default: nil
   attr :size, :string, values: ~w(sm md), default: "md"
 
   def avatar(assigns) do
