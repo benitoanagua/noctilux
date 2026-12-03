@@ -1,25 +1,17 @@
 {
   "name": "noctilux",
   "version": "0.1.0",
-  "description": "Framework-agnostic UI composition engine: visual tokens, accessible behaviors and opt-in task recipes.",
+  "description": "Framework-agnostic experience definition and UI composition engine.",
   "license": "MIT",
   "type": "module",
-  "sideEffects": [
-    "*.css"
-  ],
-  "files": [
-    "dist",
-    "src"
-  ],
+  "sideEffects": ["*.css"],
+  "files": ["dist", "src"],
   "style": "dist/noctilux.css",
   "main": "dist/noctilux.esm.js",
   "module": "dist/noctilux.esm.js",
   "unpkg": "dist/noctilux.iife.js",
   "exports": {
-    ".": {
-      "import": "./dist/noctilux.esm.js",
-      "default": "./dist/noctilux.iife.js"
-    },
+    ".": { "import": "./dist/noctilux.esm.js", "default": "./dist/noctilux.iife.js" },
     "./css": "./dist/noctilux.css",
     "./css/min": "./dist/noctilux.min.css",
     "./css/themes/*": "./dist/themes/*",
@@ -27,11 +19,12 @@
     "./tokens.json": "./dist/tokens.json",
     "./tailwind": "./dist/tailwind-preset.cjs",
     "./composition-rules": "./dist/contracts/composition-rules.json",
-    "./composition-rules.schema": "./dist/contracts/composition-rules.schema.json"
+    "./composition-rules.schema": "./dist/contracts/composition-rules.schema.json",
+    "./experience.schema": "./dist/contracts/experience.schema.json"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "lint": "node scripts/lint.mjs && node scripts/validate-composition-contract.mjs",
+    "lint": "node scripts/lint.mjs && node scripts/validate-composition-contract.mjs && node scripts/validate-experience-artifact.mjs",
     "test": "node scripts/test.mjs && node scripts/test-playground.mjs && node scripts/test-react-adapter.mjs"
   },
   "devDependencies": {

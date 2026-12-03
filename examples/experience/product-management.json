@@ -1,0 +1,50 @@
+{
+  "$schema":"../../packages/core/src/contracts/experience.schema.json",
+  "schema_version":"0.1.0",
+  "id":"product-management",
+  "name":"Product management",
+  "description":"Browse products and open a contextual detail view.",
+  "intent":{"goal":"Find a product and inspect its details.","audience":"Product operators","context":"A workspace used on desktop and narrow screens."},
+  "surfaces":[
+    {
+      "id":"product-list","name":"Product list","role":"workspace",
+      "regions":[
+        {"id":"list-header","role":"header","elements":[
+          {"id":"page-title","kind":"text","label":"Products"},
+          {"id":"product-search","kind":"field","label":"Search products","field":{"purpose":"search","value_role":"product-query"}}
+        ]},
+        {"id":"list-content","role":"main","layout":{"mode":"stack","responsive":"reflow"},"elements":[
+          {"id":"product-results","kind":"collection","label":"Product results","item_template":[
+            {"id":"product-row","kind":"group","children":[
+              {"id":"product-name","kind":"text","label":"Product name"},
+              {"id":"open-product","kind":"action","label":"View product","action":{"intent":"Inspect the selected product","outcome":"navigate","target_surface_id":"product-detail"}}
+            ]}
+          ]}
+        ]}
+      ],
+      "states":[
+        {"id":"products-initial","kind":"initial"},
+        {"id":"products-loading","kind":"loading"},
+        {"id":"products-empty","kind":"empty","description":"No products are available."},
+        {"id":"products-ready","kind":"ready"},
+        {"id":"products-error","kind":"error","description":"The application may offer a retry action."}
+      ],
+      "visual":{"density":"comfortable"}
+    },
+    {
+      "id":"product-detail","name":"Product detail","role":"panel",
+      "regions":[{"id":"detail-content","role":"content","elements":[
+        {"id":"detail-title","kind":"text","label":"Product details"},
+        {"id":"close-detail","kind":"action","label":"Close details","action":{"intent":"Return to the product list","outcome":"dismiss"}}
+      ]}],
+      "states":[{"id":"detail-ready","kind":"ready"}]
+    }
+  ],
+  "flows":[
+    {
+      "id":"inspect-product","name":"Inspect a product","goal":"Open product details without losing browsing context.",
+      "initial_surface_id":"product-list",
+      "transitions":[{"id":"open-product-detail","from_surface_id":"product-list","action_id":"open-product","to_surface_id":"product-detail","outcome":"Show the selected product details."}]
+    }
+  ]
+}
