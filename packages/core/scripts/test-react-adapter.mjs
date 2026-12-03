@@ -4,7 +4,6 @@ import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
 import { JSDOM } from "jsdom";
 import React, { act } from "react";
-import { createRoot } from "react-dom/client";
 
 const dom = new JSDOM("<!doctype html><html><body></body></html>", {
   url: "http://localhost",
@@ -18,6 +17,7 @@ for (const key of ["window", "document", "navigator", "HTMLElement", "MouseEvent
   });
 }
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+const { createRoot } = await import("react-dom/client");
 
 const output = ".tmp/noctilux-react-adapter-test.mjs";
 fs.mkdirSync(".tmp", { recursive: true });
@@ -30,7 +30,7 @@ await build({
   jsx: "automatic",
   external: ["react", "noctilux"]
 });
-const { Button, Toggle, Progress, Modal } = await import(pathToFileURL(process.cwd() + "/" + output).href);
+const { Button, Badge, Toggle, Progress, StatCard, EmptyState, Avatar, Modal } = await import(pathToFileURL(process.cwd() + "/" + output).href);
 const mount = document.createElement("div");
 document.body.append(mount);
 const root = createRoot(mount);
@@ -42,6 +42,19 @@ try {
   assert.ok(button, "Button emits the primary button primitive");
   assert.ok(button.classList.contains("nx-btn-lg"), "Button applies the requested size");
   assert.equal(button.textContent, "Save");
+
+  render(React.createElement(Badge, { variant: "neutral" }, "Pending"));
+  assert.ok(mount.querySelector(".nx-badge-muted"), "Badge maps neutral to the muted visual token");
+
+  render(React.createElement(Avatar, { size: "sm", status: "away" }, "A"));
+  assert.ok(mount.querySelector(".nx-avatar-sm .nx-away"), "Avatar exposes its size and status");
+
+  render(React.createElement(StatCard, { label: "Open", value: "12", tone: "blue" }));
+  assert.ok(mount.querySelector(".nx-bc-stat-card.nx-bento-blue"), "StatCard emits a supported tone");
+
+  render(React.createElement(EmptyState, { title: "No results", description: "Try another filter" }));
+  assert.equal(mount.querySelector(".nx-empty-state h3").textContent, "No results");
+  assert.equal(mount.querySelector(".nx-empty-state p").textContent, "Try another filter");
 
   let toggleValue = null;
   render(React.createElement(Toggle, { pressed: false, onChange: (value) => { toggleValue = value; } }));
