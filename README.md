@@ -19,7 +19,7 @@ Noctilux has one product identity:
 - One coherent set of experience patterns and conventions.
 - Deliberate boundaries: capabilities that do not strengthen this identity do not belong in Noctilux.
 
-This is a product constraint, not a limitation to be bypassed with configuration. See [Product Identity](docs/PRODUCT_IDENTITY.md).
+This is a product constraint, not a limitation to be bypassed with configuration. See [Product Identity](docs/PRODUCT_IDENTITY.md) and [UX Philosophy](docs/UX_PHILOSOPHY.md).
 
 ## The model
 

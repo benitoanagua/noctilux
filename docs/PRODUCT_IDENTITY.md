@@ -22,7 +22,7 @@ Noctilux defines one coherent philosophy of interaction and experience. That phi
 - How feedback, errors, loading, empty and success conditions are communicated.
 - How accessibility and predictable behavior are built into the experience.
 
-The exact interaction philosophy must be explicitly defined and documented. Examples such as a state-machine-centered experience are possible design directions, not decisions implied by this document.
+The normative UX baseline is defined in [UX Philosophy](UX_PHILOSOPHY.md). Detailed policies that the current model does not establish remain explicitly open there. Examples such as a state-machine-centered experience are possible design directions, not decisions implied by this document.
 
 ## One UI
 
@@ -83,4 +83,4 @@ The guiding principle is:
 
 The alternate `ember` and `paper` theme stylesheets, theme export, build copying and playground switcher have been removed. The base token set remains the canonical UI identity. Technology adapters continue loading the same shared stylesheet and require no theme selection.
 
-This document does not yet decide the detailed UX philosophy or prescribe a specific state model. Those decisions require their own explicit definition; they must not be inferred from the existence of the Experience Artifact's presentation states and flows.
+The normative UX baseline is defined in [UX Philosophy](UX_PHILOSOPHY.md). Detailed interaction policies and any future state model remain open where that document says they are not established; they must not be inferred from the Experience Artifact's presentation states and flows.
