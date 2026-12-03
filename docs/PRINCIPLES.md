@@ -52,14 +52,25 @@ Choose the simplest design that satisfies the actual requirement. Avoid speculat
 
 When two approaches meet the same requirements, prefer the simpler one unless it materially harms clarity, interoperability, extensibility or correctness.
 
+## 13. One Product Philosophy, One UI, One UX
+
+Noctilux implements one specific philosophy of user experience and one specific visual identity. It is not a generic engine for interchangeable design philosophies, themes or interaction models.
+
+A new capability must strengthen and remain coherent with that identity. If a use case requires a different UX philosophy or UI identity, it belongs in a separate project rather than becoming another Noctilux mode, theme or configuration surface.
+
+Framework adapters may differ in implementation, but must preserve the same Noctilux experience and visual identity. Technology independence applies to the artifact and its materialization, not to making Noctilux visually or experientially neutral.
+
 ## Applying the principles
 
 When principles appear to conflict, preserve meaning and correctness first, then prefer convention, clarity and simplicity. Do not use convention or defaults to invent product intent. Do not use extensibility as a reason to build abstractions without a current use case.
+
+The product identity is a boundary, not a suggestion. Extensibility must not be used to introduce a second UX philosophy or UI identity.
 
 A proposed capability should answer:
 
 1. What real user or agent task does it enable?
 2. Can an existing convention or capability solve it?
 3. Does it belong in the core, an interface, or a target adapter?
-4. What is the simplest maintainable design?
-5. Can it be tested and explained without depending on a particular AI provider?
+4. Does it strengthen the single Noctilux UX and UI?
+5. What is the simplest maintainable design?
+6. Can it be tested and explained without depending on a particular AI provider?
