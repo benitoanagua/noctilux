@@ -22,7 +22,7 @@ Noctilux defines one coherent philosophy of interaction and experience. That phi
 - How feedback, errors, loading, empty and success conditions are communicated.
 - How accessibility and predictable behavior are built into the experience.
 
-The exact interaction philosophy must be explicitly defined and documented. Examples such as a state-machine-centered experience are possible design directions, not decisions implied by this document.
+The normative UX baseline is defined in [UX Philosophy](UX_PHILOSOPHY.md). Detailed policies that the current model does not establish remain explicitly open there. Examples such as a state-machine-centered experience are possible design directions, not decisions implied by this document.
 
 ## One UI
 

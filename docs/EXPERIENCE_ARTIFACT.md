@@ -35,7 +35,7 @@ Collections describe item templates, not data sources. Fields describe input int
 
 ## Core API
 
-The reusable Core Experience API parses JSON artifacts, validates them against the canonical schema and cross-reference rules, and produces a deterministic non-mutating normalization. See [Core Experience API](../packages/core/src/experience/README.md).
+The reusable Core Experience API parses JSON artifacts, validates them against the canonical schema and cross-reference rules, and produces a deterministic non-mutating normalization. See [Core Experience API](../packages/core/src/experience/README.md). The normative interaction baseline and the limits of the current state/flow model are described in [UX Philosophy](UX_PHILOSOPHY.md).
 
 ## Conventions and resolution
 
