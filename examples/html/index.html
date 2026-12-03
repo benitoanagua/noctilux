@@ -1,52 +1,148 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-nx-theme="ember">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Noctilux — catálogo (HTML puro)</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ejemplo de composición de un flujo operativo con Noctilux.">
+<title>Noctilux — laboratorio de composición</title>
 <link rel="stylesheet" href="noctilux.css">
+<link rel="stylesheet" href="../../packages/core/src/css/patterns/ui-recipes.css">
 <link rel="stylesheet" href="ember.css">
 <link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="composition.css">
 </head>
-<body class="nx-root">
-<main class="nx-content-area">
-  <header class="nx-section-header">
-    <div class="nx-section-title"><span class="nx-section-subtitle">Design system</span><h2>Noctilux</h2></div>
-    <div class="nx-header-actions">
-      <button class="nx-btn nx-btn-ghost nx-btn-sm" onclick="document.documentElement.removeAttribute('data-nx-theme')">Neon</button>
-      <button class="nx-btn nx-btn-ghost nx-btn-sm" onclick="document.documentElement.dataset.nxTheme='ember'">Ember</button>
-      <button class="nx-btn nx-btn-ghost nx-btn-sm" onclick="document.documentElement.dataset.nxTheme='paper'">Paper</button>
+<body class="nx-root" data-nx-noise="off">
+<main class="nx-demo-shell">
+  <header class="nx-demo-topbar">
+    <a class="nx-demo-brand" href="#" aria-label="Noctilux, inicio">NOCTILUX <span>COMPOSITION ENGINE</span></a>
+    <div class="nx-demo-theme" aria-label="Cambiar tema">
+      <button class="nx-btn nx-btn-ghost nx-btn-sm" type="button" data-theme="ember" aria-pressed="true">Ember</button>
+      <button class="nx-btn nx-btn-ghost nx-btn-sm" type="button" data-theme="paper" aria-pressed="false">Paper</button>
     </div>
   </header>
-  <section class="nx-section-container">
-    <h3>Botones</h3>
-    <div class="nx-header-actions">
-      <button class="nx-btn nx-btn-primary">Primary</button><button class="nx-btn nx-btn-secondary">Secondary</button>
-      <button class="nx-btn nx-btn-ghost">Ghost</button><button class="nx-btn nx-btn-success">Success</button>
-      <button class="nx-btn nx-btn-danger">Danger</button><button class="nx-btn nx-btn-primary" disabled>Disabled</button>
-      <button class="nx-btn nx-btn-primary" data-nx-modal-open="#demo">Abrir modal</button>
-    </div>
-    <h3>Badges · Toggle · Avatar</h3>
-    <div class="nx-header-actions">
-      <span class="nx-badge nx-badge-success">success</span><span class="nx-badge nx-badge-info">info</span>
-      <span class="nx-badge nx-badge-warning">warning</span><span class="nx-badge nx-badge-error">error</span><span class="nx-badge nx-badge-muted">muted</span>
-      <button class="nx-toggle" data-nx-toggle aria-pressed="false"><span class="nx-toggle-dot"></span><span class="nx-toggle-label">TOGGLE</span></button>
-      <div class="nx-avatar-sm">AB<span class="nx-status-glow nx-online"></span></div>
-    </div>
-    <h3>Progreso</h3>
-    <div class="nx-progress-bg"><div class="nx-progress-fill nx-glow" style="--nx-progress: 64%"></div></div>
-    <h3>Formulario con limitador (data-nx-limit)</h3>
-    <div class="nx-fieldset-group"><label><span class="nx-fieldset-label">Título (máx. 12)</span><input class="nx-input" data-nx-limit="12" value="Texto demasiado largo"></label></div>
-    <h3>Estado vacío</h3>
-    <div class="nx-empty-state"><div class="nx-empty-state-content"><h3>Sin datos</h3><p>Aún no hay registros.</p></div></div>
+
+  <section class="nx-demo-intro">
+    <p class="nx-section-subtitle">LABORATORIO · COMPOSICIÓN POR TAREA</p>
+    <h1>Revisar solicitudes</h1>
+    <p>Un flujo operativo compuesto con restricciones visuales, una recipe de tabla y comportamiento propio de la aplicación.</p>
+    <div class="nx-demo-principle"><strong>Noctilux aporta los límites.</strong> La aplicación decide el flujo, los datos, las reglas y las acciones.</div>
   </section>
+
+  <section class="nx-demo-workspace" aria-labelledby="queue-title">
+    <div class="nx-demo-workspace-heading">
+      <div>
+        <p class="nx-section-subtitle">FLUJO 01 · OPERACIONES</p>
+        <h2 id="queue-title">Cola de revisión</h2>
+      </div>
+      <label class="nx-demo-simulation">
+        <span>Simular estado</span>
+        <select class="nx-select" id="view-state" aria-label="Simular estado de la cola">
+          <option value="ready">Datos disponibles</option>
+          <option value="empty">Cola vacía</option>
+          <option value="error">Error de carga</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="nx-demo-metrics" aria-label="Resumen de solicitudes">
+      <article class="nx-demo-metric">
+        <span>Pendientes</span><strong id="metric-pending">03</strong><small>Requieren revisión</small>
+      </article>
+      <article class="nx-demo-metric">
+        <span>Aprobadas</span><strong id="metric-approved">01</strong><small>En esta sesión</small>
+      </article>
+      <article class="nx-demo-metric">
+        <span>En revisión</span><strong id="metric-review">01</strong><small>Selección activa</small>
+      </article>
+    </div>
+
+    <div class="nx-demo-layout">
+      <section class="nx-recipe-data-table nx-demo-queue" aria-label="Solicitudes">
+        <div class="nx-recipe-data-table__toolbar">
+          <div class="nx-demo-search">
+            <label class="nx-screen-reader-only" for="search">Buscar solicitudes</label>
+            <input class="nx-input" id="search" type="search" placeholder="Buscar por persona o referencia">
+          </div>
+          <label class="nx-demo-filter">
+            <span class="nx-screen-reader-only">Filtrar por estado</span>
+            <select class="nx-select" id="status-filter">
+              <option value="all">Todos los estados</option>
+              <option value="Pendiente">Pendiente</option>
+              <option value="En revisión">En revisión</option>
+              <option value="Aprobada">Aprobada</option>
+            </select>
+          </label>
+        </div>
+        <div class="nx-recipe-data-table__meta" id="result-count" aria-live="polite">3 solicitudes</div>
+        <div class="nx-recipe-data-table__surface">
+          <div class="nx-table-responsive">
+            <table class="nx-table">
+              <thead>
+                <tr><th scope="col">Referencia</th><th scope="col">Solicitante</th><th scope="col">Estado</th><th scope="col">Acción</th></tr>
+              </thead>
+              <tbody id="request-rows"></tbody>
+            </table>
+          </div>
+          <div class="nx-demo-state nx-hidden" id="queue-state" role="status"></div>
+        </div>
+        <div class="nx-recipe-data-table__footer">
+          <span>Datos de demostración · no se persisten</span>
+          <span id="queue-footer">Selecciona una solicitud para revisar</span>
+        </div>
+      </section>
+
+      <aside class="nx-demo-detail" aria-labelledby="detail-title">
+        <div class="nx-demo-detail-heading">
+          <span class="nx-section-subtitle">CONTEXTO</span>
+          <span class="nx-badge nx-badge-muted" id="detail-badge">Sin selección</span>
+        </div>
+        <div id="detail-empty" class="nx-demo-detail-empty">
+          <span class="nx-demo-detail-symbol" aria-hidden="true">↗</span>
+          <h3>Selecciona un registro</h3>
+          <p>La vista previa muestra el contexto necesario antes de tomar una decisión.</p>
+        </div>
+        <div id="detail-content" class="nx-hidden">
+          <p class="nx-demo-reference" id="detail-reference"></p>
+          <h3 id="detail-name"></h3>
+          <p class="nx-demo-description" id="detail-description"></p>
+          <dl class="nx-demo-facts">
+            <div><dt>Tipo</dt><dd id="detail-type"></dd></div>
+            <div><dt>Cantidad</dt><dd id="detail-quantity"></dd></div>
+            <div><dt>Fecha</dt><dd id="detail-date"></dd></div>
+          </dl>
+          <button class="nx-btn nx-btn-primary nx-demo-approve" id="approve-trigger" type="button" data-nx-modal-open="#approve-dialog" disabled>Aprobar solicitud</button>
+          <p class="nx-demo-hint" id="detail-hint">La aprobación es una acción de demostración.</p>
+        </div>
+      </aside>
+    </div>
+    <p class="nx-demo-announcement nx-screen-reader-only" id="announcement" aria-live="polite"></p>
+  </section>
+
+  <footer class="nx-demo-footer">
+    <span>NOCTILUX / TASK-FIRST COMPOSITION</span>
+    <span>Tokens · Recipes · Headless · AI Rules</span>
+  </footer>
 </main>
-<div id="demo" class="nx-modal-root nx-hidden">
+
+<div id="approve-dialog" class="nx-modal-root nx-hidden" role="dialog" aria-modal="true" aria-labelledby="approve-title" aria-describedby="approve-description">
   <div class="nx-modal-backdrop"></div>
-  <div class="nx-modal-wrapper"><div class="nx-modal-container nx-modal-sm"><div class="nx-modal-inner-content">
-    <h3>Modal accesible</h3><p>ESC, click fuera y Tab atrapado, sin framework.</p>
-    <button class="nx-btn nx-btn-primary" data-nx-modal-close>Cerrar</button>
-  </div></div></div>
+  <div class="nx-modal-wrapper">
+    <div class="nx-modal-container nx-modal-sm">
+      <div class="nx-modal-inner-content">
+        <p class="nx-section-subtitle">CONFIRMAR ACCIÓN</p>
+        <h3 id="approve-title">Aprobar solicitud</h3>
+        <p id="approve-description">¿Confirmas que deseas aprobar esta solicitud?</p>
+        <div class="nx-demo-dialog-actions">
+          <button class="nx-btn nx-btn-ghost" type="button" data-nx-modal-close>Volver</button>
+          <button class="nx-btn nx-btn-primary" type="button" id="approve-confirm">Confirmar aprobación</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
+
 <script src="noctilux.iife.js"></script>
 <script>Noctilux.observe()</script>
-</body></html>
+<script src="composition.js"></script>
+</body>
+</html>
