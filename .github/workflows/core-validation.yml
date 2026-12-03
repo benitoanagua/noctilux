@@ -40,3 +40,6 @@ jobs:
       - name: Check playground JavaScript syntax
         working-directory: .
         run: node --check examples/html/composition.js
+
+      - name: Check React adapter TSX syntax
+        run: node scripts/check-react-adapter.mjs
