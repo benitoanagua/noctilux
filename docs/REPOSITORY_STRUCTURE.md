@@ -12,6 +12,7 @@ This document defines where implementation and guidance belong in the Noctilux c
 - `packages/core/src/js/`: framework-agnostic behavior.
 - `packages/phoenix/`: Phoenix/LiveView integration.
 - `packages/react/`: React adapter.
+- `packages/django/`: Python/Django template integration.
 - `docs/`: composition model, contracts, integration and contribution guidance.
 - `examples/`: runnable/reference compositions.
 - `packages/core/dist/`: generated files only.
@@ -38,6 +39,7 @@ This document defines where implementation and guidance belong in the Noctilux c
 | One-product composition | Consumer application |
 | Phoenix/LiveView integration | `packages/phoenix/` |
 | React integration | `packages/react/` |
+| Python/Django integration | `packages/django/` |
 | AI/developer composition rule | `docs/AI_COMPOSITION_RULES.md` |
 | Generated CSS or JS | `core/dist/` through build only |
 

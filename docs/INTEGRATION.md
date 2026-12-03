@@ -7,6 +7,23 @@ Base de integración: (1) cargar `noctilux.css`, (2) poner `class="nx-root"` en 
 ## HTML estático / SSR (Rails, Django, Laravel, Jinja, Astro) / htmx
 Usa `dist/noctilux.css` y `dist/noctilux.iife.js` por `<link>`/`<script>`. `observe()` re-monta tras cada swap de htmx o render parcial. Ver `examples/html/index.html`.
 
+## Django (Python)
+Noctilux incluye un adaptador Django delgado en `packages/django`. Instálalo con `python -m pip install ./packages/django`, agrega `noctilux_django` a `INSTALLED_APPS` y copia el contenido generado de `packages/core/dist/` a `static/noctilux/` del proyecto (o configura rutas equivalentes).
+
+En la plantilla base:
+
+```django
+{% load noctilux %}
+<head>
+  {% noctilux_assets %}
+</head>
+<body class="nx-root">
+  {% block content %}{% endblock %}
+</body>
+```
+
+El tag carga el CSS base y el bundle IIFE con las rutas de Django static. Las rutas se pueden cambiar mediante `NOCTILUX_CSS_PATH`, `NOCTILUX_JS_PATH` y `NOCTILUX_INCLUDE_JS`. Las recipes nunca se cargan implícitamente; usar `{% noctilux_recipe_assets %}` solo en páginas que las adopten. Ver `packages/django/README.md` para instalación, configuración y pruebas.
+
 ## Bundlers (Vite, esbuild, webpack)
 ```js
 import "noctilux/css";

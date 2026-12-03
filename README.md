@@ -46,6 +46,7 @@ noctilux/
 │   │   │   └── contracts/           # Contrato estructurado para agentes y validación
 │   │   ├── scripts/
 │   │   └── dist/                 # Generated output; never edit manually
+│   ├── django/                   # Python / Django template integration
 │   ├── phoenix/                  # Phoenix / LiveView integration
 │   └── react/                    # React adapter
 └── README.md
@@ -74,6 +75,8 @@ npm run build
 
 The base stylesheet is `src/css/noctilux.css`. Optional recipes and themes are emitted separately under `dist/patterns/` and `dist/themes/`. Generated files in `dist/` are outputs, not sources of truth.
 
+For the Django adapter, see [packages/django/README.md](packages/django/README.md). Its integration tests run independently in CI with Python and Django.
+
 ## Contribution principles
 
 - Start from the user task and required behavior, not from a request to add a component.
@@ -83,4 +86,3 @@ The base stylesheet is `src/css/noctilux.css`. Optional recipes and themes are e
 - Promote a recipe only after evidence of reuse across products.
 - Treat accessibility, responsive behavior and failure states as part of the solution.
 - Never edit generated output directly; rebuild it from source.
-
