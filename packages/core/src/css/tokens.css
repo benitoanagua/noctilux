@@ -1,8 +1,8 @@
 /* ═══════════════════════════════════════════════════════════════════
    Noctilux — Tokens (fuente única de verdad)
-   Contrato: ningún otro archivo del paquete define colores crudos.
-   Para cambiar de marca: sobrescribe SOLO las variables *-rgb y las
-   de superficie en un tema (ver themes/*.css). Todo lo demás deriva.
+   Contrato: esta es la única fuente de identidad visual de Noctilux.
+   La línea visual de referencia es Red-Mini. No crear temas alternativos
+   ni sobrescribir estos tokens para cambiar de marca.
    ═══════════════════════════════════════════════════════════════════ */
 :root {
   /* ── Marca / acentos (canales RGB para poder usar alpha) ── */

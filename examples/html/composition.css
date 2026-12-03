@@ -1,9 +1,8 @@
 .nx-demo-shell { width:min(1440px,100%); margin:0 auto; padding:24px clamp(16px,4vw,56px) 32px; }
-.nx-demo-topbar,.nx-demo-brand,.nx-demo-theme,.nx-demo-workspace-heading,.nx-demo-detail-heading,.nx-demo-dialog-actions { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.nx-demo-topbar,.nx-demo-brand,.nx-demo-workspace-heading,.nx-demo-detail-heading,.nx-demo-dialog-actions { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .nx-demo-topbar { padding-bottom:20px; border-bottom:1px solid var(--nx-border); }
 .nx-demo-brand { justify-content:flex-start; gap:12px; color:var(--nx-text)!important; font:800 13px var(--nx-font-mono); letter-spacing:.12em; }
 .nx-demo-brand span { color:var(--nx-muted); font-size:9px; font-weight:500; }
-.nx-demo-theme { justify-content:flex-end; }
 .nx-demo-intro { max-width:760px; padding:clamp(36px,7vw,76px) 0 40px; }
 .nx-demo-intro h1 { margin:12px 0 14px; font-size:clamp(38px,6vw,64px); letter-spacing:-.045em; }
 .nx-demo-intro > p:not(.nx-section-subtitle) { max-width:620px; color:var(--nx-muted); font-size:16px; }

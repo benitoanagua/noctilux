@@ -1,8 +1,8 @@
 # Integración del motor de composición
 
-Noctilux aporta restricciones visuales, comportamiento reutilizable y recipes opcionales. La aplicación consumidora conserva la composición final y toda la lógica de dominio.
+Noctilux aporta una identidad visual única, comportamiento reutilizable y recipes opcionales. La aplicación consumidora conserva la composición final y toda la lógica de dominio.
 
-Base de integración: (1) cargar `noctilux.css`, (2) poner `class="nx-root"` en `<body>` o contenedor, (3) opcional `Noctilux.observe()` para comportamientos, (4) tema con `data-nx-theme="ember|paper"` en `<html>`. Las recipes son opt-in: cargar `patterns/ui-recipes.css` solo cuando la aplicación adopte una composición correspondiente.
+Base de integración: (1) cargar `noctilux.css`, (2) poner `class="nx-root"` en `<body>` o contenedor y (3) opcionalmente llamar `Noctilux.observe()` para activar comportamientos. La hoja base incluye la identidad visual canónica; no se selecciona un tema. Las recipes son opt-in: cargar `patterns/ui-recipes.css` solo cuando la aplicación adopte una composición correspondiente.
 
 ## HTML estático / SSR (Jinja, Astro) / htmx
 Usa `dist/noctilux.css` y `dist/noctilux.iife.js` por `<link>`/`<script>`. `observe()` re-monta tras cada swap de htmx o render parcial. Ver `examples/html/index.html`.
@@ -86,5 +86,5 @@ Importar `dist/patterns/ui-recipes.css` además de `noctilux.css` cuando se adop
 ## Iconos
 Noctilux no impone librería. Los componentes aceptan cualquier SVG/elemento en el slot de icono (Lucide, Heroicons, Phosphor, SVG propio).
 
-## Temas
-`<html data-nx-theme="ember">`. Crear uno: copiar `themes/ember.css`, cambiar los canales `*-rgb` y superficies. `data-nx-noise="off"` en `.nx-root` desactiva la textura.
+## Identidad visual
+La hoja `noctilux.css` incorpora los tokens canónicos definidos en `packages/core/src/css/tokens.css`. Todos los adaptadores cargan esta misma identidad; no hay hojas de tema alternativas ni selector de tema.

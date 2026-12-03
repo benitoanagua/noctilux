@@ -57,7 +57,7 @@ Noctilux follows its engineering principles and one additional product-level con
 
 The repository contains a framework-agnostic visual and behavioral core, UI Recipes, executable composition rules, and integrations for React, Phoenix, Django, Rails and Laravel. The Experience Artifact v0.1.0 has a structural schema, reference artifact, reusable Core Experience API and cross-reference validation.
 
-Some existing theme assets and descriptions predate the single-identity decision. They are transitional implementation artifacts, not a commitment to support alternate Noctilux identities; their cleanup must follow the identity contract.
+The canonical Noctilux visual identity is defined once in `packages/core/src/css/tokens.css`. The Red-Mini visual line is the reference; alternate theme stylesheets and runtime theme switching are not part of the product.
 
 The CLI/scaffold, MCP server and design/code translators remain future capabilities; they are not represented as implemented.
 

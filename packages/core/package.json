@@ -1,7 +1,7 @@
 {
   "name": "noctilux",
   "version": "0.1.0",
-  "description": "Framework-agnostic experience definition and UI composition engine.",
+  "description": "Focused experience-composition platform with one UX philosophy and one visual identity.",
   "license": "MIT",
   "type": "module",
   "sideEffects": [
@@ -22,7 +22,6 @@
     },
     "./css": "./dist/noctilux.css",
     "./css/min": "./dist/noctilux.min.css",
-    "./css/themes/*": "./dist/themes/*",
     "./css/patterns/*": "./dist/patterns/*",
     "./tokens.json": "./dist/tokens.json",
     "./tailwind": "./dist/tailwind-preset.cjs",

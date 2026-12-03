@@ -14,7 +14,7 @@ const external = ["https://*"];
 
 await build({ entryPoints: ["src/css/noctilux.css"], bundle: true, external, outfile: `${dist}/noctilux.css` });
 await build({ entryPoints: ["src/css/noctilux.css"], bundle: true, external, minify: true, outfile: `${dist}/noctilux.min.css` });
-for (const dir of ["themes", "patterns"]) {
+for (const dir of ["patterns"]) {
   const copyTree = (from, to) => {
     fs.mkdirSync(to, { recursive: true });
     for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
