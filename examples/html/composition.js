@@ -98,7 +98,8 @@ $("#search").addEventListener("input", renderRows);
 $("#status-filter").addEventListener("change", renderRows);
 $("#view-state").addEventListener("change", (event) => {
   viewState = event.target.value;
-  renderRows();
+  selectedId = null;
+  render();
 });
 
 document.querySelectorAll("[data-theme]").forEach((button) => {
