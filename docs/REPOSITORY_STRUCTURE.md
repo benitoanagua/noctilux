@@ -1,41 +1,47 @@
-# Repository structure and file ownership
+# Repository structure and ownership
 
-This document defines where new material belongs and how existing artifacts should be maintained.
+This document defines where implementation and guidance belong in the Noctilux composition engine.
 
 ## Canonical source tree
 
-- `packages/core/src/css/tokens.css`: only source of shared design tokens.
-- `packages/core/src/css/base.css`: resets, root and shared typography/base behavior.
-- `packages/core/src/css/components/`: low-level reusable UI controls.
-- `packages/core/src/css/patterns/`: opt-in layout compositions and UI Recipes.
-- `packages/core/src/css/themes/`: theme overrides; do not fork the token system.
+- `packages/core/src/css/tokens.css`: source of shared visual constraints.
+- `packages/core/src/css/base.css`: reset and shared baseline behavior.
+- `packages/core/src/css/components/`: low-level semantic styling. These files are not a prescribed screen catalog.
+- `packages/core/src/css/patterns/`: opt-in compositions and task-oriented recipes.
+- `packages/core/src/css/themes/`: theme-level token overrides.
 - `packages/core/src/js/`: framework-agnostic behavior.
-- `packages/phoenix/`: HEEx/LiveView adapter only.
-- `packages/react/`: React adapter only.
-- `docs/`: decisions, contracts, integration and migration guidance.
-- `examples/`: illustrative applications and manual visual fixtures.
+- `packages/phoenix/`: Phoenix/LiveView integration.
+- `packages/react/`: React adapter.
+- `docs/`: composition model, contracts, decisions, integration and migration guidance.
+- `examples/`: runnable/reference compositions.
 - `packages/core/dist/`: generated files only.
 
-## Rules
+## Ownership rules
 
-1. Never edit `dist/` directly. Build from `src/`.
-2. Keep examples self-contained, but do not treat copied bundles as canonical.
-3. Add CSS patterns as separate opt-in assets; do not increase the default bundle without a reason.
-4. Use a token alias only for compatibility. New styles should use the canonical token.
-5. Do not move Red-Mini modules into core merely because they share class names or colors.
-6. Do not delete migration-map entries or legacy compatibility until consumer references have been scanned and verified.
-7. A class mapping is not proof that source and target behavior are equivalent. Verify markup, variants, states and accessibility before applying codemods.
-8. Record package ownership and integration instructions whenever a new adapter is added.
+1. Never edit `dist/` directly. Build from source.
+2. Keep recipes and their CSS opt-in; do not expand the base output without a measured reason.
+3. Use token aliases only for compatibility; new code should prefer canonical tokens.
+4. Keep application workflows, data, permissions and domain behavior in the consumer.
+5. Do not move Red-Mini modules into core because they share class names, colors or markup.
+6. Do not remove migration mappings until consumer references and behavior have been checked.
+7. A selector mapping does not prove behavioral equivalence. Verify markup, state, keyboard behavior and accessibility.
+8. An adapter translates integration mechanics; it must not create a separate visual or behavioral policy.
+9. Treat lint as a mechanical guardrail, not as authority to reject all local composition.
 
 ## Classification
 
-| Kind of file | Destination |
+| Change | Destination |
 |---|---|
-| Shared color/spacing/radius/type value | `core/src/css/tokens.css` |
-| Button, input, badge, dialog, basic table | `core/src/css/components/` |
-| Checkout form, dashboard overview, destructive confirmation | `core/src/css/patterns/` as a recipe |
-| Phoenix function component / LiveView integration | `packages/phoenix/` |
-| React wrapper / hook | `packages/react/` |
-| Chat, CMS, broadcast, media, auth, user or admin business behavior | Consumer application |
-| Design decision / adoption guide | `docs/` |
-| Generated minified CSS or JS | `core/dist/` through build only |
+| Shared visual constraint | `core/src/css/tokens.css` |
+| Framework-agnostic interaction behavior | `core/src/js/` |
+| Low-level semantic styling | `core/src/css/components/` |
+| Repeated task solution with cross-app evidence | `core/src/css/patterns/` as an opt-in recipe |
+| One-product composition | Consumer application |
+| Phoenix/LiveView integration | `packages/phoenix/` |
+| React integration | `packages/react/` |
+| AI/developer composition rule | `docs/AI_COMPOSITION_RULES.md` |
+| Generated CSS or JS | `core/dist/` through build only |
+
+## Promotion threshold
+
+A local solution is not automatically a shared asset. Promote it only when it solves a repeated task across at least two independent contexts, has explicit states and accessibility requirements, and reduces total complexity.

@@ -1,47 +1,66 @@
 # Noctilux
 
-**A lightweight, token-first design system for product interfaces.**
+**A constraint-driven UI composition engine.**
 
-Noctilux provides a shared visual foundation, reusable UI primitives and opt-in composition patterns across frameworks. It is intentionally not a monolithic component catalog: applications own their domain workflows, data, permissions and business rules.
+Noctilux helps people and AI agents build interfaces by combining visual constraints, accessible behavior, reusable solution patterns and application-owned code. It does not prescribe complete screens or aim to become a catalog of ready-made components.
 
-## Architecture
+Its purpose is to make composition coherent without making product teams wait for a new component, variant or design handoff every time a workflow differs.
+
+## The model
+
+```text
+Noctilux
+├── Visual constraints   → tokens and themes
+├── Proven paths         → opt-in UI recipes
+├── Behavioral contracts → semantics, accessibility and headless behavior
+└── Composition rules    → code-first guidance for people and AI agents
+             ↓
+     Product-owned interfaces and workflows
+```
+
+| Layer | What it provides | What remains outside |
+|---|---|---|
+| Tokens and themes | Visual boundaries: color, type, spacing, geometry and motion | Product-specific visual exceptions |
+| Behavioral primitives | Small semantic building blocks and accessible interaction behavior | Prescribed screen layouts and business logic |
+| UI Recipes | Tested starting points for recurring tasks, states and flows | Domain validation, permissions, persistence and product decisions |
+| Composition rules | Constraints, decision criteria and guidance for humans/agents | Automatic authority to change application architecture |
+| Applications | Their own workflows, data, permissions, events and interface composition | — |
+
+## Repository map
 
 ```text
 noctilux/
-├── docs/                         # Architecture, decisions, design contract and migration guides
+├── docs/                         # Architecture, contracts and adoption guidance
 ├── examples/                     # Runnable/reference integrations
 │   └── html/
 ├── packages/
-│   ├── core/                     # Framework-agnostic tokens, CSS, JS, themes and patterns
+│   ├── core/                     # Framework-agnostic tokens, CSS, JS and recipes
 │   │   ├── src/
 │   │   │   ├── css/
 │   │   │   │   ├── tokens.css
 │   │   │   │   ├── base.css
-│   │   │   │   ├── components/
-│   │   │   │   ├── patterns/
+│   │   │   │   ├── components/   # Low-level semantic building blocks
+│   │   │   │   ├── patterns/     # Optional compositions and recipes
 │   │   │   │   └── themes/
 │   │   │   └── js/
-│   │   ├── scripts/              # Build, lint, migration and tests
-│   │   └── dist/                 # Generated distribution; never edit manually
+│   │   ├── scripts/
+│   │   └── dist/                 # Generated output; never edit manually
 │   ├── phoenix/                  # Phoenix / LiveView integration
 │   └── react/                    # React adapter
-├── README.md
-└── package.json
+└── README.md
 ```
 
-## Architecture and ownership
+## Start here
 
-| Layer | Owns | Does not own |
-|---|---|---|
-| Tokens / themes | Color, typography, spacing, geometry, motion | Product-specific exceptions |
-| Core primitives | Buttons, badges, inputs, tables, dialogs, cards | Fetching, permissions, persistence |
-| UI Recipes | Repeatable flows and UI states | Domain rules and business workflows |
-| Framework adapters | Idiomatic integration for Phoenix / React | A separate design language |
-| Application | Domain modules, data, authorization, events and workflows | Forked copies of shared UI |
+1. [Composition model](docs/COMPOSITION_MODEL.md) — principles and boundaries.
+2. [Composition rules for AI and developers](docs/AI_COMPOSITION_RULES.md) — actionable constraints.
+3. [Visual contract](docs/DESIGN_BRIEF.md) — tokens, visual coherence and accessibility baseline.
+4. [UI Recipes](docs/UI_RECIPES.md) — reusable solutions for recurring tasks.
+5. [Integration](docs/INTEGRATION.md) — consume the engine from an application.
+6. [Repository structure](docs/REPOSITORY_STRUCTURE.md) — source ownership.
+7. [Contributing](docs/CONTRIBUTING.md) — change and validation workflow.
 
-## Getting started
-
-Read [Integration](docs/INTEGRATION.md), [Design brief](docs/DESIGN_BRIEF.md), [Repository structure](docs/REPOSITORY_STRUCTURE.md), [Contributing](docs/CONTRIBUTING.md) and [UI Recipes](docs/UI_RECIPES.md).
+## Development
 
 From `packages/core`:
 
@@ -52,17 +71,18 @@ npm test
 npm run build
 ```
 
-The base stylesheet is `src/css/noctilux.css`. Optional patterns and themes are emitted separately under `dist/patterns/` and `dist/themes/`. Generated files in `dist/` are outputs, not sources of truth.
+The base stylesheet is `src/css/noctilux.css`. Optional recipes and themes are emitted separately under `dist/patterns/` and `dist/themes/`. Generated files in `dist/` are outputs, not sources of truth.
 
-## Contribution rules
+## Contribution principles
 
-1. Change source files under `packages/*/src`; regenerate `dist/` with the build.
-2. Shared tokens have one source: `packages/core/src/css/tokens.css`.
-3. Put general controls in core; put repeatable cross-app workflows in recipes.
-4. Keep application-specific modules in the consuming application.
-5. Promote a recipe only after a pattern is validated in more than one product.
-6. Preserve backwards compatibility or document the migration path.
+- Start from the user task and required behavior, not from a request to add a component.
+- Prefer composing existing semantics and tokens over growing a variant API.
+- Keep recipes opt-in, task-oriented and explicit about states.
+- Keep domain workflows in the consuming application.
+- Promote a recipe only after evidence of reuse across products.
+- Treat accessibility, responsive behavior and failure states as part of the solution.
+- Never edit generated output directly; rebuild it from source.
 
 ## Red-Mini
 
-Red-Mini is a consumer/reference application, not a subpackage of Noctilux. Its upstream is [xuxax/Red-Mini](https://github.com/xuxax/Red-Mini). The adoption plan lives in [MIGRATION_REDMINI.md](docs/MIGRATION_REDMINI.md). Do not copy its domain code into this repository.
+Red-Mini is a consumer/reference application, not a subpackage of Noctilux. Its upstream is [xuxax/Red-Mini](https://github.com/xuxax/Red-Mini). The migration plan lives in [MIGRATION_REDMINI_V2.md](docs/MIGRATION_REDMINI_V2.md). Domain code remains in the consuming application.
