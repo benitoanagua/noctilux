@@ -1,0 +1,90 @@
+/* Noctilux — Layout de página: secciones, encabezados y acciones (agnóstico del shell) */
+
+
+.nx-content-area {
+  padding: var(--nx-space-md);
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .nx-content-area { padding: var(--nx-space-lg); }}
+
+.nx-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nx-header-actions .nx-btn-sm {
+  height: 36px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+
+.nx-header-title-group {
+   display: flex;
+   align-items: center;
+   gap: 12px;
+}
+.nx-section-container {
+   display: flex;
+   flex-direction: column;
+   gap: var(--nx-space-lg);
+   animation: fadeSlideUp var(--nx-dur-slow) var(--nx-ease-std);
+}
+
+.nx-section-header {
+   display: flex;
+   flex-direction: column;
+   gap: var(--nx-space-md);
+   border-bottom: 2px solid var(--nx-border);
+   padding-bottom: var(--nx-space-md);
+   margin-bottom: var(--nx-space-md);
+}
+
+@media (min-width: 640px) {
+   .nx-section-header {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+   }}
+
+.nx-header-actions {
+   display: flex;
+   gap: 12px;
+   align-items: center;
+}
+
+@media (max-width: 640px) {
+   .nx-header-actions {
+      width: 100%;
+   }
+   .nx-header-actions .nx-btn {
+      flex: 1;
+      justify-content: center;
+   }}
+
+.nx-section-title {
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+}
+
+.nx-section-title h2 {
+   font-family: var(--nx-font-sans);
+   font-size: 1.75rem;
+   font-weight: 850;
+   color: var(--nx-text);
+   letter-spacing: -0.02em;
+   text-transform: uppercase;
+}
+
+.nx-section-subtitle {
+   font-family: var(--nx-font-mono);
+   font-size: 10px;
+   font-weight: 800;
+   color: var(--nx-accent);
+   letter-spacing: 0.15em;
+   text-transform: uppercase;
+}

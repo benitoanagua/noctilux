@@ -1,0 +1,73 @@
+/* 
+   ═══════════════════════════════════════════════════════════════════
+   Progress Indicators (Centralized)
+   Philosophy: Kinetic Feedback, Glowing Accents, Technical Density
+   ═══════════════════════════════════════════════════════════════════ 
+*/
+
+.nx-progress-bg {
+  height: 4px;
+  background: var(--nx-bg);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgb(var(--nx-ink-rgb) / 0.03);
+  position: relative;
+  width: 100%;
+}
+
+.nx-progress-fill {
+  height: 100%;
+  width: var(--nx-progress, 0%);
+  border-radius: inherit;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 1;
+}
+
+/* Glowing variant */
+.nx-progress-fill.nx-glow {
+  box-shadow: 0 0 10px currentColor;
+}
+
+/* Color Variants */
+.nx-progress-fill.nx-done,
+.nx-progress-fill.nx-success {
+  background: var(--nx-accent);
+  color: var(--nx-accent);
+}
+
+.nx-progress-fill.nx-sending,
+.nx-progress-fill.nx-info {
+  background: var(--nx-info);
+  color: var(--nx-info);
+}
+
+.nx-progress-fill.nx-failed,
+.nx-progress-fill.nx-danger {
+  background: var(--nx-danger);
+  color: var(--nx-danger);
+}
+
+.nx-progress-fill.nx-warning {
+  background: var(--nx-warning);
+  color: var(--nx-warning);
+}
+
+/* Risk Monitor specific (legacy compatibility if needed, but we'll try to refactor usage) */
+.nx-risk-progress-bg {
+  height: 4px;
+  border-radius: 2px;
+  width: 100%; /* Changed from 80% to be responsive, wrapper handles width */
+  background: var(--nx-surface-2);
+  position: relative;
+  overflow: hidden;
+}
+
+.nx-risk-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 8px currentColor;
+  transition: width 0.6s var(--nx-ease-std);
+}

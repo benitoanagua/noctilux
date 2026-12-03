@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noctilux — catálogo (HTML puro)</title>
+<link rel="stylesheet" href="noctilux.css">
+<link rel="stylesheet" href="ember.css">
+<link rel="stylesheet" href="paper.css">
+</head>
+<body class="nx-root">
+<main class="nx-content-area">
+  <header class="nx-section-header">
+    <div class="nx-section-title"><span class="nx-section-subtitle">Design system</span><h2>Noctilux</h2></div>
+    <div class="nx-header-actions">
+      <button class="nx-btn nx-btn-ghost nx-btn-sm" onclick="document.documentElement.removeAttribute('data-nx-theme')">Neon</button>
+      <button class="nx-btn nx-btn-ghost nx-btn-sm" onclick="document.documentElement.dataset.nxTheme='ember'">Ember</button>
+      <button class="nx-btn nx-btn-ghost nx-btn-sm" onclick="document.documentElement.dataset.nxTheme='paper'">Paper</button>
+    </div>
+  </header>
+  <section class="nx-section-container">
+    <h3>Botones</h3>
+    <div class="nx-header-actions">
+      <button class="nx-btn nx-btn-primary">Primary</button><button class="nx-btn nx-btn-secondary">Secondary</button>
+      <button class="nx-btn nx-btn-ghost">Ghost</button><button class="nx-btn nx-btn-success">Success</button>
+      <button class="nx-btn nx-btn-danger">Danger</button><button class="nx-btn nx-btn-primary" disabled>Disabled</button>
+      <button class="nx-btn nx-btn-primary" data-nx-modal-open="#demo">Abrir modal</button>
+    </div>
+    <h3>Badges · Toggle · Avatar</h3>
+    <div class="nx-header-actions">
+      <span class="nx-badge nx-badge-success">success</span><span class="nx-badge nx-badge-info">info</span>
+      <span class="nx-badge nx-badge-warning">warning</span><span class="nx-badge nx-badge-error">error</span><span class="nx-badge nx-badge-muted">muted</span>
+      <button class="nx-toggle" data-nx-toggle aria-pressed="false"><span class="nx-toggle-dot"></span><span class="nx-toggle-label">TOGGLE</span></button>
+      <div class="nx-avatar-sm">AB<span class="nx-status-glow nx-online"></span></div>
+    </div>
+    <h3>Progreso</h3>
+    <div class="nx-progress-bg"><div class="nx-progress-fill nx-glow" style="--nx-progress: 64%"></div></div>
+    <h3>Formulario con limitador (data-nx-limit)</h3>
+    <div class="nx-fieldset-group"><label><span class="nx-fieldset-label">Título (máx. 12)</span><input class="nx-input" data-nx-limit="12" value="Texto demasiado largo"></label></div>
+    <h3>Estado vacío</h3>
+    <div class="nx-empty-state"><div class="nx-empty-state-content"><h3>Sin datos</h3><p>Aún no hay registros.</p></div></div>
+  </section>
+</main>
+<div id="demo" class="nx-modal-root nx-hidden">
+  <div class="nx-modal-backdrop"></div>
+  <div class="nx-modal-wrapper"><div class="nx-modal-container nx-modal-sm"><div class="nx-modal-inner-content">
+    <h3>Modal accesible</h3><p>ESC, click fuera y Tab atrapado, sin framework.</p>
+    <button class="nx-btn nx-btn-primary" data-nx-modal-close>Cerrar</button>
+  </div></div></div>
+</div>
+<script src="noctilux.iife.js"></script>
+<script>Noctilux.observe()</script>
+</body></html>

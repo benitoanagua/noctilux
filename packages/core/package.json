@@ -1,0 +1,39 @@
+{
+  "name": "noctilux",
+  "version": "0.1.0",
+  "description": "Noctilux — design system oscuro, plano y de alta densidad. CSS puro + tokens + comportamientos vanilla; agnóstico de framework.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "src"
+  ],
+  "style": "dist/noctilux.css",
+  "main": "dist/noctilux.esm.js",
+  "module": "dist/noctilux.esm.js",
+  "unpkg": "dist/noctilux.iife.js",
+  "exports": {
+    ".": {
+      "import": "./dist/noctilux.esm.js",
+      "default": "./dist/noctilux.iife.js"
+    },
+    "./css": "./dist/noctilux.css",
+    "./css/min": "./dist/noctilux.min.css",
+    "./css/themes/*": "./dist/themes/*",
+    "./css/patterns/*": "./dist/patterns/*",
+    "./tokens.json": "./dist/tokens.json",
+    "./tailwind": "./dist/tailwind-preset.cjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "node scripts/lint.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.4",
+    "jsdom": "^31.0.1"
+  }
+}

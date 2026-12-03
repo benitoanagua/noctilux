@@ -1,0 +1,268 @@
+/* 
+   ═══════════════════════════════════════════════════════════════════
+   Neon Buttons (v1.1 Geist Standard)
+   ═══════════════════════════════════════════════════════════════════ 
+*/
+
+.nx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nx-space-xs);
+  padding: 12px 28px;
+  border-radius: 12px;
+  font-family: var(--nx-font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all var(--nx-dur-base) var(--nx-ease-std);
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  text-transform: uppercase;
+}
+
+.nx-btn i, .nx-btn svg {
+  stroke-width: 2.4px !important;
+  flex-shrink: 0;
+}
+
+.nx-btn:active {
+  transform: scale(0.97);
+  transition-duration: var(--nx-dur-instant);
+}
+
+/* Primary: acento sólido */
+.nx-btn-primary {
+  background: var(--nx-accent);
+  color: var(--nx-on-accent);
+  border: none;
+}
+
+.nx-btn-primary:hover {
+  filter: brightness(1.1);
+  box-shadow: var(--nx-glow-md);
+}
+
+/* Ghost: transparente con borde de acento */
+.nx-btn-ghost {
+  background: transparent;
+  border: 1px solid rgb(var(--nx-accent-rgb) / 0.4);
+  color: var(--nx-accent);
+}
+
+.nx-btn-ghost:hover {
+  background: rgb(var(--nx-accent-rgb) / 0.08);
+  border-color: var(--nx-accent);
+}
+
+/* Secondary: superficie-2 con borde */
+.nx-btn-secondary {
+  background: var(--nx-surface-2);
+  border: 1px solid var(--nx-border);
+  color: var(--nx-text);
+}
+
+.nx-btn-secondary:hover {
+  border-color: rgb(var(--nx-muted-rgb) / 0.5);
+}
+
+.nx-btn-sm {
+  padding: 8px 20px;
+  font-size: 12px;
+}
+
+.nx-btn-xs {
+  padding: 6px 14px;
+  font-size: 10px;
+  border-radius: 8px;
+}
+
+.nx-btn-lg {
+  padding: 16px 32px;
+  font-size: 16px;
+}
+
+.nx-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.nx-btn-full {
+  width: 100%;
+}
+
+/* Danger Button: Red Accent for Destructive Actions */
+.nx-btn-danger,
+.nx-btn-primary.nx-danger {
+  background: var(--nx-danger);
+  color: white;
+  border: none;
+}
+
+.nx-btn-danger:hover,
+.nx-btn-primary.nx-danger:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 0 20px rgb(var(--nx-danger-rgb) / 0.3);
+}
+
+.nx-btn-success {
+  background: rgb(var(--nx-accent-rgb) / 0.15);
+  border: 1px solid var(--nx-accent);
+  color: var(--nx-accent);
+}
+
+.nx-btn-success:hover {
+  background: var(--nx-accent);
+  color: var(--nx-on-accent);
+  box-shadow: var(--nx-glow-md);
+}
+
+.nx-btn-warning {
+  background: rgb(var(--nx-warning-rgb) / 0.15);
+  border: 1px solid var(--nx-warning);
+  color: var(--nx-warning);
+}
+
+.nx-btn-warning:hover {
+  background: var(--nx-warning);
+  color: var(--nx-bg);
+  box-shadow: 0 0 15px rgb(var(--nx-warning-rgb) / 0.3);
+}
+
+.nx-btn-ghost.nx-danger {
+  border-color: rgb(var(--nx-danger-rgb) / 0.3);
+  color: var(--nx-danger);
+}
+
+.nx-btn-ghost.nx-danger:hover {
+  background: rgb(var(--nx-danger-rgb) / 0.08);
+  border-color: var(--nx-danger);
+}
+
+
+/* Icon Buttons (Floating Actions - Standardized v2) */
+.nx-btn-action-float,
+.nx-btn-neon-mini {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: transparent !important;
+  border: 1.5px solid rgb(var(--nx-ink-rgb) / 0.15);
+  color: #fff !important; /* fijo: sobre fondo semántico saturado */
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 0;
+  opacity: 0.7;
+}
+
+.nx-btn-neon-mini {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--nx-surface-2) !important;
+  border: 1px solid var(--nx-border);
+  color: var(--nx-muted) !important;
+  opacity: 1;
+}
+
+.nx-btn-icon-ghost {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--nx-muted);
+  cursor: pointer;
+  transition: all var(--nx-dur-fast) var(--nx-ease-std);
+  padding: 0;
+}
+
+.nx-btn-icon-ghost:hover {
+  background: rgb(var(--nx-ink-rgb) / 0.08);
+  color: var(--nx-text);
+}
+
+.nx-btn-icon-ghost.nx-danger:hover {
+  background: rgb(var(--nx-danger-rgb) / 0.08);
+  color: var(--nx-danger);
+}
+
+.nx-btn-icon-ghost i,
+.nx-btn-icon-ghost svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.2px;
+}
+
+.nx-btn-action-float:hover,
+.nx-btn-neon-mini:hover {
+  transform: translateY(-2px);
+  opacity: 1 !important;
+  background: rgb(var(--nx-ink-rgb) / 0.05) !important;
+}
+
+.nx-btn-neon-mini:hover {
+  background: var(--nx-bg) !important;
+  color: var(--nx-accent) !important;
+  border-color: var(--nx-accent);
+  box-shadow: 0 0 15px rgb(var(--nx-accent-rgb) / 0.2);
+}
+
+.nx-btn-neon-mini.nx-active {
+  background: var(--nx-accent) !important;
+  color: var(--nx-bg) !important;
+  border-color: var(--nx-accent);
+  box-shadow: 0 0 20px rgb(var(--nx-accent-rgb) / 0.3);
+}
+
+.nx-btn-action-float i,
+.nx-btn-action-float svg,
+.nx-btn-neon-mini i,
+.nx-btn-neon-mini svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.2px;
+  color: inherit !important;
+  stroke: currentColor !important;
+}
+
+.nx-btn-neon-mini i,
+.nx-btn-neon-mini svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* VARIANTES SEMÁNTICAS (EN HOVER) */
+
+/* DEFAULT / SUCCESS -> TEAL */
+.nx-btn-action-float:hover,
+.nx-btn-action-float.nx-edit:hover,
+.nx-btn-action-float.nx-success:hover {
+  color: var(--nx-accent) !important;
+  border-color: var(--nx-accent) !important;
+  box-shadow: 0 0 10px rgb(var(--nx-accent-rgb) / 0.2);
+}
+
+/* DANGER -> RED */
+.nx-btn-action-float.nx-danger:hover,
+.nx-btn-neon-mini.nx-danger:hover {
+  color: var(--nx-danger) !important;
+  border-color: var(--nx-danger) !important;
+  box-shadow: 0 0 10px rgb(var(--nx-danger-rgb) / 0.2);
+}
+
+/* WARNING -> AMBER */
+.nx-btn-action-float.nx-warning:hover {
+  color: var(--nx-warning) !important;
+  border-color: var(--nx-warning) !important;
+  box-shadow: 0 0 10px rgb(var(--nx-warning-rgb) / 0.2);
+}

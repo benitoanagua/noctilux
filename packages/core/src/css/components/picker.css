@@ -1,0 +1,265 @@
+/* 
+   ═══════════════════════════════════════════════════════════════════
+   Media Picker Components (Standardized)
+   ═══════════════════════════════════════════════════════════════════ 
+*/
+
+.nx-image-picker-grid, 
+.nx-video-picker-grid,
+.nx-media-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 12px;
+    max-height: 280px;
+    overflow-y: auto;
+    background: rgb(var(--nx-shadow-rgb) / 0.3);
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--nx-border);
+    scrollbar-width: thin;
+    scrollbar-color: var(--nx-accent) rgb(var(--nx-ink-rgb) / 0.05);
+}
+
+.nx-video-picker-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+
+.nx-media-picker-grid::-webkit-scrollbar,
+.nx-image-picker-grid::-webkit-scrollbar, 
+.nx-video-picker-grid::-webkit-scrollbar {
+    width: 6px;
+}
+.nx-media-picker-grid::-webkit-scrollbar-thumb,
+.nx-image-picker-grid::-webkit-scrollbar-thumb, 
+.nx-video-picker-grid::-webkit-scrollbar-thumb {
+    background-color: var(--nx-accent);
+    border-radius: 10px;
+}
+
+/* ─── PICKER ITEM ─── */
+.nx-picker-item {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: var(--nx-surface-2);
+  border: 1px solid var(--nx-border);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nx-picker-item:hover {
+  border-color: var(--nx-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgb(var(--nx-shadow-rgb) / 0.5);
+}
+
+.nx-picker-item.nx-active {
+  border-color: var(--nx-accent);
+  border-width: 2px;
+}
+
+.nx-picker-item img, 
+.nx-picker-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.nx-picker-item:hover img,
+.nx-picker-item:hover video,
+.nx-picker-item.nx-active img,
+.nx-picker-item.nx-active video {
+  opacity: 1;
+}
+
+
+.nx-picker-item-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 6px 8px;
+  background: linear-gradient(transparent, rgb(var(--nx-shadow-rgb) / 0.8));
+  color: var(--nx-text);
+  font-family: var(--nx-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nx-picker-active-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--nx-accent-rgb) / 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--nx-accent);
+}
+
+.nx-picker-active-overlay i {
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(0 0 10px rgb(var(--nx-shadow-rgb) / 0.5));
+}
+
+.nx-video-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: rgb(var(--nx-shadow-rgb) / 0.2);
+  pointer-events: none;
+}
+
+.nx-video-overlay i {
+  width: 24px;
+  height: 24px;
+  opacity: 0.8;
+}
+
+
+/* Support for hidden radio pattern (used in overview) */
+.nx-picker-item-label .nx-hidden-radio:checked + .nx-picker-item.nx-active {
+  border-color: var(--nx-accent);
+  box-shadow: 0 0 20px rgb(var(--nx-accent-rgb) / 0.4);
+}
+
+.nx-picker-item.nx-disabled {
+  opacity: 0.4;
+  cursor: not-allowed !important;
+  pointer-events: none;
+  filter: grayscale(1);
+}
+
+.nx-picker-item-label .nx-hidden-radio:checked + .nx-picker-item {
+   border-color: var(--nx-accent);
+   background: rgb(var(--nx-accent-rgb) / 0.05);
+   box-shadow: 0 0 15px -2px rgb(var(--nx-accent-rgb) / 0.4);
+   transform: scale(0.98);
+}
+
+/* ─── PICKER LAYOUT (Standardized) ─── */
+.nx-media-picker-content {
+  padding: 0;
+  max-height: 65vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.nx-picker-thumb-wrapper {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  background: var(--nx-bg);
+}
+
+.nx-picker-footer {
+  padding: 10px 12px;
+  background: rgb(var(--nx-shadow-rgb) / 0.2);
+  flex-grow: 1;
+}
+
+.nx-picker-caption {
+  font-size: 11px;
+  color: var(--nx-text);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.nx-picker-empty {
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--nx-muted);
+}
+
+.nx-picker-empty i {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+  opacity: 0.2;
+}
+
+/* ─── STATUS & FLAGS ─── */
+.nx-expired-item {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+.nx-cms-status-expired {
+  font-family: var(--nx-font-mono);
+  font-size: 8px;
+  font-weight: 850;
+  color: var(--nx-danger);
+  text-transform: uppercase;
+  margin-top: 4px;
+  display: block;
+}
+
+/* ─── COMPACT PICKER (used inside template config panel) ─── */
+.nx-media-picker-grid.nx-compact-picker {
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  max-height: 160px;
+  padding: 10px;
+  gap: 8px;
+}
+
+/* ─── TEMPLATE MEDIA WARNING ─── */
+.nx-template-media-warning {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgb(var(--nx-warning-rgb) / 0.08);
+  border: 1px solid rgb(var(--nx-warning-rgb) / 0.35);
+  border-radius: 8px;
+  color: var(--nx-warning);
+  font-family: var(--nx-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.nx-template-media-warning i {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* ─── DOCUMENT PICKER ITEM ─── */
+.nx-doc-picker-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--nx-surface);
+  border: 1px solid var(--nx-border);
+  padding: 12px 8px;
+}
+
+.nx-doc-picker-item .nx-doc-icon {
+  color: var(--nx-accent);
+  margin-bottom: 6px;
+}
+
+.nx-doc-picker-item .nx-doc-icon i {
+  width: 24px;
+  height: 24px;
+}
+
+.nx-doc-picker-item .nx-doc-name {
+  font-family: var(--nx-font-mono);
+  font-size: 9px;
+  text-align: center;
+  word-break: break-all;
+  max-width: 100%;
+  color: var(--nx-muted);
+  line-height: 1.2;
+}

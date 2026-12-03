@@ -1,0 +1,265 @@
+/* 
+   ═══════════════════════════════════════════════════════════════════
+   Neon Modals (v1.2 Geist)
+   ═══════════════════════════════════════════════════════════════════ 
+*/
+
+.nx-modal-root {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: block; /* Managed by JS.show/hide */
+}
+
+.nx-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(var(--nx-shadow-rgb) / 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.nx-modal-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  pointer-events: none;
+}
+
+.nx-modal-container {
+  background: var(--nx-surface);
+  border: 1px solid var(--nx-border);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 600px; /* Default MD */
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: auto;
+  box-shadow: 0 20px 60px rgb(var(--nx-shadow-rgb) / 0.5);
+  position: relative;
+}
+
+/* Sizing Classes on Container */
+.nx-modal-xs { max-width: 320px; }
+.nx-modal-sm { max-width: 440px; }
+.nx-modal-md { max-width: 600px; }
+.nx-modal-lg { max-width: 900px; }
+.nx-modal-xl { max-width: 1140px; }
+
+/* Content Wrappers */
+.nx-modal-content-wrapper, 
+.nx-modal-inner-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Modal Header ─── */
+.nx-modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--nx-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nx-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--nx-accent);
+}
+
+.nx-modal-title i { width: 20px; height: 20px; }
+
+.nx-modal-title h3 {
+  font-family: var(--nx-font-sans);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--nx-text);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.nx-modal-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: var(--nx-muted);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nx-modal-close:hover {
+  background: var(--nx-surface-2);
+  color: var(--nx-text);
+}
+
+/* ─── Modal Content Types ─── */
+.nx-modal-body-padded { padding: 24px; }
+
+.nx-modal-confirm-content {
+  padding: 40px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nx-modal-confirm-icon {
+  width: 64px;
+  height: 64px;
+  background: rgb(var(--nx-danger-rgb) / 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--nx-danger);
+  margin-bottom: 24px;
+  border: 1px solid rgb(var(--nx-danger-rgb) / 0.2);
+}
+
+.nx-modal-confirm-icon i { width: 32px; height: 32px; }
+
+.nx-modal-confirm-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--nx-text);
+  margin-bottom: 12px;
+}
+
+.nx-modal-confirm-text {
+  color: var(--nx-muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+  max-width: 320px;
+}
+
+.nx-modal-confirm-actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.nx-modal-confirm-actions .nx-btn { flex: 1; }
+
+/* ─── FORM SPECIFIC MODAL ELEMENTS ─── */
+.nx-form-label-mono {
+  display: block;
+  font-family: var(--nx-font-mono);
+  font-size: 10px;
+  color: var(--nx-muted);
+  margin-bottom: 4px; /* Reduced from 6px */
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: left; /* Explicit left alignment */
+}
+
+/* ─── Media Specific Modal Elements ─── */
+.nx-radio-group-themed {
+  display: flex;
+  background: var(--nx-bg);
+  padding: 4px;
+  border-radius: 12px;
+  margin: 20px 24px 0;
+  border: 1px solid var(--nx-border);
+}
+
+.nx-radio-group-themed .nx-radio-label {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--nx-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--nx-muted);
+  transition: all 0.2s;
+}
+
+.nx-radio-group-themed .nx-radio-label.nx-active {
+  background: var(--nx-accent);
+  color: var(--nx-bg);
+}
+
+.nx-modal-form-body {
+  padding: 24px;
+}
+
+/* ─── MEDIA PREVIEW MODAL ─── */
+.nx-modal-preview-body {
+  background: rgb(0 0 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+.nx-modal-preview-body img,
+.nx-modal-preview-body video {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  display: block;
+  border-radius: 0; /* Clear any inherited radius */
+}
+
+.nx-modal-preview-footer {
+  padding: 24px;
+  background: var(--nx-surface);
+  border-top: 1px solid var(--nx-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.nx-preview-caption {
+  font-family: var(--nx-font-sans);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--nx-text);
+  margin: 0;
+}
+
+/* SYNCHRONIZED META GROUP */
+.nx-preview-meta-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+
+.nx-preview-meta-tech {
+  font-family: var(--nx-font-mono);
+  font-size: 10px;
+  color: var(--nx-muted);
+  letter-spacing: 0.02em;
+  opacity: 0.6;
+  padding: 2px 0;
+}
+
+.nx-modal-footer-neon {
+   display: flex;
+   justify-content: flex-end;
+   gap: 12px;
+   margin-top: 32px;
+   padding: 12px 0 24px 0;
+   border-top: 1px solid var(--nx-border-subtle);
+}

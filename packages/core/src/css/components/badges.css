@@ -1,0 +1,110 @@
+/* 
+   ═══════════════════════════════════════════════════════════════════
+   Neon Badges
+   ═══════════════════════════════════════════════════════════════════ 
+*/
+
+.nx-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-family: var(--nx-font-mono);
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: all var(--nx-dur-base) var(--nx-ease-std);
+}
+
+/* ─── VARIANTS ─── */
+
+/* Success / Ready / Online */
+.nx-badge-success, .nx-badge-ready, .nx-badge-online {
+  background: rgb(var(--nx-accent-rgb) / 0.08);
+  border-color: rgb(var(--nx-accent-rgb) / 0.3);
+  color: var(--nx-accent);
+  box-shadow: 0 0 10px rgb(var(--nx-accent-rgb) / 0.05);
+}
+
+/* Info / Pending / Blue */
+.nx-badge-info, .nx-badge-pending {
+  background: rgb(var(--nx-info-rgb) / 0.1);
+  border-color: rgb(var(--nx-info-rgb) / 0.3);
+  color: var(--nx-info);
+}
+
+/* Error / Danger / Critical */
+.nx-badge-error, .nx-badge-danger {
+  background: rgb(var(--nx-danger-rgb) / 0.08);
+  border-color: rgb(var(--nx-danger-rgb) / 0.3);
+  color: var(--nx-danger);
+}
+
+/* Warning / Alert */
+.nx-badge-warning {
+  background: rgb(var(--nx-warning-rgb) / 0.08);
+  border-color: rgb(var(--nx-warning-rgb) / 0.3);
+  color: var(--nx-warning);
+}
+
+/* Muted / Offline / Neutral */
+.nx-badge-muted, .nx-badge-offline {
+  background: rgb(var(--nx-muted-rgb) / 0.08);
+  border-color: rgb(var(--nx-muted-rgb) / 0.25);
+  color: var(--nx-muted);
+}
+
+/* Primary / Highlight */
+.nx-badge-primary {
+  background: rgb(var(--nx-ink-rgb) / 0.05);
+  border-color: rgb(var(--nx-ink-rgb) / 0.15);
+  color: var(--nx-text);
+}
+
+
+/* ─── SIZES ─── */
+.nx-badge-sm {
+  padding: 2px 10px;
+  font-size: 8px;
+}
+
+.nx-badge-xs {
+  padding: 1px 6px;
+  font-size: 8px;
+  letter-spacing: 0.05em;
+}
+
+.nx-badge-micro {
+  font-size: 9px;
+  font-family: var(--nx-font-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ─── HOVER EFFECTS (Optional for interactive badges) ─── */
+.nx-badge-interactive:hover {
+  filter: brightness(1.2);
+  transform: translateY(-1px);
+  cursor: pointer;
+}
+/* ─── SPECIALS ─── */
+.nx-badge-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgb(var(--nx-surface-rgb) / 0.4);
+  border: 1px solid var(--nx-border);
+  padding: 0 14px;
+  border-radius: 100px;
+  font-family: var(--nx-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--nx-text);
+  letter-spacing: 0.02em;
+  height: 32px;
+  line-height: 1;
+}

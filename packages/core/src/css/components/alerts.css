@@ -1,0 +1,337 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Toast System (Neon/Glassmorphism)
+   ═══════════════════════════════════════════════════════════════════ */
+
+.nx-flash-container {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column-reverse; /* Newest toasts appear at the bottom */
+    gap: 16px;
+    max-width: 420px;
+    width: calc(100% - 64px);
+    pointer-events: none; /* Let clicks pass through if empty */
+}
+
+.nx-toast {
+    pointer-events: auto; /* Re-enable for the toast itself */
+    background: rgb(var(--nx-surface-rgb) / 0.85); /* Use RGB variable if available or fallback */
+    background: rgb(var(--nx-surface-rgb) / 0.85);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgb(var(--nx-ink-rgb) / 0.08);
+    border-radius: 18px;
+    padding: 16px 20px;
+    box-shadow: 
+        0 20px 40px rgb(var(--nx-shadow-rgb) / 0.4),
+        0 0 0 1px rgb(var(--nx-ink-rgb) / 0.05);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all var(--nx-dur-base) var(--nx-ease-std);
+    cursor: pointer;
+    user-select: none;
+    overflow: hidden; /* Ensures progress bar clips correctly to border-radius */
+}
+
+/* ── Connectivity Specific (Semantic State) ──────────────────── */
+
+.nx-toast-hidden {
+    display: none !important;
+}
+
+#client-error.nx-toast {
+    display: none;
+}
+
+/* ── Semantic Transitions (LiveView) ─────────────────────────── */
+
+.nx-toast-entrance {
+    transition: all 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nx-toast-start {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+}
+
+.nx-toast-end {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.nx-toast-exit {
+    transition: all 200ms ease-in;
+}
+
+.nx-toast-exit-start {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.nx-toast-exit-end {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+}
+
+.nx-toast:hover {
+    transform: translateY(-2px);
+    background: rgb(var(--nx-surface-rgb) / 0.95);
+    border-color: rgb(var(--nx-ink-rgb) / 0.15);
+}
+
+.nx-toast.nx-toast-info {
+    border-color: rgb(var(--nx-info-rgb) / 0.4);
+    box-shadow: 0 15px 35px rgb(var(--nx-shadow-rgb) / 0.4), 0 0 15px rgb(var(--nx-info-rgb) / 0.15);
+}
+
+.nx-toast.nx-toast-success {
+    border-color: rgb(var(--nx-accent-rgb) / 0.4);
+    box-shadow: 0 15px 35px rgb(var(--nx-shadow-rgb) / 0.4), 0 0 15px rgb(var(--nx-accent-rgb) / 0.15);
+}
+
+.nx-toast.nx-toast-warning {
+    border-color: rgb(var(--nx-warning-rgb) / 0.4);
+    box-shadow: 0 15px 35px rgb(var(--nx-shadow-rgb) / 0.4), 0 0 15px rgb(var(--nx-warning-rgb) / 0.15);
+}
+
+.nx-toast.nx-toast-error {
+    border-color: rgb(var(--nx-danger-rgb) / 0.4);
+    box-shadow: 0 15px 35px rgb(var(--nx-shadow-rgb) / 0.4), 0 0 15px rgb(var(--nx-danger-rgb) / 0.15);
+}
+
+.nx-toast-icon-wrapper {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgb(var(--nx-ink-rgb) / 0.03);
+}
+
+.nx-toast-info .nx-toast-icon-wrapper {
+    color: var(--nx-info);
+    background: rgb(var(--nx-info-rgb) / 0.1);
+}
+
+.nx-toast-success .nx-toast-icon-wrapper {
+    color: var(--nx-accent);
+    background: rgb(var(--nx-accent-rgb) / 0.1);
+}
+
+.nx-toast-warning .nx-toast-icon-wrapper {
+    color: var(--nx-warning);
+    background: rgb(var(--nx-warning-rgb) / 0.1);
+}
+
+.nx-toast-error .nx-toast-icon-wrapper {
+    color: var(--nx-danger);
+    background: rgb(var(--nx-danger-rgb) / 0.1);
+}
+
+.nx-toast-icon-wrapper i {
+    width: 20px;
+    height: 20px;
+}
+
+.nx-toast-body {
+    flex: 1;
+}
+
+.nx-toast-title {
+    display: block;
+    font-family: var(--nx-font-mono);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+    color: rgb(var(--nx-ink-rgb) / 0.4);
+}
+
+.nx-toast-message {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--nx-text);
+    line-height: 1.4;
+}
+
+.nx-toast-close-btn {
+    background: transparent;
+    border: none;
+    color: rgb(var(--nx-ink-rgb) / 0.3);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--nx-dur-fast);
+}
+
+.nx-toast-close-btn:hover {
+    background: rgb(var(--nx-ink-rgb) / 0.08);
+    color: white;
+}
+
+.nx-toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: rgb(var(--nx-ink-rgb) / 0.2);
+    transform-origin: left;
+    animation: toast-progress-bar 6s linear forwards;
+}
+
+.nx-toast-info .nx-toast-progress {
+    background: var(--nx-info);
+    box-shadow: 0 0 10px var(--nx-info);
+}
+
+.nx-toast-success .nx-toast-progress {
+    background: var(--nx-accent);
+    box-shadow: 0 0 10px var(--nx-accent);
+}
+
+.nx-toast-warning .nx-toast-progress {
+    background: var(--nx-warning);
+    box-shadow: 0 0 10px var(--nx-warning);
+}
+
+.nx-toast-error .nx-toast-progress {
+    background: var(--nx-danger);
+    box-shadow: 0 0 10px var(--nx-danger);
+}
+
+@keyframes toast-progress-bar {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
+@keyframes toast-slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px) translateX(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) translateX(0) scale(1);
+    }
+}
+
+/* ─── Persistent Inline Notices (Based on Toast System) ─── */
+.nx-notice {
+    background: rgb(var(--nx-surface-rgb) / 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgb(var(--nx-ink-rgb) / 0.05);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    margin-bottom: var(--nx-space-md);
+    transition: all var(--nx-dur-base) var(--nx-ease-std);
+}
+
+.nx-notice.nx-notice-warning {
+    border-color: rgb(var(--nx-warning-rgb) / 0.2);
+    background: rgb(var(--nx-warning-rgb) / 0.03);
+}
+
+.nx-notice.nx-notice-error {
+    border-color: rgb(var(--nx-danger-rgb) / 0.2);
+    background: rgb(var(--nx-danger-rgb) / 0.03);
+}
+
+.nx-notice.nx-notice-success {
+    border-color: rgb(var(--nx-accent-rgb) / 0.2);
+    background: rgb(var(--nx-accent-rgb) / 0.03);
+}
+
+.nx-notice.nx-notice-media {
+    align-items: center;
+}
+
+.nx-notice-icon-wrapper {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgb(var(--nx-ink-rgb) / 0.03);
+}
+
+.nx-notice-warning .nx-notice-icon-wrapper { color: var(--nx-warning); background: rgb(var(--nx-warning-rgb) / 0.1); }
+.nx-notice-error .nx-notice-icon-wrapper { color: var(--nx-danger); background: rgb(var(--nx-danger-rgb) / 0.1); }
+.nx-notice-success .nx-notice-icon-wrapper { color: var(--nx-accent); background: rgb(var(--nx-accent-rgb) / 0.1); }
+
+/* Notice Media Thumbnails */
+.nx-notice-media-thumbnail {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    overflow: hidden;
+    background: transparent;
+    align-self: flex-start;
+    border-radius: 6px;
+    border: 1px solid var(--nx-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nx-notice-media-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nx-notice-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: flex-start;
+}
+
+.nx-notice-header-label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--nx-font-mono);
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--nx-muted);
+}
+
+.nx-notice-warning .nx-notice-header-label { color: var(--nx-warning); }
+
+.nx-notice-message {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--nx-text);
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+}
+
+.nx-notice-actions {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}

@@ -1,0 +1,185 @@
+/* 
+   ═══════════════════════════════════════════════════════════════════
+   Global Reset & Typography (v1.1 Geist Standard)
+   ═══════════════════════════════════════════════════════════════════ 
+*/
+.nx-root, .nx-root *, .nx-root *::before, .nx-root *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+.nx-root {
+  background: var(--nx-bg);
+  color: var(--nx-text);
+  font-family: var(--nx-font-sans);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── NOISE TEXTURE OVERLAY (desactivable: data-nx-noise="off" en .nx-root) ─── */
+.nx-root:not([data-nx-noise="off"])::before {
+  content: ''; position: fixed; inset: 0; opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 100;
+}
+
+/* ─── TYPOGRAPHY (v1.1) ─── */
+.nx-root h1 {
+  font-size: clamp(48px, 7vw, 80px);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+}
+
+/* Hero Title Gradient */
+.nx-hero-title-gradient {
+  background: linear-gradient(135deg, var(--nx-accent), var(--nx-accent-strong));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nx-root h2 {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.nx-root h3 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* ─── GENERIC ─── */
+.nx-rotating { animation: rotate 2s linear infinite; display: inline-block; }
+.nx-icon-spin { animation: rotate 1s linear infinite !important; }
+.nx-icon-inline { display: inline-block; vertical-align: middle; margin-left: var(--nx-space-xs); }
+.nx-icon-xs { width: 0.75rem; height: 0.75rem; }
+.nx-icon-sm { width: 0.875rem; height: 0.875rem; }
+.nx-icon-standard { width: 1.125rem; height: 1.125rem; }
+.nx-icon-md { width: 1.5rem; height: 1.5rem; }
+.nx-icon-lg { width: 2rem; height: 2rem; }
+.nx-list-item-title { font-weight: 700; color: var(--nx-text); }
+.nx-list-item-content { color: var(--nx-muted); }
+.nx-section-footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--nx-border); }
+.nx-back-link-wrapper { margin: 2rem 0; width: 100%; display: flex; justify-content: center; }
+.nx-back-link { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--nx-muted); text-decoration: none; font-size: 11px; font-family: var(--nx-font-mono); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 500; transition: all var(--nx-dur-fast); }
+.nx-back-link:hover { color: var(--nx-accent); filter: drop-shadow(0 0 5px rgb(var(--nx-accent-rgb) / 0.4)); }
+.nx-back-link i { width: 14px; height: 14px; margin-right: 2px; }
+.nx-text-accent { color: var(--nx-accent); }
+.nx-text-danger { color: var(--nx-danger); }
+.nx-screen-reader-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+.nx-text-muted { color: var(--nx-muted); }
+.nx-hidden { display: none !important; }
+
+.nx-text-accent-neon {
+  color: var(--nx-accent) !important;
+  text-shadow: 0 0 10px rgb(var(--nx-accent-rgb) / 0.4) !important;
+  background: none !important; border: none !important; padding: 0 !important; cursor: pointer; font: inherit; 
+}
+
+/* Base style for auth mini-links to ensure harmony */
+.nx-auth-link-mini-base {
+  font-family: var(--nx-font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: none !important; border: none !important; padding: 0 !important; cursor: pointer;
+  transition: all var(--nx-dur-fast);
+  font-weight: 500;
+}
+
+.nx-text-info-neon {
+  font-family: var(--nx-font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: none !important; border: none !important; padding: 0 !important; cursor: pointer;
+  color: var(--nx-info) !important;
+  text-shadow: 0 0 8px rgb(var(--nx-info-rgb) / 0.3) !important;
+}
+
+.nx-text-accent-mini {
+  font-family: var(--nx-font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: none !important; border: none !important; padding: 0 !important; cursor: pointer;
+  color: var(--nx-accent-strong) !important;
+}
+
+.nx-text-info-neon:hover, .nx-text-accent-mini:hover {
+  filter: brightness(1.2);
+  opacity: 1;
+}
+
+.nx-auth-footer-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2rem;
+  width: 100%;
+}
+
+.nx-auth-submit-spacer {
+  margin-top: 2.5rem;
+}
+
+.nx-text-info { color: var(--nx-info); }
+.nx-text-default { color: var(--nx-text); }
+
+@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* ─── UNIFIED ANIMATIONS ─── */
+@keyframes bubblePop {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.5); opacity: 0.5; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.nx-root a {
+  color: var(--nx-accent);
+  text-decoration: none !important;
+  transition: all var(--nx-dur-base) var(--nx-ease-std);
+}
+
+.nx-root a:hover {
+  filter: brightness(1.2);
+}
+
+/* Note: .section-container and .section-header are defined in layout/dashboard/base.css for dashboard pages */
+/* Note: .section-header-actions, .header-*, .section-subtitle are also defined in layout/dashboard/base.css */
+

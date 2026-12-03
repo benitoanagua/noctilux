@@ -1,0 +1,97 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Noctilux — Tokens (fuente única de verdad)
+   Contrato: ningún otro archivo del paquete define colores crudos.
+   Para cambiar de marca: sobrescribe SOLO las variables *-rgb y las
+   de superficie en un tema (ver themes/*.css). Todo lo demás deriva.
+   ═══════════════════════════════════════════════════════════════════ */
+:root {
+  /* ── Marca / acentos (canales RGB para poder usar alpha) ── */
+  --nx-accent-rgb: 37 211 102;
+  --nx-info-rgb: 52 183 241;
+  --nx-danger-rgb: 255 75 75;
+  --nx-warning-rgb: 245 158 11;
+  --nx-muted-rgb: 134 150 160;
+  --nx-ink-rgb: 255 255 255;      /* overlays claros sobre fondo oscuro */
+  --nx-surface-rgb: 17 27 33;
+  --nx-bg-rgb: 11 20 26;
+  --nx-shadow-rgb: 0 0 0;         /* sombras / scrims */
+
+  --nx-accent: rgb(var(--nx-accent-rgb));
+  --nx-accent-strong: #00A884;
+  --nx-info: rgb(var(--nx-info-rgb));
+  --nx-danger: rgb(var(--nx-danger-rgb));
+  --nx-warning: rgb(var(--nx-warning-rgb));
+  --nx-on-accent: var(--nx-bg);    /* texto sobre botón primario */
+
+  /* ── Superficies ── */
+  --nx-bg: rgb(var(--nx-bg-rgb));
+  --nx-surface: rgb(var(--nx-surface-rgb));
+  --nx-surface-2: #1A2730;
+  --nx-bubble-out: #005C4B;
+  --nx-bubble-in: #202C33;
+
+  /* ── Texto y bordes ── */
+  --nx-text: #E9EDEF;
+  --nx-muted: rgb(var(--nx-muted-rgb));
+  --nx-muted-dim: rgb(var(--nx-muted-rgb) / 0.7);
+  --nx-border: #2A3942;
+  --nx-border-subtle: rgb(var(--nx-ink-rgb) / 0.06);
+
+  /* ── Paleta de datos (bento / gráficos); no semántica ── */
+  --nx-data-1: var(--nx-accent);
+  --nx-data-2: var(--nx-info);
+  --nx-data-3: #a855f7;
+  --nx-data-4: #3b82f6;
+  --nx-data-5: #eab308;
+  --nx-data-6: #06b6d4;
+  --nx-data-7: #ec4899;
+  --nx-data-8: #8b5cf6;
+
+  /* ── Glow y foco ── */
+  --nx-glow-sm: 0 0 10px rgb(var(--nx-accent-rgb) / 0.25);
+  --nx-glow-md: 0 0 20px rgb(var(--nx-accent-rgb) / 0.35);
+  --nx-glow-lg: 0 0 40px rgb(var(--nx-accent-rgb) / 0.20);
+  --nx-focus-ring: 0 0 0 3px rgb(var(--nx-accent-rgb) / 0.15);
+
+  /* ── Tipografía ── */
+  --nx-font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --nx-font-display: var(--nx-font-sans);
+  --nx-font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Escala (sustituye los 9/10/11/12/13/14/15px sueltos) */
+  --nx-text-micro: 9px;
+  --nx-text-tech: 10px;     /* terciario: IDs, REF, timestamps (mono) */
+  --nx-text-label: 11px;
+  --nx-text-sm: 12px;
+  --nx-text-body: 14px;
+  --nx-text-lg: 16px;
+
+  /* ── Geometría ── */
+  --nx-radius-xs: 4px;
+  --nx-radius-sm: 8px;
+  --nx-radius: 12px;        /* estándar */
+  --nx-radius-lg: 20px;
+  --nx-radius-pill: 100px;
+
+  /* ── Movimiento ── */
+  --nx-dur-instant: 100ms;
+  --nx-dur-fast: 150ms;
+  --nx-dur-base: 250ms;
+  --nx-dur-slow: 400ms;
+  --nx-ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+  --nx-ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --nx-ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* ── Espaciado (base 8px) ── */
+  --nx-space-xs: 8px;
+  --nx-space-sm: 16px;
+  --nx-space-md: 24px;
+  --nx-space-lg: 32px;
+  --nx-space-xl: 48px;
+  --nx-space-2xl: 64px;
+  --nx-space-3xl: 96px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --nx-dur-fast: 1ms; --nx-dur-base: 1ms; --nx-dur-slow: 1ms; }
+}

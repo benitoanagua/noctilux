@@ -1,0 +1,115 @@
+.nx-empty-state {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 400px;
+  background: rgb(var(--nx-ink-rgb) / 0.02);
+  border: 1px solid rgb(var(--nx-ink-rgb) / 0.05);
+  border-radius: 16px;
+  padding: var(--nx-space-xl) var(--nx-space-2xl);
+  margin-top: var(--nx-space-sm);
+  transition: all var(--nx-dur-base) var(--nx-ease-std);
+}
+
+.nx-empty-state:hover {
+  border-color: rgb(var(--nx-accent-rgb) / 0.1);
+  background: rgb(var(--nx-ink-rgb) / 0.03);
+}
+
+.nx-empty-state-content {
+  position: relative;
+  z-index: 2;
+  max-width: 60%;
+}
+
+.nx-empty-state-content h3 {
+  font-size: 3rem;
+  margin-bottom: var(--nx-space-xs);
+  font-weight: 800;
+  color: var(--nx-text);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.nx-empty-state-content p {
+  font-size: 1.25rem;
+  color: var(--nx-muted);
+  margin-bottom: var(--nx-space-lg);
+  max-width: 500px;
+  line-height: 1.6;
+}
+
+.nx-empty-state-icon-decorative {
+  position: absolute;
+  top: 50%;
+  right: -5%;
+  transform: translateY(-50%);
+  z-index: 1;
+  opacity: 0.05;
+  pointer-events: none;
+  filter: blur(2px);
+  color: var(--nx-accent);
+}
+
+.nx-empty-state-icon-decorative i,
+.nx-empty-state-icon-decorative svg {
+  width: 380px;
+  height: 380px;
+  stroke-width: 1;
+}
+
+.nx-empty-state-actions {
+  display: flex;
+  gap: var(--nx-space-sm);
+  flex-wrap: wrap;
+}
+
+/* 🧪 Mini Version (for small lists) */
+.nx-empty-state.nx-mini {
+  min-height: 250px;
+  padding: var(--nx-space-lg);
+}
+
+.nx-empty-state.nx-mini h3 {
+  font-size: 2rem;
+}
+
+.nx-empty-state.nx-mini .nx-empty-state-icon-decorative i,
+.nx-empty-state.nx-mini .nx-empty-state-icon-decorative svg {
+  width: 200px;
+  height: 200px;
+}
+
+/* 📱 Responsive */
+@media (max-width: 900px) {
+  .nx-empty-state {
+    flex-direction: column;
+    padding: var(--nx-space-xl);
+    text-align: center;
+    justify-content: center;
+  }
+  .nx-empty-state-content {
+    max-width: 100%;
+    margin-bottom: var(--nx-space-md);
+  }
+  .nx-empty-state-content h3 {
+    font-size: 2.25rem;
+  }
+  .nx-empty-state-content p {
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 1.1rem;
+  }
+  .nx-empty-state-actions {
+    justify-content: center;
+  }
+  .nx-empty-state-icon-decorative {
+    top: 50%;
+    right: 50%;
+    transform: translate(50%, -50%);
+    opacity: 0.03;
+  }
+}

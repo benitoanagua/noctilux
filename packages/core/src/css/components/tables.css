@@ -1,0 +1,162 @@
+/* ── Tables ───────────────────────────────────────────────────── */
+.nx-table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  background: transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nx-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  border-spacing: 0;
+}
+
+.nx-table thead tr {
+  background: rgb(var(--nx-shadow-rgb) / 0.2);
+}
+
+.nx-table th {
+  padding: 14px 20px;
+  border-bottom: 1.5px solid var(--nx-border);
+  color: var(--nx-muted);
+  font-family: var(--nx-font-mono);
+  font-size: 10px;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+
+.nx-table td {
+  padding: 12px 20px;
+  color: var(--nx-text);
+  font-size: 14px;
+  border-bottom: 1px solid var(--nx-border);
+  transition: background var(--nx-dur-fast) var(--nx-ease-std);
+  vertical-align: middle;
+  height: 64px;
+}
+
+/* Base row style */
+.nx-neon-row {
+  transition: all var(--nx-dur-fast) var(--nx-ease-std);
+}
+
+.nx-neon-row:hover {
+  background: rgb(var(--nx-shadow-rgb) / 0.25);
+}
+
+/* Use a simple left border on the first cell for the kinetic accent */
+.nx-neon-row td:first-child {
+  border-left: 0 solid var(--nx-accent);
+  transition: border-width var(--nx-dur-fast) var(--nx-ease-std);
+}
+
+.nx-neon-row:hover td:first-child {
+  border-left-width: 3px;
+  /* Add glow via box-shadow on the cell if needed, but border is safer for alignment */
+}
+
+.nx-neon-row:last-child td {
+  border-bottom: none;
+}
+
+/* Column Width Helpers */
+.nx-cell-index-mini {
+  width: 64px;
+}
+
+/* Column Alignment Helpers */
+.nx-cell-center { text-align: center !important; }
+.nx-cell-right { text-align: right !important; }
+.nx-cell-left { text-align: left !important; }
+
+/* Table Index Styling */
+.nx-table-index-text {
+  font-family: var(--nx-font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--nx-accent);
+  opacity: 0.4;
+  letter-spacing: 0.05em;
+}
+
+/* Actions styling */
+.nx-actions-group {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.nx-actions-group > * {
+  flex: none;
+}
+
+/* ── Inline Editing & Confirmation ── */
+
+/* Inputs Ghost Premium */
+.nx-edit-input-glow, .nx-edit-select-glow {
+  width: 100%;
+  background: rgb(var(--nx-accent-rgb) / 0.05) !important;
+  border: 1px solid rgb(var(--nx-accent-rgb) / 0.2) !important;
+  border-radius: 6px;
+  color: var(--nx-accent);
+  font-family: var(--nx-font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  height: 32px;
+  padding: 0 10px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.nx-edit-input-glow:focus, .nx-edit-select-glow:focus {
+  background: rgb(var(--nx-accent-rgb) / 0.1) !important;
+  border-color: var(--nx-accent) !important;
+  box-shadow: 0 0 10px rgb(var(--nx-accent-rgb) / 0.15);
+}
+
+.nx-edit-select-glow {
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Píldora de Confirmación Inline */
+.nx-inline-confirm-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgb(var(--nx-danger-rgb) / 0.08);
+  padding: 4px 4px 4px 14px;
+  border-radius: 10px;
+  border: 1px solid rgb(var(--nx-danger-rgb) / 0.2);
+  animation: slideInRight 0.2s ease-out;
+}
+
+.nx-confirm-text {
+  font-family: var(--nx-font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--nx-danger);
+  letter-spacing: 0.05em;
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Estados de Fila */
+.nx-row-editing {
+  background: rgb(var(--nx-accent-rgb) / 0.03) !important;
+  border-left: 3px solid var(--nx-accent) !important;
+}
+
+.nx-row-confirming {
+  background: rgb(var(--nx-danger-rgb) / 0.03) !important;
+  border-left: 3px solid var(--nx-danger) !important;
+}
