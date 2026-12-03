@@ -43,3 +43,25 @@ jobs:
 
       - name: Check React adapter TSX syntax
         run: node scripts/check-react-adapter.mjs
+
+  phoenix:
+    name: Phoenix adapter integration tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/phoenix
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Elixir
+        uses: erlef/setup-beam@v1
+        with:
+          elixir-version: "1.18.4"
+          otp-version: "27.3"
+
+      - name: Fetch dependencies
+        run: mix deps.get
+
+      - name: Run Phoenix adapter tests
+        run: mix test
