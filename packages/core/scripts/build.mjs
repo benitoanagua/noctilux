@@ -5,6 +5,10 @@ import path from "node:path";
 const dist = "dist";
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
+fs.mkdirSync(`${dist}/contracts`, { recursive: true });
+for (const file of ["composition-rules.json", "composition-rules.schema.json"]) {
+  fs.copyFileSync(`src/contracts/${file}`, `${dist}/contracts/${file}`);
+}
 const external = ["https://*"];
 
 // CSS base (completo y minificado) + patrones y temas sueltos (opt-in).

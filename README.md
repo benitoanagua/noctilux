@@ -53,7 +53,7 @@ noctilux/
 ## Start here
 
 1. [Composition model](docs/COMPOSITION_MODEL.md) — principles and boundaries.
-2. [Composition rules for AI and developers](docs/AI_COMPOSITION_RULES.md) — actionable constraints.
+2. [Composition rules for AI and developers](docs/AI_COMPOSITION_RULES.md) — actionable constraints and executable contract ([JSON](packages/core/src/contracts/composition-rules.json), [JSON Schema](packages/core/src/contracts/composition-rules.schema.json)).
 3. [Visual contract](docs/DESIGN_BRIEF.md) — tokens, visual coherence and accessibility baseline.
 4. [UI Recipes](docs/UI_RECIPES.md) — reusable solutions for recurring tasks.
 5. [Integration](docs/INTEGRATION.md) — consume the engine from an application.
