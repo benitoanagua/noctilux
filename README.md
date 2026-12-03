@@ -1,39 +1,68 @@
 # Noctilux
 
-Design system oscuro, plano y de alta densidad (acentos con glow, Geist, radio 12px). **Agnóstico de tecnología**: el núcleo es CSS puro + tokens + comportamientos en JS vanilla; funciona igual en HTML estático, Phoenix/LiveView, Rails, Django, Laravel, htmx, React, Vue, Svelte, Astro o Tailwind. Extraído de Red-Mini.
+**A lightweight, token-first design system for product interfaces.**
 
+Noctilux provides a shared visual foundation, reusable UI primitives and opt-in composition patterns across frameworks. It is intentionally not a monolithic component catalog: applications own their domain workflows, data, permissions and business rules.
+
+## Architecture
+
+```text
+noctilux/
+├── docs/                         # Architecture, decisions, design contract and migration guides
+├── examples/                     # Runnable/reference integrations
+│   └── html/
+├── packages/
+│   ├── core/                     # Framework-agnostic tokens, CSS, JS, themes and patterns
+│   │   ├── src/
+│   │   │   ├── css/
+│   │   │   │   ├── tokens.css
+│   │   │   │   ├── base.css
+│   │   │   │   ├── components/
+│   │   │   │   ├── patterns/
+│   │   │   │   └── themes/
+│   │   │   └── js/
+│   │   ├── scripts/              # Build, lint, migration and tests
+│   │   └── dist/                 # Generated distribution; never edit manually
+│   ├── phoenix/                  # Phoenix / LiveView integration
+│   └── react/                    # React adapter
+├── README.md
+└── package.json
 ```
-packages/
-  core/      noctilux (npm)        CSS + tokens + behaviors + Tailwind preset   ← lo único obligatorio
-  phoenix/   noctilux (hex)        Componentes HEEx + hooks LiveView
-  react/     @noctilux/react       Componentes React/TSX finos
-examples/html/                     Catálogo en HTML puro (abrir index.html)
-docs/                              Brief de diseño, integración por stack, ADR, migración
+
+## Architecture and ownership
+
+| Layer | Owns | Does not own |
+|---|---|---|
+| Tokens / themes | Color, typography, spacing, geometry, motion | Product-specific exceptions |
+| Core primitives | Buttons, badges, inputs, tables, dialogs, cards | Fetching, permissions, persistence |
+| UI Recipes | Repeatable flows and UI states | Domain rules and business workflows |
+| Framework adapters | Idiomatic integration for Phoenix / React | A separate design language |
+| Application | Domain modules, data, authorization, events and workflows | Forked copies of shared UI |
+
+## Getting started
+
+Read [Integration](docs/INTEGRATION.md), [Design brief](docs/DESIGN_BRIEF.md), [Repository structure](docs/REPOSITORY_STRUCTURE.md), [Contributing](docs/CONTRIBUTING.md) and [UI Recipes](docs/UI_RECIPES.md).
+
+From `packages/core`:
+
+```sh
+npm install
+npm run lint
+npm test
+npm run build
 ```
 
-## Principios
+The base stylesheet is `src/css/noctilux.css`. Optional patterns and themes are emitted separately under `dist/patterns/` and `dist/themes/`. Generated files in `dist/` are outputs, not sources of truth.
 
-1. **CSS primero.** Cualquier stack consume clases `nx-*`; los adaptadores son azúcar opcional (≈100 líneas c/u).
-2. **Cero colisión.** Todo lleva prefijo `nx-` / `--nx-*`; el reset y la tipografía solo actúan dentro de `.nx-root` (no se pisa el CSS de la app anfitriona).
-3. **Tokens como fuente de verdad.** `tokens.css` → `dist/tokens.json` + preset Tailwind. Cambiar de marca = ~12 variables (ver `themes/`).
-4. **Comportamiento por atributos.** `data-nx-modal-open`, `data-nx-limit`, `data-nx-sortable`, `data-nx-toggle`, `data-nx-toast`; eventos DOM `nx:reorder`, `nx:toggle`, `nx:dismiss`. Sin dependencia de ningún framework (ni siquiera de Lucide: los iconos son slot libre).
-5. **Contrato verificable.** `node scripts/lint.mjs` falla ante `style=` crudo, utilidades, hex/rgba fuera de tokens, variables o clases sin prefijo.
+## Contribution rules
 
-## Inicio rápido (cualquier stack)
+1. Change source files under `packages/*/src`; regenerate `dist/` with the build.
+2. Shared tokens have one source: `packages/core/src/css/tokens.css`.
+3. Put general controls in core; put repeatable cross-app workflows in recipes.
+4. Keep application-specific modules in the consuming application.
+5. Promote a recipe only after a pattern is validated in more than one product.
+6. Preserve backwards compatibility or document the migration path.
 
-```html
-<link rel="stylesheet" href="noctilux.css">           <!-- o: import "noctilux/css" -->
-<body class="nx-root">
-  <button class="nx-btn nx-btn-primary" data-nx-modal-open="#m">Abrir</button>
-  …
-  <script src="noctilux.iife.js"></script><script>Noctilux.observe()</script>
-</body>
-```
+## Red-Mini
 
-Guías por stack en `docs/INTEGRATION.md`. Catálogo: `examples/html/index.html`.
-
-## Desarrollo
-
-```bash
-cd packages/core && npm i && npm run build && npm run lint && npm test
-```
+Red-Mini is a consumer/reference application, not a subpackage of Noctilux. Its upstream is [xuxax/Red-Mini](https://github.com/xuxax/Red-Mini). The adoption plan lives in [MIGRATION_REDMINI.md](docs/MIGRATION_REDMINI.md). Do not copy its domain code into this repository.
