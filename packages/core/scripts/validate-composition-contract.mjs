@@ -9,7 +9,10 @@ const schemaPath = path.join(root, "src/contracts/composition-rules.schema.json"
 const contract = JSON.parse(fs.readFileSync(contractPath, "utf8"));
 const schema = JSON.parse(fs.readFileSync(schemaPath, "utf8"));
 
-for (const key of schema.required) assert.ok(Object.hasOwn(contract, key), `falta propiedad requerida: ${key}`);
+for (const key of schema.required) {
+  assert.ok(Object.hasOwn(contract, key), `falta propiedad requerida: ${key}`);
+  assert.ok(Object.hasOwn(schema.properties, key), `el schema no declara la propiedad: ${key}`);
+}
 assert.equal(schema.$schema, "https://json-schema.org/draft/2020-12/schema", "schema debe declarar JSON Schema 2020-12");
 assert.equal(schema.type, "object", "schema debe describir un objeto");
 assert.equal(contract.engine, "Noctilux");

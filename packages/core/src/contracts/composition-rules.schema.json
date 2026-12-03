@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://noctilux.dev/schemas/composition-rules.schema.json",
+  "$id": "urn:noctilux:composition-rules:1.0.0",
   "title": "Noctilux Composition Rules Contract",
   "description": "Machine-readable constraints for humans and AI agents composing product interfaces with Noctilux.",
   "type": "object",

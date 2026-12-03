@@ -42,7 +42,8 @@ noctilux/
 │   │   │   │   ├── components/   # Low-level semantic building blocks
 │   │   │   │   ├── patterns/     # Optional compositions and recipes
 │   │   │   │   └── themes/
-│   │   │   └── js/
+│   │   │   ├── js/
+│   │   │   └── contracts/           # Contrato estructurado para agentes y validación
 │   │   ├── scripts/
 │   │   └── dist/                 # Generated output; never edit manually
 │   ├── phoenix/                  # Phoenix / LiveView integration
