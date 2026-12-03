@@ -102,13 +102,6 @@ $("#view-state").addEventListener("change", (event) => {
   render();
 });
 
-document.querySelectorAll("[data-theme]").forEach((button) => {
-  button.addEventListener("click", () => {
-    document.documentElement.dataset.nxTheme = button.dataset.theme;
-    document.querySelectorAll("[data-theme]").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-  });
-});
-
 $("#approve-trigger").addEventListener("click", () => {
   const item = requests.find((entry) => entry.id === selectedId);
   if (item) $("#approve-description").textContent = `Confirmas la aprobación de ${item.name} (${item.id})?`;

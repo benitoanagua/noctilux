@@ -32,6 +32,8 @@ These are not interchangeable themes or brand presets. An implementation may ada
 
 Accessibility is a quality constraint of the same experience, not an optional visual theme or adapter-specific afterthought.
 
+The Red-Mini visual line is the reference for Noctilux's single UI identity. Its canonical implementation lives in `packages/core/src/css/tokens.css`; that token set is the one visual source of truth. Noctilux does not ship alternate theme stylesheets or a runtime theme selector.
+
 ## A different philosophy means a different project
 
 Noctilux will not grow into a meta-system for selecting or combining unrelated UX philosophies and UI identities.
@@ -79,6 +81,6 @@ The guiding principle is:
 
 ## Consequences for the existing repository
 
-Existing alternate theme files, brand-swapping language and generic positioning must not be treated as supported product direction. They are transitional artifacts to review and reconcile with this contract. Removing or migrating them should be done deliberately, with tests and adapter impact considered.
+The alternate `ember` and `paper` theme stylesheets, theme export, build copying and playground switcher have been removed. The base token set remains the canonical UI identity. Technology adapters continue loading the same shared stylesheet and require no theme selection.
 
 This document does not yet decide the detailed UX philosophy or prescribe a specific state model. Those decisions require their own explicit definition; they must not be inferred from the existence of the Experience Artifact's presentation states and flows.

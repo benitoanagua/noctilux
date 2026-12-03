@@ -18,7 +18,7 @@ const lines = (files, re, skip) => files.flatMap((f) => fs.readFileSync(f, "utf8
 
 report('style= que no sea solo variables --nx-*', lines(tpl, /\bstyle=(\{?["'`{])(?!\s*["'`]?--nx-)/));
 report("utilidades en class (flex, grid, p-N, m*-N, w-full, text-xs/sm/lg)", lines(tpl, /class(Name)?=\{?["'`][^"'`]*\b(flex|grid|p[trblxy]?-\d+|m[trblxy]?-\d+|w-full|text-(xs|sm|lg))\b/));
-report("hex / rgba crudos en CSS (fuera de tokens y themes)", lines(css, /#[0-9a-fA-F]{6}\b|rgba\(/, (f, l) => /tokens\.css|themes[\\/]/.test(f) || /svg|%23|\/\*/.test(l)));
+report("hex / rgba crudos en CSS (fuera de tokens)", lines(css, /#[0-9a-fA-F]{6}\b|rgba\(/, (f, l) => /tokens\.css/.test(f) || /svg|%23|\/\*/.test(l)));
 const text = css.map((f) => fs.readFileSync(f, "utf8")).join("\n");
 const used = new Set([...text.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1]));
 const def = new Set([...text.matchAll(/(--[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
