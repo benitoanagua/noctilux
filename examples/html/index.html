@@ -44,6 +44,11 @@
       </label>
     </div>
 
+    <nav class="nx-demo-flow-nav" aria-label="Tareas del laboratorio">
+      <button class="nx-btn nx-btn-ghost nx-btn-sm" type="button" data-flow="review" aria-pressed="true">Revisar solicitudes</button>
+      <button class="nx-btn nx-btn-ghost nx-btn-sm" type="button" data-flow="create" aria-pressed="false">Registrar solicitud</button>
+    </nav>
+    <div id="review-flow" data-flow-panel>
     <div class="nx-demo-metrics" aria-label="Resumen de solicitudes">
       <article class="nx-demo-metric">
         <span>Pendientes</span><strong id="metric-pending">03</strong><small>Requieren revisión</small>
@@ -115,6 +120,51 @@
         </div>
       </aside>
     </div>
+    </div>
+    <section id="create-flow" class="nx-demo-create nx-hidden" data-flow-panel aria-labelledby="create-title">
+      <div class="nx-demo-create-heading">
+        <p class="nx-section-subtitle">FLUJO 02 · ALTA</p>
+        <h2 id="create-title">Registrar una solicitud</h2>
+        <p>Captura la información inicial. La aplicación conserva los datos de demostración en memoria.</p>
+      </div>
+      <form class="nx-recipe-form" id="new-request-form">
+        <section class="nx-recipe-form__section" aria-labelledby="request-data-title">
+          <header class="nx-recipe-form__section-header">
+            <h3 class="nx-recipe-form__section-title" id="request-data-title">Información de la solicitud</h3>
+            <p class="nx-recipe-form__section-description">Los campos marcados son necesarios para registrar el ejemplo.</p>
+          </header>
+          <div class="nx-recipe-form__fields">
+            <label class="nx-demo-form-field" for="new-name">
+              <span>Solicitante <span aria-hidden="true">*</span></span>
+              <input class="nx-input" id="new-name" name="name" type="text" maxlength="80" autocomplete="name" required>
+            </label>
+            <label class="nx-demo-form-field" for="new-type">
+              <span>Tipo de apoyo <span aria-hidden="true">*</span></span>
+              <select class="nx-select" id="new-type" name="type" required>
+                <option value="">Selecciona un tipo</option>
+                <option>Alimentos</option>
+                <option>Medicamentos</option>
+                <option>Vestimenta</option>
+                <option>Material escolar</option>
+              </select>
+            </label>
+            <label class="nx-demo-form-field" for="new-quantity">
+              <span>Cantidad (unidades) <span aria-hidden="true">*</span></span>
+              <input class="nx-input" id="new-quantity" name="quantity" type="number" min="1" max="10000" step="1" required>
+            </label>
+            <label class="nx-demo-form-field nx-demo-form-field--full" for="new-description">
+              <span>Descripción <span aria-hidden="true">*</span></span>
+              <textarea class="nx-input" id="new-description" name="description" rows="3" maxlength="240" required></textarea>
+            </label>
+          </div>
+        </section>
+        <p class="nx-demo-form-feedback nx-hidden" id="create-feedback" role="status" aria-live="polite"></p>
+        <div class="nx-recipe-form__actions">
+          <button class="nx-btn nx-btn-ghost" type="reset">Limpiar</button>
+          <button class="nx-btn nx-btn-primary" type="submit">Registrar solicitud</button>
+        </div>
+      </form>
+    </section>
     <p class="nx-demo-announcement nx-screen-reader-only" id="announcement" aria-live="polite"></p>
   </section>
 
