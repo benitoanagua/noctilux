@@ -11,17 +11,17 @@
   --nx-danger-rgb: 255 75 75;
   --nx-warning-rgb: 245 158 11;
   --nx-muted-rgb: 134 150 160;
-  --nx-ink-rgb: 255 255 255;      /* overlays claros sobre fondo oscuro */
+  --nx-ink-rgb: 255 255 255;
   --nx-surface-rgb: 17 27 33;
   --nx-bg-rgb: 11 20 26;
-  --nx-shadow-rgb: 0 0 0;         /* sombras / scrims */
+  --nx-shadow-rgb: 0 0 0;
 
   --nx-accent: rgb(var(--nx-accent-rgb));
   --nx-accent-strong: #00A884;
   --nx-info: rgb(var(--nx-info-rgb));
   --nx-danger: rgb(var(--nx-danger-rgb));
   --nx-warning: rgb(var(--nx-warning-rgb));
-  --nx-on-accent: var(--nx-bg);    /* texto sobre botón primario */
+  --nx-on-accent: var(--nx-bg);
 
   /* ── Superficies ── */
   --nx-bg: rgb(var(--nx-bg-rgb));
@@ -36,6 +36,12 @@
   --nx-muted-dim: rgb(var(--nx-muted-rgb) / 0.7);
   --nx-border: #2A3942;
   --nx-border-subtle: rgb(var(--nx-ink-rgb) / 0.06);
+
+  /* Compatibilidad de widgets extraídos de Red-Mini: alias, no nueva fuente de verdad. */
+  --nx-divider-subtle: var(--nx-border-subtle);
+  --nx-text-dim: var(--nx-muted-dim);
+  --nx-card-surface: var(--nx-surface);
+  --nx-bento-glow: var(--nx-accent);
 
   /* ── Paleta de datos (bento / gráficos); no semántica ── */
   --nx-data-1: var(--nx-accent);
@@ -58,9 +64,9 @@
   --nx-font-display: var(--nx-font-sans);
   --nx-font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
 
-  /* Escala (sustituye los 9/10/11/12/13/14/15px sueltos) */
+  /* Escala tipográfica */
   --nx-text-micro: 9px;
-  --nx-text-tech: 10px;     /* terciario: IDs, REF, timestamps (mono) */
+  --nx-text-tech: 10px;
   --nx-text-label: 11px;
   --nx-text-sm: 12px;
   --nx-text-body: 14px;
@@ -69,7 +75,7 @@
   /* ── Geometría ── */
   --nx-radius-xs: 4px;
   --nx-radius-sm: 8px;
-  --nx-radius: 12px;        /* estándar */
+  --nx-radius: 12px;
   --nx-radius-lg: 20px;
   --nx-radius-pill: 100px;
 

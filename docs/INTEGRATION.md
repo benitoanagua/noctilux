@@ -1,6 +1,6 @@
 # Integración por stack
 
-Siempre: (1) cargar `noctilux.css`, (2) poner `class="nx-root"` en `<body>` o contenedor, (3) opcional `Noctilux.observe()` para comportamientos, (4) tema con `data-nx-theme="ember|paper"` en `<html>`.
+Siempre: (1) cargar `noctilux.css`, (2) poner `class="nx-root"` en `<body>` o contenedor, (3) opcional `Noctilux.observe()` para comportamientos, (4) tema con `data-nx-theme="ember|paper"` en `<html>`. Las UI Recipes son opt-in: cargar `patterns/ui-recipes.css` solo cuando la aplicación use esos flujos.
 
 ## HTML estático / SSR (Rails, Django, Laravel, Jinja, Astro) / htmx
 Usa `dist/noctilux.css` y `dist/noctilux.iife.js` por `<link>`/`<script>`. `observe()` re-monta tras cada swap de htmx o render parcial. Ver `examples/html/index.html`.
@@ -28,6 +28,9 @@ import Noctilux from "noctilux"; import {NoctiluxHooks} from "../../deps/noctilu
 new LiveSocket("/live", Socket, {hooks: {...NoctiluxHooks(Noctilux)}})
 ```
 Pon `phx-hook="Noctilux"` en el contenedor raíz de cada vista que use `data-nx-*`.
+
+## UI Recipes
+Importar `dist/patterns/ui-recipes.css` además de `noctilux.css` cuando se utilicen los patrones de `docs/UI_RECIPES.md`. No forma parte del bundle base: cada aplicación elige las recipes que necesita.
 
 ## Iconos
 Noctilux no impone librería. Los componentes aceptan cualquier SVG/elemento en el slot de icono (Lucide, Heroicons, Phosphor, SVG propio).
