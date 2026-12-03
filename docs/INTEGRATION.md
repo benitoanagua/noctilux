@@ -4,7 +4,7 @@ Noctilux aporta restricciones visuales, comportamiento reutilizable y recipes op
 
 Base de integración: (1) cargar `noctilux.css`, (2) poner `class="nx-root"` en `<body>` o contenedor, (3) opcional `Noctilux.observe()` para comportamientos, (4) tema con `data-nx-theme="ember|paper"` en `<html>`. Las recipes son opt-in: cargar `patterns/ui-recipes.css` solo cuando la aplicación adopte una composición correspondiente.
 
-## HTML estático / SSR (Laravel, Jinja, Astro) / htmx
+## HTML estático / SSR (Jinja, Astro) / htmx
 Usa `dist/noctilux.css` y `dist/noctilux.iife.js` por `<link>`/`<script>`. `observe()` re-monta tras cada swap de htmx o render parcial. Ver `examples/html/index.html`.
 
 ## Django (Python)
@@ -39,6 +39,22 @@ En el layout ERB:
 ```
 
 El engine registra helpers de Action View. `noctilux_assets` carga CSS y runtime diferido; `noctilux_recipe_assets` carga la hoja de recipes solo cuando se solicita. Ambos aceptan rutas personalizadas. Rails mantiene el control del asset pipeline. Ver `packages/rails/README.md` para instalación, rutas y pruebas.
+
+## Laravel (PHP)
+Noctilux incluye un paquete Laravel delgado en `packages/laravel`. Instálalo mediante Composer y copia los assets generados desde `packages/core/dist/` a `public/vendor/noctilux/` de la aplicación.
+
+En el layout Blade:
+
+```blade
+<head>
+    @noctiluxAssets
+</head>
+<body class="nx-root">
+    @yield('content')
+</body>
+```
+
+La directiva `@noctiluxAssets` carga el CSS compartido y el runtime IIFE diferido. La directiva `@noctiluxRecipeAssets` carga la hoja de UI Recipes solo cuando la página adopta una de ellas. Las rutas y la inclusión del runtime se configuran en `config/noctilux.php`; Laravel conserva el control de la generación de URLs mediante `asset()`. Ver `packages/laravel/README.md`.
 
 ## Bundlers (Vite, esbuild, webpack)
 ```js

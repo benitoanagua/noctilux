@@ -13,7 +13,7 @@ Noctilux
 ├── Visual constraints   → tokens and themes
 ├── Proven paths         → opt-in UI recipes
 ├── Behavioral contracts → semantics, accessibility and headless behavior
-└── Composition rules    → code-first guidance for people and AI agents
+└── Composition rules   → code-first guidance for people and AI agents
              ↓
      Product-owned interfaces and workflows
 ```
@@ -35,20 +35,10 @@ noctilux/
 │   └── html/
 ├── packages/
 │   ├── core/                     # Framework-agnostic tokens, CSS, JS and recipes
-│   │   ├── src/
-│   │   │   ├── css/
-│   │   │   │   ├── tokens.css
-│   │   │   │   ├── base.css
-│   │   │   │   ├── components/   # Low-level semantic building blocks
-│   │   │   │   ├── patterns/     # Optional compositions and recipes
-│   │   │   │   └── themes/
-│   │   │   ├── js/
-│   │   │   └── contracts/           # Structured contract for agents and validation
-│   │   ├── scripts/
-│   │   └── dist/                 # Generated output; never edit manually
 │   ├── django/                   # Python / Django template integration
 │   ├── phoenix/                  # Phoenix / LiveView integration
 │   ├── rails/                    # Ruby on Rails view-helper integration
+│   ├── laravel/                  # PHP / Laravel Blade integration
 │   └── react/                    # React adapter
 └── README.md
 ```
@@ -76,7 +66,7 @@ npm run build
 
 The base stylesheet is `src/css/noctilux.css`. Optional recipes and themes are emitted separately under `dist/patterns/` and `dist/themes/`. Generated files in `dist/` are outputs, not sources of truth.
 
-For the Django adapter, see [packages/django/README.md](packages/django/README.md). For Rails, see [packages/rails/README.md](packages/rails/README.md). Both adapters are validated independently in CI with their native framework runtimes.
+Framework adapters are independently validated in CI: [Django](packages/django/README.md), [Rails](packages/rails/README.md), [Laravel](packages/laravel/README.md).
 
 ## Contribution principles
 
