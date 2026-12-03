@@ -78,7 +78,17 @@ Los agentes deben:
 - Mantener lógica de negocio y datos en la aplicación.
 - Informar qué pruebas ejecutaron y cuáles no pudieron ejecutar.
 
-## 8. Formato de propuesta para una nueva recipe
+## 8. Contrato ejecutable
+
+El contrato canónico para agentes y herramientas vive en:
+
+- `packages/core/src/contracts/composition-rules.json`: reglas, orden de decisión, límites de dominio, requisitos de accesibilidad y gate de aceptación.
+- `packages/core/src/contracts/composition-rules.schema.json`: JSON Schema Draft 2020-12 para consumidores que quieran validar o interpretar el contrato.
+- `packages/core/scripts/validate-composition-contract.mjs`: validaciones del repositorio ejecutadas durante `npm run lint`.
+
+El build publica ambos archivos en `dist/contracts/` y el paquete los expone mediante `noctilux/composition-rules` y `noctilux/composition-rules.schema`. Los archivos de `dist/` son generados: la fuente editable está en `src/contracts/`.
+
+Para proponer una nueva recipe puede utilizarse esta plantilla YAML como checklist de revisión; no reemplaza el contrato JSON ni constituye una API runtime:
 
 ```yaml
 name: descriptive-task-name
@@ -99,8 +109,6 @@ application_owned:
   - domain_validation
 verification: []
 ```
-
-Este formato es una guía de revisión, no una API runtime ni un schema validado por el build.
 
 ## 9. Gate de aceptación
 

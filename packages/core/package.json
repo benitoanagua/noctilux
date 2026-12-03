@@ -25,11 +25,13 @@
     "./css/themes/*": "./dist/themes/*",
     "./css/patterns/*": "./dist/patterns/*",
     "./tokens.json": "./dist/tokens.json",
-    "./tailwind": "./dist/tailwind-preset.cjs"
+    "./tailwind": "./dist/tailwind-preset.cjs",
+    "./composition-rules": "./dist/contracts/composition-rules.json",
+    "./composition-rules.schema": "./dist/contracts/composition-rules.schema.json"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "lint": "node scripts/lint.mjs",
+    "lint": "node scripts/lint.mjs && node scripts/validate-composition-contract.mjs",
     "test": "node scripts/test.mjs"
   },
   "devDependencies": {
