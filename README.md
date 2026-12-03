@@ -1,12 +1,25 @@
 # Noctilux
 
-**A universal engine for defining and materializing product experiences.**
+**A focused experience-composition platform with one coherent UX philosophy and one visual identity.**
 
-Noctilux provides a technology-agnostic way to describe both user interfaces (UI) and user experiences (UX), then translate that definition into design tools, programming languages and application frameworks.
+Noctilux is a specific implementation of a deliberate philosophy of user experience and visual design. It is not a universal interface engine, a neutral design system builder, or a container for interchangeable design philosophies.
 
-Its central concept is the **Experience Artifact**: an inspectable, versionable definition of an experience independent of any one implementation. People and AI agents can create and evolve the same artifact; Noctilux validates it and materializes it through target-specific translators.
+Noctilux makes a deliberate set of choices about how experiences are structured, how people interact with them, and how the interface looks and behaves. Its purpose is to make those choices coherent, reusable and exceptionally well implemented—not to support every possible approach.
 
-Noctilux is not a design tool, a framework-specific component library, or a replacement for application architecture. It connects experience intent to the tools that design and implement it.
+The **Experience Artifact** is the portable representation of an experience within the Noctilux philosophy. People and AI agents can create, inspect, validate and evolve the same artifact. Technology-specific adapters materialize it using the idioms and capabilities of their host platforms without changing Noctilux's UX or visual identity.
+
+A different UX philosophy or visual identity belongs in a different project, not in another Noctilux theme, mode or configuration.
+
+## Product identity
+
+Noctilux has one product identity:
+
+- One UX philosophy and a consistent interaction model.
+- One visual language, including its typography, color, composition, hierarchy, spacing and motion.
+- One coherent set of experience patterns and conventions.
+- Deliberate boundaries: capabilities that do not strengthen this identity do not belong in Noctilux.
+
+This is a product constraint, not a limitation to be bypassed with configuration. See [Product Identity](docs/PRODUCT_IDENTITY.md).
 
 ## The model
 
@@ -16,16 +29,15 @@ People · AI agents · Editors · Applications
        CLI / Scaffold · MCP · APIs
                  ↓
              Noctilux Core
-     Artifact · Conventions · Validation
-       Resolution · Composition rules
+   Experience Artifact · Identity contract
+       Validation · Composition rules
                  ↓
-          Target translators
+       Technology-specific adapters
           ↙       ↓       ↘
-       Design    Code    Other tools
-       tools   frameworks
+       Rails    Django   Phoenix   Laravel
 ```
 
-The Experience Artifact describes intent, structure, interactions, states, visual constraints and accessibility. The CLI, MCP and APIs are interfaces to the same Core, not separate sources of truth. Translators map the portable model to target-native formats.
+The Experience Artifact describes experience intent, structure, interactions, states, flows and permitted semantic visual constraints. It is portable across implementation technologies, but it is not visually or philosophically neutral. The CLI, MCP and APIs are interfaces to the same Core, not separate sources of truth. Adapters translate the same Noctilux experience into target-native implementations.
 
 ## Experience Artifact v0.1.0
 
@@ -39,11 +51,13 @@ The first canonical interchange contract is JSON with JSON Schema Draft 2020-12.
 
 ## Principles
 
-Noctilux follows twelve principles: Convention over Configuration, DRY, Sensible Defaults, Explicit over Magic, One Obvious Way, Loose Coupling, Progressive Disclosure, Extensibility without Core Modification, Escape Hatches, Technology Independence, AI-Native not AI-Dependent, and KISS. See [Noctilux Principles](docs/PRINCIPLES.md).
+Noctilux follows its engineering principles and one additional product-level constraint: **Single UX, Single UI**. Its principles are decision criteria, not a feature checklist. See [Noctilux Principles](docs/PRINCIPLES.md).
 
 ## Current implementation
 
-The repository contains a framework-agnostic visual and behavioral core, opt-in UI Recipes, executable composition rules, and thin integrations for React, Phoenix, Django, Rails and Laravel. The Experience Artifact v0.1.0 now has a structural schema, reference artifact, reusable Core Experience API and cross-reference validation.
+The repository contains a framework-agnostic visual and behavioral core, UI Recipes, executable composition rules, and integrations for React, Phoenix, Django, Rails and Laravel. The Experience Artifact v0.1.0 has a structural schema, reference artifact, reusable Core Experience API and cross-reference validation.
+
+Some existing theme assets and descriptions predate the single-identity decision. They are transitional implementation artifacts, not a commitment to support alternate Noctilux identities; their cleanup must follow the identity contract.
 
 The CLI/scaffold, MCP server and design/code translators remain future capabilities; they are not represented as implemented.
 
