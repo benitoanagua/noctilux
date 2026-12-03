@@ -21,7 +21,7 @@ Este documento define restricciones compartidas para mantener una experiencia co
 - Los flujos y transiciones deben preservar la intención de la experiencia.
 - No introducir un patrón alternativo solo para acomodar una filosofía de interacción incompatible.
 
-La definición detallada de esa filosofía es un trabajo explícito de producto; no debe inferirse únicamente de los estados y flujos que actualmente admite el Experience Artifact.
+Consulta [UX Philosophy](UX_PHILOSOPHY.md) para conocer la base normativa y las políticas de interacción que siguen abiertas. La filosofía no debe inferirse únicamente de los estados y flujos que actualmente admite el Experience Artifact.
 
 ## Accesibilidad como restricción
 
