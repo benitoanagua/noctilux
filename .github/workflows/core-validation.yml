@@ -101,7 +101,8 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"
-          bundler-cache: true
+      - name: Install Rails adapter dependencies
+        run: bundle install
 
       - name: Run Rails adapter tests
         run: bundle exec rake test
