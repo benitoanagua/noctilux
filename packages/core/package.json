@@ -32,10 +32,12 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "lint": "node scripts/lint.mjs && node scripts/validate-composition-contract.mjs",
-    "test": "node scripts/test.mjs && node scripts/test-playground.mjs"
+    "test": "node scripts/test.mjs && node scripts/test-playground.mjs && node scripts/test-react-adapter.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.4",
-    "jsdom": "^31.0.1"
+    "jsdom": "^31.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   }
 }

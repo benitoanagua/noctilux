@@ -1,0 +1,111 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { pathToFileURL } from "node:url";
+import { build } from "esbuild";
+import { JSDOM } from "jsdom";
+import React, { act } from "react";
+
+const dom = new JSDOM("<!doctype html><html><body></body></html>", {
+  url: "http://localhost",
+  pretendToBeVisual: true
+});
+for (const key of ["window", "document", "navigator", "HTMLElement", "MouseEvent", "KeyboardEvent"]) {
+  Object.defineProperty(globalThis, key, {
+    configurable: true,
+    value: key === "window" ? dom.window : key === "document" ? dom.window.document :
+      key === "navigator" ? dom.window.navigator : dom.window[key]
+  });
+}
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+const { createRoot } = await import("react-dom/client");
+
+const output = ".tmp/noctilux-react-adapter-test.mjs";
+fs.mkdirSync(".tmp", { recursive: true });
+await build({
+  entryPoints: ["../react/src/index.tsx"],
+  outfile: output,
+  bundle: true,
+  format: "esm",
+  platform: "node",
+  jsx: "automatic",
+  external: ["react", "noctilux"]
+});
+const { Button, Badge, Toggle, Progress, StatCard, EmptyState, Avatar, Modal } = await import(pathToFileURL(process.cwd() + "/" + output).href);
+const mount = document.createElement("div");
+document.body.append(mount);
+const root = createRoot(mount);
+const render = (node) => act(() => root.render(node));
+
+try {
+  render(React.createElement(Button, { variant: "primary", size: "lg", onClick: () => {} }, "Save"));
+  const button = mount.querySelector("button.nx-btn-primary");
+  assert.ok(button, "Button emits the primary button primitive");
+  assert.ok(button.classList.contains("nx-btn-lg"), "Button applies the requested size");
+  assert.equal(button.textContent, "Save");
+
+  render(React.createElement(Badge, { variant: "neutral" }, "Pending"));
+  assert.ok(mount.querySelector(".nx-badge-muted"), "Badge maps neutral to the muted visual token");
+
+  render(React.createElement(Avatar, { size: "sm", status: "away" }, "A"));
+  assert.ok(mount.querySelector(".nx-avatar-sm .nx-away"), "Avatar exposes its size and status");
+
+  render(React.createElement(StatCard, { label: "Open", value: "12", tone: "blue" }));
+  assert.ok(mount.querySelector(".nx-bc-stat-card.nx-bento-blue"), "StatCard emits a supported tone");
+
+  render(React.createElement(EmptyState, { title: "No results", description: "Try another filter" }));
+  assert.equal(mount.querySelector(".nx-empty-state h3").textContent, "No results");
+  assert.equal(mount.querySelector(".nx-empty-state p").textContent, "Try another filter");
+
+  let toggleValue = null;
+  render(React.createElement(Toggle, { pressed: false, onChange: (value) => { toggleValue = value; } }));
+  mount.querySelector(".nx-toggle").dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
+  assert.equal(toggleValue, true, "Toggle reports the next pressed state");
+
+  render(React.createElement(Progress, { value: 150, total: 100 }));
+  const progress = mount.querySelector('[role="progressbar"]');
+  assert.equal(progress.getAttribute("aria-valuenow"), "100", "Progress clamps values above total");
+  assert.equal(mount.querySelector(".nx-progress-fill").style.getPropertyValue("--nx-progress"), "100%");
+
+  const trigger = document.createElement("button");
+  trigger.textContent = "Open dialog";
+  document.body.insertBefore(trigger, mount);
+  trigger.focus();
+  let closeCount = 0;
+  const modal = (open) => React.createElement(Modal, {
+    open,
+    label: "Confirm action",
+    onClose: () => { closeCount += 1; }
+  }, React.createElement("button", { id: "first-action" }, "First"),
+  React.createElement("button", { id: "last-action" }, "Last"));
+
+  render(modal(true));
+  const dialog = mount.querySelector('[role="dialog"]');
+  assert.equal(dialog.getAttribute("aria-label"), "Confirm action", "Modal exposes its accessible name");
+  assert.equal(dialog.getAttribute("aria-modal"), "true");
+  const first = mount.querySelector("#first-action");
+  const last = mount.querySelector("#last-action");
+  assert.equal(document.activeElement, first, "Modal moves focus to the first action");
+
+  last.focus();
+  document.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true }));
+  assert.equal(document.activeElement, first, "Tab wraps from the last to the first action");
+
+  first.focus();
+  document.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "Tab", shiftKey: true, bubbles: true, cancelable: true }));
+  assert.equal(document.activeElement, last, "Shift+Tab wraps from the first to the last action");
+
+  document.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  assert.equal(closeCount, 1, "Escape requests modal close");
+  render(modal(false));
+  assert.equal(document.activeElement, trigger, "Closing Modal restores the previously focused element");
+
+  render(modal(true));
+  mount.querySelector(".nx-modal-backdrop").dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
+  assert.equal(closeCount, 2, "Backdrop click requests modal close");
+
+  console.log("✔ React adapter integration tests OK");
+} finally {
+  act(() => root.unmount());
+  dom.window.close();
+  fs.rmSync(".tmp", { recursive: true, force: true });
+}
