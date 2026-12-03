@@ -2,67 +2,69 @@
 
 ## Posicionamiento
 
-Noctilux es un **motor de composición de interfaces basado en restricciones** (*constraint-driven UI composition engine*). No es un Design System tradicional ni un catálogo de componentes y variantes.
+Noctilux es un motor agnóstico para **definir, componer, transformar y materializar experiencias de producto**, incluyendo UI y UX.
 
-Noctilux no prescribe qué pantalla construir. Define límites visuales, contratos de comportamiento, soluciones recurrentes y reglas para que personas y agentes construyan la interfaz que el producto necesita.
+Su unidad central es el **Experience Artifact**: una definición independiente de herramientas de diseño, lenguajes y frameworks. Describe la intención de la experiencia, su estructura, interacciones, estados, restricciones visuales y requisitos de accesibilidad.
+
+Noctilux conecta esa definición con distintos destinos. No reemplaza Figma, los frameworks ni la arquitectura de las aplicaciones consumidoras.
+
+Ver [Experience Artifact](EXPERIENCE_ARTIFACT.md) para sus límites y el modelo de traducción.
 
 ## Cambio de mentalidad
 
-| Dimensión | Catálogo prescriptivo | Composición con Noctilux |
-|---|---|---|
-| Unidad de pensamiento | Componente o variante | Tarea, flujo, estado y restricción |
-| Pregunta inicial | ¿Qué componente existe? | ¿Qué necesita lograr el usuario? |
-| Flexibilidad | Extender el catálogo para cada caso | Componer dentro de límites compartidos |
-| Fuente de coherencia | Catálogo y documentación externa | Código, tokens y contratos ejecutables |
-| Evolución | Agregar variantes para casos nuevos | Mantener reglas y patrones que demuestran valor |
+| Enfoque limitado | Enfoque Noctilux |
+|---|---|
+| Diseñar una pantalla en una herramienta | Definir la experiencia en un artefacto independiente |
+| Implementar directamente para un framework | Traducir el artefacto a un destino |
+| Repetir decisiones en diseño y código | Mantener una definición común |
+| Configurar cada detalle | Heredar convenciones y defaults sensatos |
+| Crear componentes por anticipado | Componer según tareas, flujos y estados reales |
 
-## Los cinco enfoques que se combinan
+## Capacidades actuales que forman la base
 
-### 1. Token-first / theme-first — los límites
+### 1. Restricciones visuales
 
-Los tokens establecen restricciones visuales compartidas: color, tipografía, espaciado, geometría y movimiento. Una interfaz puede ser específica de una aplicación y aun así respetar esas restricciones. Un caso nuevo no justifica automáticamente un nuevo componente.
+Tokens y temas establecen límites compartidos de color, tipografía, espaciado, geometría y movimiento. Son recursos que el futuro modelo podrá referenciar sin quedar ligado a una implementación concreta.
 
-### 2. UI Recipes — caminos probados
+### 2. Primitivas de comportamiento
 
-Una recipe describe una solución de extremo a extremo para una tarea recurrente: estructura sugerida, estados, accesibilidad, comportamiento esperado y puntos de extensión. Es un punto de partida, no una plantilla obligatoria ni un flujo de negocio implementado por Noctilux.
+Semántica e interacciones accesibles pequeñas que pueden utilizarse sin imponer una pantalla o arquitectura de producto.
 
-### 3. Compositional + headless — libertad con semántica
+### 3. UI Recipes
 
-Separar la semántica y el comportamiento accesible de la presentación. Las aplicaciones pueden combinar elementos HTML, comportamiento headless y estilos propios usando las restricciones compartidas. Evitar APIs con muchas props booleanas que codifican cada variación imaginable.
+Soluciones opt-in para tareas recurrentes. Una recipe puede orientar estructura, estados, accesibilidad y puntos de extensión, pero no se convierte en una plantilla obligatoria ni asume lógica de negocio.
 
-### 4. Flow-driven / JTBD — priorizar por trabajo
+### 4. Reglas de composición
 
-Priorizar patrones por tareas reales y flujos críticos. No crear abstracciones “por si acaso”. Evaluar una recipe por la reducción de esfuerzo, errores y tiempo de implementación, no por el número de elementos que agrega al repositorio.
+Contratos explícitos y verificables para personas y agentes. Los agentes pueden proponer y transformar composiciones, respetando límites de dominio, accesibilidad y convenciones.
 
-### 5. Code-first + reglas para IA — composición asistida
+### 5. Adaptadores de framework existentes
 
-Las reglas deben ser legibles, explícitas y verificables en el código. Los agentes pueden proponer composiciones y cambios, pero deben respetar tokens, accesibilidad, límites de dominio y validaciones. La IA no tiene autoridad para trasladar lógica de negocio ni inventar APIs.
+Las integraciones actuales permiten consumir los recursos de Noctilux desde frameworks concretos. Permanecen delgadas y delegan al framework anfitrión la generación de URLs, el ciclo de renderizado y sus convenciones.
 
-## Arquitectura
+## Arquitectura objetivo
 
-- **Tokens y temas:** límites visuales compartidos.
-- **Primitivas de comportamiento:** semántica e interacciones pequeñas, sin prescribir una pantalla.
-- **Recipes opt-in:** soluciones reutilizables para tareas observadas.
-- **Reglas de composición:** contratos para desarrolladores y agentes.
-- **Aplicaciones consumidoras:** composición final, datos, permisos, validación, eventos y lógica de negocio.
+- **Experience Artifact:** representación canónica de UI y UX.
+- **Core:** resolución de convenciones, defaults, validación, composición y coordinación de transformaciones.
+- **CLI / Scaffold:** interfaz de consola para crear, inspeccionar, validar y generar artefactos.
+- **MCP:** interfaz para que agentes accedan a las capacidades del mismo Core.
+- **Translators:** traducción a herramientas de diseño, lenguajes y frameworks.
+- **Aplicaciones consumidoras:** datos, permisos, validación de negocio, persistencia, eventos y lógica de dominio.
 
-## Cuándo promover una solución
+CLI, MCP y adaptadores no deben mantener reglas paralelas. Todos delegan al Core.
 
-Una solución permanece en la aplicación mientras sea específica de un solo producto. Considerar convertirla en recipe cuando:
-1. Resuelve una tarea reconocible y repetida.
-2. Existe evidencia de uso en al menos dos aplicaciones o contextos independientes.
-3. Sus estados y requisitos de accesibilidad pueden describirse sin importar lógica de dominio.
-4. La abstracción reduce trabajo en lugar de introducir configuración adicional.
-5. Hay ejemplo y verificación reproducible.
+## Principios
 
-## Cómo medir éxito
+El diseño y evolución de estas capas siguen los doce principios de [Noctilux Principles](PRINCIPLES.md): convenciones antes que configuración, DRY, defaults sensatos, explicitud, una forma obvia, bajo acoplamiento, divulgación progresiva, extensibilidad, escape hatches, independencia tecnológica, AI-native sin dependencia de IA y KISS.
 
-- Tiempo para implementar un flujo completo.
-- Consistencia visual sin limitar la expresión del producto.
-- Duplicación de comportamiento realmente evitada.
-- Cobertura de estados vacíos, carga, error y éxito.
-- Accesibilidad y comportamiento de teclado.
-- Capacidad de los agentes para producir composiciones válidas.
-- Costo de mantenimiento y facilidad de evolución.
+## Límites de dominio
 
-No medir éxito por cantidad de componentes, variantes o archivos CSS.
+Permanecen en la aplicación consumidora: modelos de negocio, datos, fetching, autorización, persistencia, validación comercial, integraciones, eventos y workflows de dominio.
+
+El artefacto puede describir acciones y resultados visibles para el usuario, pero no debe apropiarse de la implementación de esas reglas.
+
+## Evolución del modelo
+
+La representación canónica, su formato de serialización y los contratos de CLI, MCP y traductores deben diseñarse antes de implementarse. No fijar prematuramente un DSL ni asumir que toda capacidad de cualquier destino puede expresarse de forma universal.
+
+Una traducción debe informar conceptos no soportados, supuestos y pérdidas de información. La sincronización de vuelta desde un destino se implementará solo cuando exista un mapeo fiable; no se prometerá reversibilidad universal.

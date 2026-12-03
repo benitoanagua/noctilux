@@ -1,57 +1,60 @@
 # Noctilux
 
-**A constraint-driven UI composition engine.**
+**A universal engine for defining and materializing product experiences.**
 
-Noctilux helps people and AI agents build interfaces by combining visual constraints, accessible behavior, reusable solution patterns and application-owned code. It does not prescribe complete screens or aim to become a catalog of ready-made components.
+Noctilux provides a technology-agnostic way to describe both user interfaces (UI) and user experiences (UX), then translate that definition into design tools, programming languages and application frameworks.
 
-Its purpose is to make composition coherent without making product teams wait for a new component, variant or design handoff every time a workflow differs.
+Its central concept is the **Experience Artifact**: an inspectable, versionable definition of an experience that is independent of any one implementation. People and AI agents can create and evolve the same artifact; Noctilux validates it and materializes it through target-specific translators.
+
+Noctilux is not a design tool, a framework-specific component library, or a replacement for application architecture. It connects experience intent to the tools that design and implement it.
 
 ## The model
 
 ```text
-Noctilux
-├── Visual constraints   → tokens and themes
-├── Proven paths         → opt-in UI recipes
-├── Behavioral contracts → semantics, accessibility and headless behavior
-└── Composition rules   → code-first guidance for people and AI agents
-             ↓
-     Product-owned interfaces and workflows
+People · AI agents · Editors · Applications
+                 ↓
+       CLI / Scaffold · MCP · APIs
+                 ↓
+             Noctilux Core
+     Artifact · Conventions · Validation
+       Resolution · Composition rules
+                 ↓
+          Target translators
+          ↙       ↓       ↘
+       Design    Code    Other tools
+       tools   frameworks
 ```
 
-| Layer | What it provides | What remains outside |
-|---|---|---|
-| Tokens and themes | Visual boundaries: color, type, spacing, geometry and motion | Product-specific visual exceptions |
-| Behavioral primitives | Small semantic building blocks and accessible interaction behavior | Prescribed screen layouts and business logic |
-| UI Recipes | Tested starting points for recurring tasks, states and flows | Domain validation, permissions, persistence and product decisions |
-| Composition rules | Constraints, decision criteria and guidance for humans/agents | Automatic authority to change application architecture |
-| Applications | Their own workflows, data, permissions, events and interface composition | — |
+- **Experience Artifact:** describes intent, information architecture, composition, interactions, states, visual constraints and accessibility.
+- **Core:** resolves conventions and defaults, validates meaning and structure, and coordinates transformations.
+- **CLI / Scaffold:** provides a command-line way to create, inspect, validate and materialize experiences.
+- **MCP:** exposes the same core capabilities to AI agents through the Model Context Protocol.
+- **Translators:** map the technology-agnostic model to target-native design and implementation formats.
 
-## Repository map
+The CLI and MCP are interfaces to the same model, not separate implementations of its rules.
 
-```text
-noctilux/
-├── docs/                         # Architecture, contracts and adoption guidance
-├── examples/                     # Runnable/reference integrations
-│   └── html/
-├── packages/
-│   ├── core/                     # Framework-agnostic tokens, CSS, JS and recipes
-│   ├── django/                   # Python / Django template integration
-│   ├── phoenix/                  # Phoenix / LiveView integration
-│   ├── rails/                    # Ruby on Rails view-helper integration
-│   ├── laravel/                  # PHP / Laravel Blade integration
-│   └── react/                    # React adapter
-└── README.md
-```
+## Principles
+
+Noctilux follows twelve principles: Convention over Configuration, DRY, Sensible Defaults, Explicit over Magic, One Obvious Way, Loose Coupling, Progressive Disclosure, Extensibility without Core Modification, Escape Hatches, Technology Independence, AI-Native not AI-Dependent, and KISS.
+
+See [Noctilux Principles](docs/PRINCIPLES.md).
 
 ## Start here
 
-1. [Composition model](docs/COMPOSITION_MODEL.md) — principles and boundaries.
-2. [Composition rules for AI and developers](docs/AI_COMPOSITION_RULES.md) — actionable constraints and executable contract ([JSON](packages/core/src/contracts/composition-rules.json), [JSON Schema](packages/core/src/contracts/composition-rules.schema.json)).
-3. [Visual contract](docs/DESIGN_BRIEF.md) — tokens, visual coherence and accessibility baseline.
-4. [UI Recipes](docs/UI_RECIPES.md) — reusable solutions for recurring tasks.
-5. [Integration](docs/INTEGRATION.md) — consume the engine from an application.
-6. [Repository structure](docs/REPOSITORY_STRUCTURE.md) — source ownership.
-7. [Contributing](docs/CONTRIBUTING.md) — change and validation workflow.
+1. [Experience Artifact](docs/EXPERIENCE_ARTIFACT.md) — purpose, boundaries, conventions and translation model.
+2. [Composition model](docs/COMPOSITION_MODEL.md) — current composition capabilities and architectural boundaries.
+3. [Composition rules for AI and developers](docs/AI_COMPOSITION_RULES.md) — executable guidance and validation contract ([JSON](packages/core/src/contracts/composition-rules.json), [JSON Schema](packages/core/src/contracts/composition-rules.schema.json)).
+4. [Visual contract](docs/DESIGN_BRIEF.md) — tokens, visual coherence and accessibility baseline.
+5. [UI Recipes](docs/UI_RECIPES.md) — reusable solutions for recurring tasks.
+6. [Integration](docs/INTEGRATION.md) — consume current assets and recipes from an application.
+7. [Repository structure](docs/REPOSITORY_STRUCTURE.md) — source ownership.
+8. [Contributing](docs/CONTRIBUTING.md) — change and validation workflow.
+
+## Current implementation
+
+The repository already contains a framework-agnostic visual and behavioral core, opt-in UI Recipes, executable composition rules, and thin integrations for React, Phoenix, Django, Rails and Laravel. These are existing capabilities and remain useful as the implementation foundation.
+
+The universal Experience Artifact, CLI/scaffold, MCP server and design/code translators are the next architectural capabilities. They are not represented as implemented until their contracts and implementations exist.
 
 ## Development
 
@@ -64,16 +67,14 @@ npm test
 npm run build
 ```
 
-The base stylesheet is `src/css/noctilux.css`. Optional recipes and themes are emitted separately under `dist/patterns/` and `dist/themes/`. Generated files in `dist/` are outputs, not sources of truth.
-
-Framework adapters are independently validated in CI: [Django](packages/django/README.md), [Rails](packages/rails/README.md), [Laravel](packages/laravel/README.md).
+Generated files in `packages/core/dist/` are outputs, not sources of truth. Do not edit them manually.
 
 ## Contribution principles
 
-- Start from the user task and required behavior, not from a request to add a component.
-- Prefer composing existing semantics and tokens over growing a variant API.
-- Keep recipes opt-in, task-oriented and explicit about states.
-- Keep domain workflows in the consuming application.
-- Promote a recipe only after evidence of reuse across products.
-- Treat accessibility, responsive behavior and failure states as part of the solution.
-- Never edit generated output directly; rebuild it from source.
+- Start from the user's goal and required experience, not from a request to add a component.
+- Prefer conventions and sensible defaults over repetitive configuration.
+- Keep experience intent separate from target-specific implementation.
+- Keep domain workflows, data, permissions and business rules in the consuming application.
+- Add abstractions only when they solve a demonstrated problem.
+- Preserve accessibility, responsive behavior and meaningful failure states.
+- Prefer the simplest solution that preserves clarity and correctness.
