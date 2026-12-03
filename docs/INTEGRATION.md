@@ -4,7 +4,7 @@ Noctilux aporta restricciones visuales, comportamiento reutilizable y recipes op
 
 Base de integración: (1) cargar `noctilux.css`, (2) poner `class="nx-root"` en `<body>` o contenedor, (3) opcional `Noctilux.observe()` para comportamientos, (4) tema con `data-nx-theme="ember|paper"` en `<html>`. Las recipes son opt-in: cargar `patterns/ui-recipes.css` solo cuando la aplicación adopte una composición correspondiente.
 
-## HTML estático / SSR (Rails, Django, Laravel, Jinja, Astro) / htmx
+## HTML estático / SSR (Laravel, Jinja, Astro) / htmx
 Usa `dist/noctilux.css` y `dist/noctilux.iife.js` por `<link>`/`<script>`. `observe()` re-monta tras cada swap de htmx o render parcial. Ver `examples/html/index.html`.
 
 ## Django (Python)
@@ -23,6 +23,22 @@ En la plantilla base:
 ```
 
 El tag carga el CSS base y el bundle IIFE con las rutas de Django static. Las rutas se pueden cambiar mediante `NOCTILUX_CSS_PATH`, `NOCTILUX_JS_PATH` y `NOCTILUX_INCLUDE_JS`. Las recipes nunca se cargan implícitamente; usar `{% noctilux_recipe_assets %}` solo en páginas que las adopten. Ver `packages/django/README.md` para instalación, configuración y pruebas.
+
+## Ruby on Rails
+Noctilux incluye un gem Rails delgado en `packages/rails`. Agrégalo al Gemfile con una referencia `path:`, ejecuta `bundle install` y copia los assets generados desde `packages/core/dist/` a los directorios convencionales de `app/assets` (stylesheets y javascripts) de la aplicación.
+
+En el layout ERB:
+
+```erb
+<head>
+  <%= noctilux_assets %>
+</head>
+<body class="nx-root">
+  <%= yield %>
+</body>
+```
+
+El engine registra helpers de Action View. `noctilux_assets` carga CSS y runtime diferido; `noctilux_recipe_assets` carga la hoja de recipes solo cuando se solicita. Ambos aceptan rutas personalizadas. Rails mantiene el control del asset pipeline. Ver `packages/rails/README.md` para instalación, rutas y pruebas.
 
 ## Bundlers (Vite, esbuild, webpack)
 ```js

@@ -13,6 +13,7 @@ This document defines where implementation and guidance belong in the Noctilux c
 - `packages/phoenix/`: Phoenix/LiveView integration.
 - `packages/react/`: React adapter.
 - `packages/django/`: Python/Django template integration.
+- `packages/rails/`: Ruby on Rails view-helper integration.
 - `docs/`: composition model, contracts, integration and contribution guidance.
 - `examples/`: runnable/reference compositions.
 - `packages/core/dist/`: generated files only.
@@ -40,6 +41,7 @@ This document defines where implementation and guidance belong in the Noctilux c
 | Phoenix/LiveView integration | `packages/phoenix/` |
 | React integration | `packages/react/` |
 | Python/Django integration | `packages/django/` |
+| Ruby on Rails integration | `packages/rails/` |
 | AI/developer composition rule | `docs/AI_COMPOSITION_RULES.md` |
 | Generated CSS or JS | `core/dist/` through build only |
 

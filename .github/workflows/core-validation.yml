@@ -86,3 +86,23 @@ jobs:
 
       - name: Run Django adapter tests
         run: python -m unittest discover -s tests -v
+
+  rails:
+    name: Rails adapter integration tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/rails
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Install Rails adapter dependencies
+        run: bundle install
+
+      - name: Run Rails adapter tests
+        run: bundle exec rake test
