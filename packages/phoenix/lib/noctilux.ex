@@ -1,6 +1,6 @@
 defmodule Noctilux do
   @moduledoc """
-  Adaptador Phoenix de Noctilux (design system agnóstico: CSS + tokens + comportamientos vanilla).
+  Adaptador Phoenix para el motor de composición Noctilux (tokens, restricciones visuales y comportamientos reutilizables).
 
   Este paquete solo aporta componentes HEEx y hooks LiveView finos; los estilos y
   comportamientos viven en el paquete npm `noctilux`.

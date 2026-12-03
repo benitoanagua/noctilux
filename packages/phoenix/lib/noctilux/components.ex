@@ -1,11 +1,11 @@
 defmodule Noctilux.Components do
   @moduledoc """
-  Componentes del design system. Sin dependencias del proyecto anfitrión
-  (ni gettext, ni rutas, ni scopes). Reglas de oro:
+  Primitivas HEEx para componer interfaces con el motor Noctilux. Sin
+  dependencias del proyecto anfitrión (ni gettext, ni rutas, ni scopes).
 
-    * Cero clases utilitarias y cero `style=` salvo variables CSS (`--ui-*`).
-    * Toda variación es un atributo tipado (`variant`, `size`) con `values:`.
-    * Texto visible = slot o attr; nunca strings fijos en el idioma de un proyecto.
+  Las funciones emiten semántica HTML y clases `nx-*`; la aplicación conserva
+  la composición final, los datos y las decisiones de dominio. Los atributos
+  tipados solo exponen variaciones con soporte en el contrato visual.
   """
   use Phoenix.Component
   alias Phoenix.LiveView.JS
@@ -77,7 +77,7 @@ defmodule Noctilux.Components do
 
   @doc "Avatar con icono y punto de estado opcional."
   attr :icon, :string, default: "user"
-  attr :status, :string, default: nil
+  attr :status, :string, values: ~w(online busy away), default: nil
   attr :size, :string, values: ~w(sm md), default: "md"
 
   def avatar(assigns) do
@@ -123,7 +123,8 @@ defmodule Noctilux.Components do
     percent =
       case assigns.total || 0 do
         0 -> 0
-        total -> min(100, round((assigns.value || 0) / total * 100))
+        total when total > 0 -> max(0, min(100, round((assigns.value || 0) / total * 100)))
+        _ -> 0
       end
 
     assigns = assign(assigns, :percent, percent)
@@ -200,11 +201,15 @@ defmodule Noctilux.Components do
   # ── Organismos ─────────────────────────────────────────
 
   @doc """
-  Modal accesible (focus trap, ESC, click-away).
+  Modal accesible (focus trap, ESC, click-away). Requiere un nombre accesible
+  mediante `aria_labelledby`.
 
-      <.modal id="confirm" show on_cancel={JS.patch(~p"/items")}>…</.modal>
+      <h2 id="confirm-title">Confirmar</h2>
+      <.modal id="confirm" aria_labelledby="confirm-title" show on_cancel={JS.patch(~p"/items")}>…</.modal>
   """
   attr :id, :string, required: true
+  attr :aria_labelledby, :string, required: true
+  attr :aria_describedby, :string, default: nil
   attr :show, :boolean, default: false
   attr :size, :string, values: ~w(xs sm md lg xl), default: "md"
   attr :on_cancel, JS, default: %JS{}
@@ -220,6 +225,8 @@ defmodule Noctilux.Components do
       class="nx-modal-root nx-hidden"
       role="dialog"
       aria-modal="true"
+      aria-labelledby={@aria_labelledby}
+      aria-describedby={@aria_describedby}
     >
       <div id={"#{@id}-bg"} class="nx-modal-backdrop" aria-hidden="true" />
       <div class="nx-modal-wrapper">
