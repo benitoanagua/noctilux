@@ -7,21 +7,29 @@ fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 const external = ["https://*"];
 
-// CSS (completo y minificado) + patrones y temas sueltos (opt-in)
+// CSS base (completo y minificado) + patrones y temas sueltos (opt-in).
 await build({ entryPoints: ["src/css/noctilux.css"], bundle: true, external, outfile: `${dist}/noctilux.css` });
 await build({ entryPoints: ["src/css/noctilux.css"], bundle: true, external, minify: true, outfile: `${dist}/noctilux.min.css` });
 for (const dir of ["themes", "patterns"]) {
-  fs.mkdirSync(`${dist}/${dir}`, { recursive: true });
-  for (const f of fs.readdirSync(`src/css/${dir}`)) fs.copyFileSync(`src/css/${dir}/${f}`, `${dist}/${dir}/${f}`);
+  const copyTree = (from, to) => {
+    fs.mkdirSync(to, { recursive: true });
+    for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
+      const src = path.join(from, entry.name);
+      const dst = path.join(to, entry.name);
+      if (entry.isDirectory()) copyTree(src, dst);
+      else if (entry.isFile()) fs.copyFileSync(src, dst);
+    }
+  };
+  copyTree(`src/css/${dir}`, `${dist}/${dir}`);
 }
 
-// JS: ESM para bundlers, IIFE para <script>
+// JS: ESM para bundlers, IIFE para <script>.
 await build({ entryPoints: ["src/js/noctilux.js"], bundle: true, format: "esm", outfile: `${dist}/noctilux.esm.js` });
 await build({ entryPoints: ["src/js/noctilux.js"], bundle: true, format: "iife", globalName: "Noctilux", minify: true, outfile: `${dist}/noctilux.iife.js`,
   footer: { js: "Noctilux=Noctilux.default?Object.assign(Noctilux.default,Noctilux):Noctilux;" } });
 fs.copyFileSync("src/js/noctilux.d.ts", `${dist}/noctilux.d.ts`);
 
-// Tokens → JSON + preset de Tailwind (la fuente de verdad es src/css/tokens.css)
+// Tokens → JSON + preset de Tailwind (la fuente de verdad es src/css/tokens.css).
 const css = fs.readFileSync("src/css/tokens.css", "utf8");
 const root = css.match(/:root\s*\{([\s\S]*?)\n\}/)[1].replace(/\/\*[\s\S]*?\*\//g, "");
 const tokens = {};
