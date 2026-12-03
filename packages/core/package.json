@@ -1,7 +1,7 @@
 {
   "name": "noctilux",
   "version": "0.1.0",
-  "description": "Noctilux — design system oscuro, plano y de alta densidad. CSS puro + tokens + comportamientos vanilla; agnóstico de framework.",
+  "description": "Framework-agnostic UI composition engine: visual tokens, accessible behaviors and opt-in task recipes.",
   "license": "MIT",
   "type": "module",
   "sideEffects": [
