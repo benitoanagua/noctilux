@@ -12,6 +12,7 @@ The first contract uses JSON as its canonical interchange representation and JSO
 
 - Schema: `packages/core/src/contracts/experience.schema.json`
 - Reference artifact: `examples/experience/product-management.json`
+- Core API: `packages/core/src/experience/index.js` (read, validate and normalize)
 - Cross-reference validator: `packages/core/scripts/validate-experience-artifact.mjs`
 - Published schema: `noctilux/experience.schema`
 
@@ -29,6 +30,10 @@ Version 0.1.0 is deliberately small and intended to gather implementation feedba
 - **Extensions:** namespaced tool- or target-specific metadata. Not portable unless a translator declares support.
 
 Collections describe item templates, not data sources. Fields describe input intent, not validation or persistence. Actions describe user intent and broad outcomes, not executable business logic.
+
+## Core API
+
+The reusable Core Experience API parses JSON artifacts, validates them against the canonical schema and cross-reference rules, and produces a deterministic non-mutating normalization. See [Core Experience API](../packages/core/src/experience/README.md).
 
 ## Conventions and resolution
 

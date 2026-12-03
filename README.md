@@ -34,6 +34,7 @@ The first canonical interchange contract is JSON with JSON Schema Draft 2020-12.
 - [Experience Artifact contract](docs/EXPERIENCE_ARTIFACT.md)
 - [Experience Model decisions](docs/EXPERIENCE_MODEL.md)
 - [JSON Schema](packages/core/src/contracts/experience.schema.json)
+- [Core Experience API](packages/core/src/experience/README.md)
 - [Reference artifact](examples/experience/product-management.json)
 
 ## Principles
@@ -42,7 +43,7 @@ Noctilux follows twelve principles: Convention over Configuration, DRY, Sensible
 
 ## Current implementation
 
-The repository contains a framework-agnostic visual and behavioral core, opt-in UI Recipes, executable composition rules, and thin integrations for React, Phoenix, Django, Rails and Laravel. The Experience Artifact v0.1.0 now has a structural schema, reference artifact and cross-reference validation.
+The repository contains a framework-agnostic visual and behavioral core, opt-in UI Recipes, executable composition rules, and thin integrations for React, Phoenix, Django, Rails and Laravel. The Experience Artifact v0.1.0 now has a structural schema, reference artifact, reusable Core Experience API and cross-reference validation.
 
 The CLI/scaffold, MCP server and design/code translators remain future capabilities; they are not represented as implemented.
 

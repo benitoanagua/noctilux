@@ -5,6 +5,8 @@ import path from "node:path";
 const dist = "dist";
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(`${dist}/contracts`, { recursive: true });
+fs.mkdirSync(`${dist}/experience`, { recursive: true });
+fs.copyFileSync("src/experience/index.js", `${dist}/experience/index.js`);
 for (const file of ["composition-rules.json", "composition-rules.schema.json", "experience.schema.json"]) {
   fs.copyFileSync(`src/contracts/${file}`, `${dist}/contracts/${file}`);
 }
