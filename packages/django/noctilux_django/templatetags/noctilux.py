@@ -19,7 +19,7 @@ def noctilux_assets():
 
     js_url = _static_path("NOCTILUX_JS_PATH", "noctilux/noctilux.iife.js")
     return format_html(
-        '<link rel="stylesheet" href="{}">\\n<script src="{}" defer></script>',
+        '<link rel="stylesheet" href="{}">\n<script src="{}" defer></script>',
         css_url,
         js_url,
     )
