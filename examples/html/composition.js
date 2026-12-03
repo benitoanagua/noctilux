@@ -123,4 +123,41 @@ $("#approve-confirm").addEventListener("click", () => {
   $("#announcement").textContent = `Solicitud ${item.id} aprobada`;
 });
 
+document.querySelectorAll("[data-flow]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const target = button.dataset.flow;
+    document.querySelectorAll("[data-flow]").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+    document.querySelectorAll("[data-flow-panel]").forEach((panel) => panel.classList.toggle("nx-hidden", panel.id !== (target === "review" ? "review-flow" : "create-flow")));
+    if (target === "review") render();
+  });
+});
+
+$("#new-request-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  if (!form.reportValidity()) return;
+  const formData = new FormData(form);
+  const nextNumber = Math.max(...requests.map((item) => Number(item.id.split("-")[1]) || 0)) + 1;
+  const id = `RS-${nextNumber}`;
+  requests.unshift({
+    id,
+    name: formData.get("name").trim(),
+    type: formData.get("type"),
+    quantity: `${formData.get("quantity")} unidades`,
+    date: "Hoy",
+    description: formData.get("description").trim(),
+    status: "Pendiente"
+  });
+  viewState = "ready";
+  selectedId = null;
+  $("#view-state").value = "ready";
+  $("#status-filter").value = "all";
+  $("#search").value = "";
+  form.reset();
+  render();
+  $("#create-feedback").textContent = `Solicitud ${id} registrada. Ya está disponible en la cola de revisión.`;
+  $("#create-feedback").classList.remove("nx-hidden");
+  $("#announcement").textContent = `Solicitud ${id} registrada correctamente`;
+});
+
 render();

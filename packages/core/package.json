@@ -32,7 +32,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "lint": "node scripts/lint.mjs && node scripts/validate-composition-contract.mjs",
-    "test": "node scripts/test.mjs"
+    "test": "node scripts/test.mjs && node scripts/test-playground.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.4",
