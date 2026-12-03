@@ -1,6 +1,6 @@
 # Noctilux Principles
 
-These principles govern the design of the Noctilux model, core, interfaces, adapters and integrations. They are decision criteria, not a feature checklist.
+These principles govern the design of the Noctilux model, core, interfaces, adapters and integrations. They are decision criteria, not a feature checklist. The product identity constraint in [Product Identity](PRODUCT_IDENTITY.md) is equally normative.
 
 ## 1. Convention over Configuration
 
@@ -32,15 +32,15 @@ Let people and agents start with a small definition and reveal advanced capabili
 
 ## 8. Extensibility without Core Modification
 
-Allow new experience types, conventions, capabilities, tools and targets through documented extension points rather than changes to the core.
+Allow new experience types, conventions, capabilities, tools and targets through documented extension points rather than changes to the core. Extensibility must remain inside Noctilux's product identity.
 
 ## 9. Escape Hatches
 
-Conventions are defaults, not cages. Allow explicit target-specific extensions when necessary, while clearly identifying what is portable and what is target-bound.
+Conventions are defaults, not cages. Allow explicit target-specific extensions when necessary, while clearly identifying what is portable and what is target-bound. Escape hatches must not become a way to replace Noctilux's UX philosophy or visual identity.
 
 ## 10. Technology Independence
 
-The canonical experience model must not require a particular language, runtime, framework, design tool, AI model or vendor.
+The canonical experience model must not require a particular language, runtime, framework, design tool, AI model or vendor. Technology independence does not mean visual or philosophical neutrality: the artifact always represents a Noctilux experience.
 
 ## 11. AI-Native, not AI-Dependent
 
@@ -52,14 +52,25 @@ Choose the simplest design that satisfies the actual requirement. Avoid speculat
 
 When two approaches meet the same requirements, prefer the simpler one unless it materially harms clarity, interoperability, extensibility or correctness.
 
+## 13. Single UX, Single UI
+
+Noctilux has one defined philosophy of user experience and one visual identity. They are product constraints, not optional presets.
+
+Do not add alternate UX philosophies, visual identities, themes or modes to satisfy fundamentally different design approaches. A materially different philosophy belongs in a separate project.
+
+Technology adapters may differ in implementation, but must preserve the same Noctilux experience and visual identity. Contextual adaptation is allowed only within the boundaries of that identity.
+
 ## Applying the principles
 
-When principles appear to conflict, preserve meaning and correctness first, then prefer convention, clarity and simplicity. Do not use convention or defaults to invent product intent. Do not use extensibility as a reason to build abstractions without a current use case.
+When principles appear to conflict, preserve meaning and correctness first, then preserve Noctilux's product identity, clarity and simplicity. Do not use convention or defaults to invent product intent. Do not use extensibility as a reason to build abstractions without a current use case.
 
 A proposed capability should answer:
 
 1. What real user or agent task does it enable?
-2. Can an existing convention or capability solve it?
-3. Does it belong in the core, an interface, or a target adapter?
-4. What is the simplest maintainable design?
-5. Can it be tested and explained without depending on a particular AI provider?
+2. Does it strengthen the one Noctilux UX and UI?
+3. Can an existing convention or capability solve it?
+4. Does it belong in the core, an interface, or a target adapter?
+5. What is the simplest maintainable design?
+6. Can it be tested and explained without depending on a particular AI provider?
+
+If it requires a different UX philosophy or UI identity, it does not belong in Noctilux.
