@@ -6,7 +6,7 @@ defmodule Noctilux.MixProject do
       app: :noctilux,
       version: "0.1.0",
       elixir: "~> 1.15",
-      description: "Componentes Phoenix LiveView para el design system Noctilux.",
+      description: "Thin Phoenix LiveView integration for the Noctilux composition engine.",
       deps: [{:phoenix_live_view, "~> 1.0"}, {:phoenix_html, "~> 4.1"}],
       package: [files: ~w(lib assets mix.exs README.md), licenses: ["MIT"], links: %{}]
     ]

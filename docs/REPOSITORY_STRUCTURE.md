@@ -12,7 +12,7 @@ This document defines where implementation and guidance belong in the Noctilux c
 - `packages/core/src/js/`: framework-agnostic behavior.
 - `packages/phoenix/`: Phoenix/LiveView integration.
 - `packages/react/`: React adapter.
-- `docs/`: composition model, contracts, decisions, integration and migration guidance.
+- `docs/`: composition model, contracts, integration and contribution guidance.
 - `examples/`: runnable/reference compositions.
 - `packages/core/dist/`: generated files only.
 
@@ -23,7 +23,6 @@ This document defines where implementation and guidance belong in the Noctilux c
 3. Use token aliases only for compatibility; new code should prefer canonical tokens.
 4. Keep application workflows, data, permissions and domain behavior in the consumer.
 5. Do not move Red-Mini modules into core because they share class names, colors or markup.
-6. Do not remove migration mappings until consumer references and behavior have been checked.
 7. A selector mapping does not prove behavioral equivalence. Verify markup, state, keyboard behavior and accessibility.
 8. An adapter translates integration mechanics; it must not create a separate visual or behavioral policy.
 9. Treat lint as a mechanical guardrail, not as authority to reject all local composition.

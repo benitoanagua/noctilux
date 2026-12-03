@@ -83,6 +83,3 @@ The base stylesheet is `src/css/noctilux.css`. Optional recipes and themes are e
 - Treat accessibility, responsive behavior and failure states as part of the solution.
 - Never edit generated output directly; rebuild it from source.
 
-## Red-Mini
-
-Red-Mini is a consumer/reference application, not a subpackage of Noctilux. Its upstream is [xuxax/Red-Mini](https://github.com/xuxax/Red-Mini). The migration plan lives in [MIGRATION_REDMINI_V2.md](docs/MIGRATION_REDMINI_V2.md). Domain code remains in the consuming application.
