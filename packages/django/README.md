@@ -54,14 +54,15 @@ def products(request):
         "experience": artifact,
         "flow_id": "inspect-product",
         "current_state_id": "browsing",
-        "products": [{"product-name": "Desk lamp"}],
+        "collections": {"product-results": [{"product-name": "Desk lamp"}]},
         "field_values": {"product-search": request.GET.get("q", "")},
+        "project_conventions": json.loads(Path("noctilux.conventions.json").read_text()),
     })
 ```
 
 ```django
 {% load noctilux %}
-{% noctilux_experience experience flow_id current_state_id None collections field_values %}
+{% noctilux_experience experience flow_id current_state_id project_conventions collections field_values %}
 ```
 
 The tag accepts these positional values:
@@ -73,7 +74,7 @@ The tag accepts these positional values:
 5. `field_values` (optional): mapping of field element IDs to current values
 6. `media_sources` (optional): mapping of media element IDs to trusted source URLs
 
-For example, pass `collections=products` through the template context and use `{% noctilux_experience experience flow_id current_state_id None collections field_values %}`. The renderer escapes authored text, host-provided values and URLs before returning HTML.
+The optional arguments may be omitted when the page does not need project conventions or host-provided field, collection or media data. The renderer escapes authored text, host-provided values and URLs before returning HTML.
 
 For programmatic rendering, use `from noctilux_django import render_experience`. It returns `{valid, html, errors, diagnostics}`; invalid artifacts or state references return errors and no rendered HTML.
 

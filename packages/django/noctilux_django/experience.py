@@ -153,7 +153,11 @@ def _validate_artifact(artifact: dict[str, Any]) -> list[dict[str, str]]:
                 if isinstance(state.get("id"), str):
                     state_ids.add(state["id"])
                 presented: set[str] = set()
-                for presentation_index, presentation in enumerate(state.get("presentation", [])):
+                presentations = state.get("presentation", [])
+                if not isinstance(presentations, list):
+                    error("PRESENTATION_INVALID", f"{state_path}/presentation", "State presentation must be an array.")
+                    presentations = []
+                for presentation_index, presentation in enumerate(presentations):
                     p_path = f"{state_path}/presentation/{presentation_index}"
                     if not _object(presentation):
                         error("PRESENTATION_INVALID", p_path, "Presentation must be an object.")
@@ -166,13 +170,18 @@ def _validate_artifact(artifact: dict[str, Any]) -> list[dict[str, str]]:
                         error("UNKNOWN_PRESENTATION_STATE", f"{p_path}/presentation_state_id", "Presentation state does not belong to the referenced surface.")
                     if isinstance(surface_id, str):
                         presented.add(surface_id)
-                state_surfaces[state.get("id")] = presented
+                if isinstance(state.get("id"), str):
+                    state_surfaces[state["id"]] = presented
             initial = flow.get("initial_state_id")
             if not isinstance(initial, str) or initial not in state_ids:
                 error("UNKNOWN_INITIAL_EXPERIENCE_STATE", f"{path}/initial_state_id", "Initial state is not declared.")
             adjacency = {state_id: [] for state_id in state_ids}
             triggers: set[tuple[str, str, str]] = set()
-            for transition_index, transition in enumerate(flow.get("transitions", [])):
+            transitions = flow.get("transitions", [])
+            if not isinstance(transitions, list):
+                error("TRANSITIONS_INVALID", f"{path}/transitions", "Transitions must be an array.")
+                transitions = []
+            for transition_index, transition in enumerate(transitions):
                 t_path = f"{path}/transitions/{transition_index}"
                 if not _object(transition):
                     error("TRANSITION_INVALID", t_path, "Transition must be an object.")
@@ -200,7 +209,7 @@ def _validate_artifact(artifact: dict[str, Any]) -> list[dict[str, str]]:
                         error("UNKNOWN_ACTION", f"{t_path}/trigger/action_id", f"Unknown action: {reference}.")
                     elif isinstance(source, str) and source in state_ids and action_surface not in state_surfaces.get(source, set()):
                         error("ACTION_NOT_PRESENTED_IN_SOURCE_STATE", f"{t_path}/trigger/action_id", "Action is not presented in the source state.")
-            if initial in state_ids:
+            if isinstance(initial, str) and initial in state_ids:
                 reachable = {initial}
                 pending = [initial]
                 while pending:
