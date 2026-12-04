@@ -84,6 +84,28 @@ Recipes remain opt-in:
 
 The base directive loads the shared stylesheet and deferred IIFE runtime. It never loads UI Recipes.
 
+## Render an Experience Artifact
+
+Use the Blade directive to render the surfaces presented by one flow state:
+
+```blade
+@noctiluxExperience(
+    $experience,
+    'inspect-product',
+    $currentStateId,
+    $projectConventions,
+    ['product-results' => $products],
+    ['product-search' => request('q', '')],
+    []
+)
+```
+
+The directive accepts an artifact array or JSON string, a flow ID, the application-owned current state ID, and optional project conventions, collection records, field values and media source URLs. For direct integration use `ExperienceRenderer::render(...)`, which returns `valid`, `html`, `errors` and `diagnostics`.
+
+The renderer materializes only surfaces presented by the selected state and only actions with declared outgoing transitions. Action buttons expose `data-nx-action`, `data-nx-transition` and `data-nx-next-state`; collection-item actions also expose escaped `data-nx-item` JSON. Missing media, invalid collection rows and unsupported overlay semantics are reported as diagnostics.
+
+Laravel applications remain responsible for action execution, state lifecycle, data loading, validation, authorization and persistence. The renderer does not run application behavior or invent fallback transitions.
+
 ## Configuration
 
 The published `config/noctilux.php` exposes:
