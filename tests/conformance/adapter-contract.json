@@ -1,0 +1,28 @@
+{
+  "assets": {
+    "css": "noctilux/noctilux.css",
+    "javascript": "noctilux/noctilux.iife.js",
+    "recipes": "noctilux/patterns/ui-recipes.css",
+    "javascript_deferred": true,
+    "recipes_opt_in": true
+  },
+  "components": {
+    "button": {
+      "base_class": "nx-btn",
+      "primary_class": "nx-btn-primary"
+    },
+    "badge": {
+      "base_class": "nx-badge",
+      "neutral_class": "nx-badge-muted"
+    },
+    "progress": {
+      "role": "progressbar",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "modal": {
+      "role": "dialog",
+      "aria_modal": "true"
+    }
+  }
+}
