@@ -70,6 +70,11 @@ try {
   const translatedArtifact = JSON.parse(fs.readFileSync(translatedPath, "utf8"));
   assert.equal(translatedArtifact.schema_version, "0.2.0");
   assert.equal(translatedArtifact.id, "product-management-design");
+  const refusesTranslationOverwrite = run(["translate-design", design, "--output", translatedPath]);
+  assert.equal(refusesTranslationOverwrite.status, 1);
+  assert.match(refusesTranslationOverwrite.stderr, /Refusing to overwrite/);
+  const forceTranslation = run(["translate-design", design, "--output", translatedPath, "--force"]);
+  assert.equal(forceTranslation.status, 0, forceTranslation.stderr);
 
   for (const target of ["react", "django", "laravel", "rails", "phoenix"]) {
     const output = path.join(tempRoot, `generated-${target}`);

@@ -24,7 +24,7 @@ Usage:
   noctilux validate <experience.json> [--project-conventions <file>]
   noctilux normalize <experience.json> [--output <file>]
   noctilux resolve-visual <experience.json> [--project-conventions <file>]
-  noctilux translate-design <design-source.json> [--output <experience.json>]
+  noctilux translate-design <design-source.json> [--output <experience.json>] [--force]
   noctilux generate <experience.json> --target <react|django|laravel|rails|phoenix> --output <directory> [--flow <id>] [--state <id>] [--force]
   noctilux --help
 
@@ -120,6 +120,9 @@ function translateDesignCommand(input, args) {
   const output = optionValue(args, "--output");
   if (output) {
     const destination = path.resolve(process.cwd(), output);
+    if (fs.existsSync(destination) && !args.includes("--force")) {
+      throw new Error(`Refusing to overwrite existing file: ${destination}. Use --force to replace it.`);
+    }
     fs.mkdirSync(path.dirname(destination), { recursive: true });
     fs.writeFileSync(destination, serialized, "utf8");
     console.log(`✔ Experience Artifact written to ${destination}`);
