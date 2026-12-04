@@ -39,9 +39,9 @@ People · AI agents · Editors · Applications
 
 The Experience Artifact describes experience intent, structure, interactions, states, flows and permitted semantic visual constraints. It is portable across implementation technologies, but it is not visually or philosophically neutral. The CLI, MCP and APIs are interfaces to the same Core, not separate sources of truth. Adapters translate the same Noctilux experience into target-native implementations.
 
-## Experience Artifact v0.1.0
+## Experience Artifact v0.2.0
 
-The first canonical interchange contract is JSON with JSON Schema Draft 2020-12. It intentionally starts with intent, surfaces, semantic regions and elements, presentation states, and flows that reference actions by ID.
+The canonical interchange contract is JSON with JSON Schema Draft 2020-12. Experience state machines are scoped to task flows and connect user actions and application signals to surface presentation states.
 
 - [Experience Artifact contract](docs/EXPERIENCE_ARTIFACT.md)
 - [Experience Model decisions](docs/EXPERIENCE_MODEL.md)
@@ -55,7 +55,7 @@ Noctilux follows its engineering principles and one additional product-level con
 
 ## Current implementation
 
-The repository contains a framework-agnostic visual and behavioral core, UI Recipes, executable composition rules, and integrations for React, Phoenix, Django, Rails and Laravel. The Experience Artifact v0.1.0 has a structural schema, reference artifact, reusable Core Experience API and cross-reference validation.
+The repository contains a framework-agnostic visual and behavioral core, UI Recipes, executable composition rules, and integrations for React, Phoenix, Django, Rails and Laravel. The Experience Artifact v0.2.0 has a structural schema, reference artifact, reusable Core Experience API, state-machine transition resolver and cross-reference validation.
 
 The canonical Noctilux visual identity is defined once in `packages/core/src/css/tokens.css`. The Red-Mini visual line is the reference; alternate theme stylesheets and runtime theme switching are not part of the product.
 
