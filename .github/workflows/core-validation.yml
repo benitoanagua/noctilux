@@ -162,6 +162,21 @@ jobs:
       - name: Install Android platform
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: packages/core/package-lock.json
+
+      - name: Install token generator dependencies
+        working-directory: packages/core
+        run: npm ci --no-audit --no-fund
+
+      - name: Regenerate Compose token source
+        working-directory: packages/core
+        run: npm run generate-tokens
+
       - name: Compile generated Compose tokens
         working-directory: packages/tokens/targets/compose
         run: gradle --no-daemon assembleDebug
