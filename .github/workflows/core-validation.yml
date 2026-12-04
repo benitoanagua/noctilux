@@ -137,3 +137,31 @@ jobs:
 
       - name: Run Rails adapter tests
         run: bundle exec rake test
+
+  compose:
+    name: Jetpack Compose token compilation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Compile generated Compose tokens
+        working-directory: packages/tokens/targets/compose
+        run: gradle --no-daemon assembleDebug
