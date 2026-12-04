@@ -164,7 +164,7 @@ jobs:
         run: dotnet run --project tests/uno/Noctilux.Uno.Conformance.csproj --configuration Release
       - name: Install Uno Platform templates and WebAssembly workload
         run: |
-          dotnet new install Uno.Templates@7.0.29
+          dotnet new install Uno.Templates@7.0.22
           dotnet workload install wasm-tools
       - name: Generate a WebAssembly-only Uno host
         run: dotnet new unoapp --output "$RUNNER_TEMP/noctilux-uno-wasm" --name NoctiluxWasm --platforms wasm
