@@ -121,7 +121,7 @@ ExperienceRenderResult translateExperienceToFlutter({
       container: true,
       label: surface['name']?.toString(),
       liveRegion: stateKind == 'loading' || stateKind == 'error',
-      child: Card(color: NoctiluxColorComponent.cardSurface, elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(NoctiluxSizingSemantic.radius.toDouble()Lg.toDouble())), child: Padding(padding: EdgeInsets.all(padding), child: Column(
+      child: Card(color: NoctiluxColorComponent.cardSurface, elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(NoctiluxSizingSemantic.radiusLg.toDouble())), child: Padding(padding: EdgeInsets.all(padding), child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [notice, ...regions],
       ))),
