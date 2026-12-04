@@ -1,35 +1,31 @@
 # Repository structure
 
-This document defines where current implementation and architectural guidance belong in Noctilux.
+This document describes the intended ownership boundaries for the accepted Noctilux platform architecture. During migration, legacy implementation folders may remain temporarily; their presence does not make them supported targets.
 
-## Current ownership
+## Target ownership
 
-- `packages/core/`: framework-agnostic tokens, CSS, JavaScript behaviors, recipes and executable composition contracts.
-- `packages/react/`: React integration.
-- `packages/phoenix/`: Phoenix/LiveView integration.
-- `packages/django/`: Python/Django template integration.
-- `packages/rails/`: Ruby on Rails view-helper integration.
-- `packages/laravel/`: PHP/Laravel Blade integration.
-- `docs/`: principles, Experience Artifact model, architecture, contracts, integration and contribution guidance.
-- `examples/`: runnable/reference compositions.
-- `packages/core/dist/`: generated files only.
+- `packages/core/`: framework-neutral Experience Artifact contracts, schemas, validation, normalization, state/flow semantics, token source and composition rules.
+- `packages/tokens/targets/flutter/`: Flutter/Dart native tokens and Flutter Desktop materializer.
+- `packages/tokens/targets/compose/`: Kotlin/Jetpack Compose native tokens and Android Experience materializer.
+- `packages/tokens/targets/uno/`: Uno Platform/.NET native tokens and WebAssembly Experience materializer.
+- `packages/mcp/`: read-only MCP tools for Core operations.
+- `docs/`: product principles, Experience Artifact model, platform decisions, migration and integration guidance.
+- `examples/`: canonical Experience Artifacts and target-specific examples.
+- `packages/core/dist/`: generated distribution files only.
 
-## Architectural direction
+## Legacy during migration
 
-The intended architecture introduces a technology-agnostic Experience Artifact and a Core that can be accessed through multiple interfaces:
-
-- CLI / scaffold for command-line creation, inspection, validation and generation.
-- MCP server for agent access through the Model Context Protocol.
-- Translators for design tools, languages and application frameworks.
-
-These are architectural targets, not claims that the CLI, MCP server or universal translators already exist. Their implementation locations and package boundaries will be decided when their contracts are designed.
+- `packages/react/` is legacy and is not a first-class target.
+- HTML/CSS adapters for Phoenix, Django, Laravel and Rails are retired.
+- Blazor is not a target; the Uno WASM implementation must use Uno Platform APIs.
+- Existing CSS/HTML/Tailwind outputs may remain temporarily for compatibility but must not be used as the native target architecture.
 
 ## Source-of-truth rules
 
 - Core source lives under `packages/core/src/`.
 - Generated distribution files are rebuilt from source; do not edit them by hand.
-- Framework adapters stay thin and delegate URL generation, rendering lifecycle and framework integration to the host framework.
-- Experience intent belongs in the canonical artifact, not in target-specific adapters.
+- Native targets consume the canonical artifact and token source.
 - Target-specific translation belongs outside the canonical model.
+- Platform renderers must use native controls and platform idioms.
 - Product workflows, domain models, validation, authorization and persistence remain in consuming applications.
 - UI Recipes remain opt-in and do not become mandatory application architecture.
