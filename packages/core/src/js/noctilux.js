@@ -28,6 +28,7 @@ const esc = (s) => { const d = document.createElement("div"); d.textContent = s;
 
 /* ── Modal ── */
 function openModal(modal) {
+  if (modal.dataset.nxOpen === "true") return;
   // Requiere nombre accesible: aria-label, aria-labelledby o título interno
   if (!modal.getAttribute("aria-label") && !modal.getAttribute("aria-labelledby")) {
     const title = modal.querySelector("h1,h2,h3,h4,[role='heading']");
@@ -45,14 +46,22 @@ function openModal(modal) {
   modal._nxBodyOverflow = document.body.style.overflow;
   modal._nxInerted = [];
 
-  // inert en el resto del contenido (hermanos del modal en su contenedor)
-  const parent = modal.parentNode;
-  if (parent) {
+  // Inertiza todos los hermanos a lo largo de la ruta del modal hasta body.
+  let current = modal;
+  while (current.parentElement && current.parentElement !== document.body) {
+    const parent = current.parentElement;
     for (const child of parent.children) {
-      if (child !== modal) {
-        modal._nxInerted.push([child, child.inert]);
-        child.inert = true;
-      }
+      if (child === current) continue;
+      modal._nxInerted.push([child, child.inert]);
+      child.inert = true;
+    }
+    current = parent;
+  }
+  if (current.parentElement === document.body) {
+    for (const child of document.body.children) {
+      if (child === current) continue;
+      modal._nxInerted.push([child, child.inert]);
+      child.inert = true;
     }
   }
   document.body.style.overflow = "hidden";
