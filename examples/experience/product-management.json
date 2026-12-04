@@ -82,19 +82,19 @@
         {"id": "loading-products", "description": "The product list is loading.", "presentation": [{"surface_id": "product-list", "presentation_state_id": "products-loading"}]},
         {"id": "no-products", "description": "The product list has no results.", "presentation": [{"surface_id": "product-list", "presentation_state_id": "products-empty"}]},
         {"id": "browsing", "description": "The user can browse the available products.", "presentation": [{"surface_id": "product-list", "presentation_state_id": "products-ready"}]},
-        {"id": "products-error", "description": "The product list could not be loaded.", "presentation": [{"surface_id": "product-list", "presentation_state_id": "products-error"}]},
+        {"id": "load-failed", "description": "The product list could not be loaded.", "presentation": [{"surface_id": "product-list", "presentation_state_id": "products-error"}]},
         {"id": "viewing-product", "description": "The selected product details are open.", "presentation": [{"surface_id": "product-detail", "presentation_state_id": "detail-ready"}]}
       ],
       "signals": [
         {"id": "products-loaded", "description": "The application reports that products are available."},
-        {"id": "products-empty", "description": "The application reports that no products are available."},
+        {"id": "product-list-empty", "description": "The application reports that no products are available."},
         {"id": "products-load-failed", "description": "The application reports that product loading failed."}
       ],
       "transitions": [
         {"id": "products-load-success", "from_state_id": "loading-products", "trigger": {"type": "signal", "signal_id": "products-loaded"}, "to_state_id": "browsing"},
-        {"id": "products-load-empty", "from_state_id": "loading-products", "trigger": {"type": "signal", "signal_id": "products-empty"}, "to_state_id": "no-products"},
-        {"id": "products-load-error", "from_state_id": "loading-products", "trigger": {"type": "signal", "signal_id": "products-load-failed"}, "to_state_id": "products-error"},
-        {"id": "retry-product-loading", "from_state_id": "products-error", "trigger": {"type": "action", "action_id": "retry-products"}, "to_state_id": "loading-products"},
+        {"id": "products-load-empty", "from_state_id": "loading-products", "trigger": {"type": "signal", "signal_id": "product-list-empty"}, "to_state_id": "no-products"},
+        {"id": "products-load-error", "from_state_id": "loading-products", "trigger": {"type": "signal", "signal_id": "products-load-failed"}, "to_state_id": "load-failed"},
+        {"id": "retry-product-loading", "from_state_id": "load-failed", "trigger": {"type": "action", "action_id": "retry-products"}, "to_state_id": "loading-products"},
         {"id": "open-product-detail", "from_state_id": "browsing", "trigger": {"type": "action", "action_id": "open-product"}, "to_state_id": "viewing-product"},
         {"id": "close-product-detail", "from_state_id": "viewing-product", "trigger": {"type": "action", "action_id": "close-detail"}, "to_state_id": "browsing"}
       ]
