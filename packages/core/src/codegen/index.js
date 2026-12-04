@@ -24,11 +24,14 @@ export function generateExperienceScaffold({ artifact, target, flowId, currentSt
   if (!TARGETS.has(target)) {
     return { valid: false, files: [], errors: [{ code: "TARGET_UNSUPPORTED", path: "/target", message: `Unsupported target: ${String(target)}.` }], diagnostics: [] };
   }
-  const flow = artifact.flows?.find((item) => item.id === flowId) ?? artifact.flows?.[0];
-  if (!flow) return { valid: false, files: [], errors: [{ code: "FLOW_NOT_FOUND", path: "/flows", message: "Artifact has no flow to scaffold." }], diagnostics: [] };
-  const state = flow.states?.find((item) => item.id === currentStateId)
-    ?? flow.states?.find((item) => item.id === flow.initial_state_id);
-  if (!state) return { valid: false, files: [], errors: [{ code: "STATE_NOT_FOUND", path: "/flows", message: "Flow has no initial state to scaffold." }], diagnostics: [] };
+  const flow = flowId
+    ? artifact.flows?.find((item) => item.id === flowId)
+    : artifact.flows?.[0];
+  if (!flow) return { valid: false, files: [], errors: [{ code: "FLOW_NOT_FOUND", path: "/flows", message: flowId ? `Unknown flow: ${flowId}.` : "Artifact has no flow to scaffold." }], diagnostics: [] };
+  const state = currentStateId
+    ? flow.states?.find((item) => item.id === currentStateId)
+    : flow.states?.find((item) => item.id === flow.initial_state_id);
+  if (!state) return { valid: false, files: [], errors: [{ code: "STATE_NOT_FOUND", path: "/flows", message: currentStateId ? `Unknown state: ${currentStateId}.` : "Flow has no initial state to scaffold." }], diagnostics: [] };
   const prettyArtifact = `${JSON.stringify(artifact, null, 2)}\n`;
   const source = integrationSource(target, flow.id, state.id);
   const filename = { react: "Experience.tsx", django: "integration.md", laravel: "experience.blade.php", rails: "experience.html.erb", phoenix: "experience.ex" }[target];
