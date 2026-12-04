@@ -50,7 +50,7 @@ assert.equal(reactManifest.main, "./dist/index.cjs", "React package main points 
 assert.equal(reactManifest.module, "./dist/index.js", "React package module points to ESM output");
 assert.equal(reactManifest.types, "./dist/index.d.ts", "React package types point to declarations");
 assert.equal(reactManifest.scripts.prepack, "npm run build --prefix ../core", "React package builds before packing");
-const packed = spawnSync("npm", ["pack", "--dry-run", "--json"], {
+const packed = spawnSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], {
   cwd: process.cwd() + "/../react",
   encoding: "utf8"
 });
