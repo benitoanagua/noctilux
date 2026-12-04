@@ -289,10 +289,13 @@ def _render_elements(
                     "message": "Action does not resolve to exactly one outgoing transition."})
                 continue
             transition = matches[0]
+            item_context = ""
+            if item is not None:
+                item_context = f' data-nx-item="{_escape(json.dumps(item, separators=(",", ":"), ensure_ascii=False))}"'
             output.append(
                 f'<button type="button" class="nx-btn nx-btn-primary" data-nx-action="{_escape(identifier)}" '
                 f'data-nx-transition="{_escape(transition["id"])}" '
-                f'data-nx-next-state="{_escape(transition["to_state_id"])}">{_escape(label)}</button>'
+                f'data-nx-next-state="{_escape(transition["to_state_id"])}"{item_context}>{_escape(label)}</button>'
             )
         elif kind == "collection":
             rows = collections.get(identifier, [])
@@ -340,6 +343,9 @@ def render_experience(
         parsed = _parse_artifact(artifact)
     except ValueError as error:
         return {"valid": False, "html": "", "errors": [{"code": "EXPERIENCE_ARTIFACT_PARSE_ERROR", "path": "", "message": str(error)}], "diagnostics": diagnostics}
+    for option_name, option_value in (("collections", collections), ("field_values", field_values), ("media_sources", media_sources)):
+        if option_value is not None and not _object(option_value):
+            return {"valid": False, "html": "", "errors": [{"code": "RENDER_OPTIONS_INVALID", "path": f"/{option_name}", "message": f"{option_name} must be an object."}], "diagnostics": diagnostics}
     errors = _validate_artifact(parsed)
     if errors:
         return {"valid": False, "html": "", "errors": errors, "diagnostics": diagnostics}
