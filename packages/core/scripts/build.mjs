@@ -9,7 +9,7 @@ fs.mkdirSync(dist, { recursive: true });
 for (const d of ["contracts", "experience", "patterns"]) {
   fs.rmSync(path.join(dist, d), { recursive: true, force: true });
 }
-for (const f of ["noctilux.css", "noctilux.min.css", "noctilux.esm.js", "noctilux.cjs", "noctilux.iife.js", "noctilux.d.ts"]) {
+for (const f of ["noctilux.css", "noctilux.min.css", "noctilux.esm.js", "noctilux.cjs", "noctilux.cjs.js", "noctilux.iife.js", "noctilux.d.ts"]) {
   fs.rmSync(path.join(dist, f), { force: true });
 }
 fs.mkdirSync(`${dist}/contracts`, { recursive: true });
