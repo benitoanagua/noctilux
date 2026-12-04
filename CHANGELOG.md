@@ -9,6 +9,9 @@ Noctilux maneja tres esquemas de versión independientes (paquete, contrato de r
 ## [Unreleased]
 
 ### Añadido
+- Contrato versionado de convenciones de proyecto v1.0.0 y resolución visual determinista con precedencia Noctilux → proyecto → superficie, incluyendo procedencia de valores.
+
+### Añadido
 - Suite común de conformidad para validar el contrato compartido por los adaptadores.
 - Target de tokens Jetpack Compose con tipos nativos y compilación Android verificada en CI.
 - Prueba de instalación desde un proyecto npm externo que valida CommonJS, ESM, CSS, tokens JSON y el preset de Tailwind.
