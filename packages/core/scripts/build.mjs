@@ -9,7 +9,7 @@ fs.mkdirSync(dist, { recursive: true });
 for (const d of ["contracts", "experience", "patterns"]) {
   fs.rmSync(path.join(dist, d), { recursive: true, force: true });
 }
-for (const f of ["noctilux.css", "noctilux.min.css", "noctilux.esm.js", "noctilux.cjs.js", "noctilux.iife.js", "noctilux.d.ts"]) {
+for (const f of ["noctilux.css", "noctilux.min.css", "noctilux.esm.js", "noctilux.cjs", "noctilux.cjs.js", "noctilux.iife.js", "noctilux.d.ts"]) {
   fs.rmSync(path.join(dist, f), { force: true });
 }
 fs.mkdirSync(`${dist}/contracts`, { recursive: true });
@@ -36,7 +36,7 @@ for (const dir of ["patterns"]) {
 }
 
 await build({ entryPoints: ["src/js/noctilux.js"], bundle: true, format: "esm", outfile: `${dist}/noctilux.esm.js` });
-await build({ entryPoints: ["src/js/noctilux.js"], bundle: true, format: "cjs", outfile: `${dist}/noctilux.cjs.js` });
+await build({ entryPoints: ["src/js/noctilux.js"], bundle: true, format: "cjs", outfile: `${dist}/noctilux.cjs` });
 await build({ entryPoints: ["src/js/noctilux.js"], bundle: true, format: "iife", globalName: "Noctilux", minify: true, outfile: `${dist}/noctilux.iife.js`,
   footer: { js: "Noctilux=Noctilux.default?Object.assign(Noctilux.default,Noctilux):Noctilux;" } });
 fs.copyFileSync("src/js/noctilux.d.ts", `${dist}/noctilux.d.ts`);
@@ -69,4 +69,4 @@ console.log("✔ React adapter ESM/CJS + types generado");
 // tailwind-preset.cjs se genera desde packages/tokens/tokens.json con `npm run generate-tokens`.
 
 const size = (f) => (fs.statSync(path.join(dist, f)).size / 1024).toFixed(1) + " kB";
-for (const f of ["noctilux.css", "noctilux.min.css", "noctilux.esm.js", "noctilux.cjs.js", "noctilux.iife.js", "tokens.json", "tailwind-preset.cjs"]) console.log(f.padEnd(24), size(f));
+for (const f of ["noctilux.css", "noctilux.min.css", "noctilux.esm.js", "noctilux.cjs", "noctilux.iife.js", "tokens.json", "tailwind-preset.cjs"]) console.log(f.padEnd(24), size(f));
