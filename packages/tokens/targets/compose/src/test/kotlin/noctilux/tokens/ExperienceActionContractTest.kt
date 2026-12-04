@@ -22,6 +22,19 @@ class ExperienceActionContractTest {
     }
 
     @Test
+    fun resolvesActionAgainstTheSharedExperienceFixture() {
+        val fixture = org.json.JSONObject(java.io.File("../../../../tests/conformance/experience-renderer.json").readText())
+        val artifact = fixture.getJSONObject("artifact")
+        val flow = (0 until artifact.getJSONArray("flows").length())
+            .map { artifact.getJSONArray("flows").getJSONObject(it) }
+            .single { it.getString("id") == "catalog-flow" }
+        val expectations = fixture.getJSONObject("expectations")
+        val actionId = expectations.getString("action_id")
+        val resolved = resolveAction(flow, "browsing", actionId)
+        assertEquals(expectations.getString("next_state_id"), resolved?.second)
+    }
+
+    @Test
     fun rejectsAmbiguousTransitions() {
         val flow = org.json.JSONObject("""
             {"transitions":[
