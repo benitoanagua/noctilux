@@ -185,10 +185,12 @@ function emitTailwind() {
           colors[twKey] = `var(${tokenOutputName(group, level, name)})`;
         }
         if (token.$type === "dimension" && name.startsWith("radius")) {
-          radii[tokenOutputName(group, level, name).replace(/^--nx-sizing-/, "nx-")] = `var(${tokenOutputName(group, level, name)})`;
+          const twRadius = tokenOutputName(group, level, name).replace(/^--nx-sizing-/, "");
+          radii["nx-" + twRadius] = `var(${tokenOutputName(group, level, name)})`;
         }
         if (token.$type === "dimension" && name.startsWith("space")) {
-          spacing[tokenOutputName(group, level, name).replace(/^--nx-sizing-/, "nx-").replace("space", "")] = `var(${tokenOutputName(group, level, name)})`;
+          const twSpacing = tokenOutputName(group, level, name).replace(/^--nx-sizing-/, "").replace(/^((?:primitive-|component-)?)(?:space-?)/, "$1");
+          spacing["nx-" + twSpacing] = `var(${tokenOutputName(group, level, name)})`;
         }
         if (token.$type === "shadow") {
           shadows[twKey] = `var(${tokenOutputName(group, level, name)})`;
