@@ -162,6 +162,25 @@ try {
   assert.equal(closeCount, 2, "Backdrop click requests modal close");
 
 
+  const sharedContract = JSON.parse(fs.readFileSync("../../tests/conformance/experience-renderer.json", "utf8"));
+  let sharedAction = null;
+  const sharedProps = {
+    artifact: sharedContract.artifact,
+    flowId: "catalog-flow",
+    currentStateId: "browsing",
+    collections: sharedContract.collections,
+    onAction: (event) => { sharedAction = event; }
+  };
+  const sharedTranslation = translateExperienceToReact(sharedProps);
+  assert.equal(sharedTranslation.valid, true, "shared conformance artifact is valid for React");
+  render(React.createElement(ExperienceRenderer, sharedProps));
+  assert.ok(mount.querySelector('[data-nx-surface="catalog-surface"]'), "React materializes the shared surface");
+  assert.equal(mount.querySelector('[data-nx-collection="items"]').textContent, "Desk lamp <script>alert(1)</script>View item");
+  assert.equal(mount.querySelector("script"), null, "untrusted collection text is not parsed as executable markup");
+  mount.querySelector('[data-nx-action="view-item"]').dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
+  assert.equal(sharedAction.actionId, "view-item");
+  assert.equal(sharedAction.transition.next_state_id, "viewing");
+
   const experience = JSON.parse(fs.readFileSync("../../examples/experience/product-management.json", "utf8"));
   const projectConventions = JSON.parse(fs.readFileSync("../../examples/project/noctilux.conventions.json", "utf8"));
   let actionEvent = null;
