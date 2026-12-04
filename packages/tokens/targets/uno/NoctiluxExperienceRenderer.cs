@@ -72,7 +72,7 @@ public static class NoctiluxExperienceRenderer
                 Padding = new Thickness(16),
                 CornerRadius = new CornerRadius(12),
                 BorderThickness = new Thickness(1),
-                BorderBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 220, 220, 220)),
+                BorderBrush = new SolidColorBrush(Microsoft.UI.Colors.LightGray),
                 Child = content
             });
         }
