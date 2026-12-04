@@ -1,11 +1,10 @@
-# Changelog
+# Changelog de Noctilux
 
 ## Unreleased
 
 - Remove Django, Laravel, Phoenix LiveView and Rails HTML/CSS adapters and their dedicated CI jobs.
 - Keep Jetpack Compose and add native Flutter token generation plus a Blazor-compatible .NET token library.
 - Limit Experience scaffolding targets to React, Flutter and Blazor; explicitly mark Flutter and Blazor renderers as pending.
- de Noctilux
 
 Todos los cambios notables de este proyecto se documentan en este archivo.
 
