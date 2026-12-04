@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import coil.compose.AsyncImage
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.HorizontalDivider
@@ -92,7 +93,7 @@ fun NoctiluxExperience(
                         val layoutObject = region.optJSONObject("layout")
                         val layout = layoutObject?.optString("mode") ?: "stack"
                         val responsive = layoutObject?.optString("responsive") ?: ""
-                        if (layout == "overlay") onDiagnostic?.invoke(
+                        if (layout == "overlay" || layout == "grid") onDiagnostic?.invoke(
                             ExperienceDiagnostic("LAYOUT_MODE_UNSUPPORTED", region.optString("id"), "Overlay layout requires host-specific positioning.")
                         )
                         if (responsive == "collapse-secondary") onDiagnostic?.invoke(
@@ -140,7 +141,7 @@ private fun RenderElement(
     val kind = element.optString("kind")
     val label = element.optString("label").ifBlank { element.optString("description") }
     when (kind) {
-        "text" -> Text(item?.get(id) ?: label)
+        "text" -> Text(item?.get(id) ?: label, color = NoctiluxTokens.Color.Semantic.text)
         "group" -> {
             val children = element.optJSONArray("children") ?: JSONArray()
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -157,8 +158,8 @@ private fun RenderElement(
                 value = value,
                 onValueChange = { next -> onFieldChange?.invoke(id, next, item) },
                 readOnly = onFieldChange == null,
-                label = { Text(label) },
-                placeholder = { Text(field.optString("placeholder")) },
+                label = { Text(label, color = NoctiluxTokens.Color.Semantic.textMuted) },
+                placeholder = { Text(field.optString("placeholder"), color = NoctiluxTokens.Color.Semantic.textMuted) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true
             )
@@ -172,7 +173,7 @@ private fun RenderElement(
             } else {
                 Button(onClick = {
                     onAction?.invoke(ExperienceActionEvent(id, transition.first, transition.second, item))
-                }, enabled = onAction != null) { Text(label) }
+                }, enabled = onAction != null, colors = ButtonDefaults.buttonColors(containerColor = NoctiluxTokens.Color.Component.buttonPrimaryBg, contentColor = NoctiluxTokens.Color.Component.buttonPrimaryText)) { Text(label) }
             }
         }
         "collection" -> {
