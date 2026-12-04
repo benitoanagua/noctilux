@@ -45,7 +45,7 @@ for (const [section, values] of Object.entries(preset.theme.extend)) {
   }
 }
 
-const kotlin = fs.readFileSync("../tokens/targets/compose/NoctiluxTokens.kt", "utf8");
+const kotlin = fs.readFileSync("../tokens/targets/compose/src/main/kotlin/noctilux/tokens/NoctiluxTokens.kt", "utf8");
 for (const level of ["Primitive", "Semantic", "Component"]) {
   assert.ok(kotlin.includes("object " + level + " {"), "Compose output has " + level + " namespace");
 }
@@ -53,5 +53,20 @@ for (const match of kotlin.matchAll(/object (Primitive|Semantic|Component) \{([\
   const names = [...match[2].matchAll(/^\s*val ([A-Za-z_][A-Za-z0-9_]*)/gm)].map((item) => item[1]);
   assert.equal(new Set(names).size, names.length, "Compose " + match[1] + " namespace has unique properties");
 }
+assert.ok(kotlin.includes("import androidx.compose.ui.graphics.Color as ComposeColor"), "Compose colors use the native Color type");
+assert.ok(kotlin.includes("Color(0x"), "Compose colors are emitted as ARGB Color values");
+assert.ok(!kotlin.includes("android.graphics.Color"), "Compose output does not leak Android integer colors");
+assert.ok(kotlin.includes("data class ShadowSpec"), "Compose shadows have a typed representation");
+assert.ok(kotlin.includes("CubicBezierEasing("), "Compose easing tokens are translated to CubicBezierEasing");
+assert.ok(kotlin.includes("FontFamily.SansSerif") && kotlin.includes("FontFamily.Monospace"), "Compose font tokens have generic family fallbacks");
+for (const name of Object.keys(tokens.shadow.component)) {
+  assert.ok(kotlin.includes("val " + name + " = ShadowSpec("), "Compose shadow output includes " + name);
+}
+for (const name of Object.keys(tokens.font.semantic)) {
+  assert.ok(kotlin.includes("val " + name + " = FontFamily."), "Compose font output includes " + name);
+}
+for (const name of Object.keys(tokens.motion.semantic).filter((key) => tokens.motion.semantic[key].$type === "easing")) {
+  assert.ok(kotlin.includes("val " + name + " = CubicBezierEasing("), "Compose easing output includes " + name);
+}
 
-console.log("✔ Token generation: " + total + " tokens preserved with collision-free names");
+console.log("✔ Token generation: " + total + " tokens preserved with collision-free names and native Compose mappings");

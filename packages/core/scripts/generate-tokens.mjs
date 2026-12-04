@@ -11,7 +11,7 @@ import path from "node:path";
 const ROOT = path.resolve("..");
 const SRC = path.join(ROOT, "tokens", "tokens.json");
 const DIST_WEB = path.resolve("src/css");
-const DIST_COMPOSE_DIR = path.resolve("../tokens/targets/compose");
+const DIST_COMPOSE_DIR = path.resolve("../tokens/targets/compose/src/main/kotlin/noctilux/tokens");
 const REPORT = path.resolve("GENERATION_REPORT.md");
 const DIST = path.resolve("dist");
 
@@ -218,23 +218,46 @@ function emitCompose() {
     "package noctilux.tokens",
     "",
     "// GENERATED from packages/tokens/tokens.json (DTCG). Do not edit by hand.",
-    "// Each DTCG level has its own Kotlin object to prevent property collisions.",
-    "// Migration: NoctiluxTokens.Color.Semantic.accent (instead of Color.accent).",
+    "// FontFamily values use Compose generic families; provide bundled font resources to use Geist.",
+    "import androidx.compose.animation.core.CubicBezierEasing",
+    "import androidx.compose.ui.graphics.Color as ComposeColor",
+    "import androidx.compose.ui.text.font.FontFamily",
     "import androidx.compose.ui.unit.dp",
     "import androidx.compose.ui.unit.sp",
     "",
     "object NoctiluxTokens {",
+    "  data class ShadowSpec(",
+    "    val color: ComposeColor,",
+    "    val blur: androidx.compose.ui.unit.Dp,",
+    "    val spread: androidx.compose.ui.unit.Dp,",
+    "    val offsetX: androidx.compose.ui.unit.Dp,",
+    "    val offsetY: androidx.compose.ui.unit.Dp,",
+    "    val opacity: Float",
+    "  )",
+    "",
   ];
   const levelName = (level) => level[0].toUpperCase() + level.slice(1);
+  const kotlinFloat = (value) => {
+    const number = Number(value);
+    if (!Number.isFinite(number)) throw new Error("Invalid Kotlin float: " + value);
+    return (Object.is(number, -0) ? "0" : String(number)) + "f";
+  };
+  const composeColor = (value) => {
+    const alpha = Math.max(0, Math.min(255, Math.round((value.a ?? 1) * 255)));
+    const red = Math.max(0, Math.min(255, Math.round(value.r)));
+    const green = Math.max(0, Math.min(255, Math.round(value.g)));
+    const blue = Math.max(0, Math.min(255, Math.round(value.b)));
+    const hex = [alpha, red, green, blue].map((part) => part.toString(16).padStart(2, "0")).join("");
+    return "ComposeColor(0x" + hex.toUpperCase() + ")";
+  };
 
   kt.push("  object Color {");
   for (const [level, ltokens] of Object.entries(tokens.color)) {
-    kt.push(`    object ${levelName(level)} {`);
+    kt.push("    object " + levelName(level) + " {");
     for (const [name, token] of Object.entries(ltokens)) {
-      const v = tokenValue(token);
-      if (v && typeof v === "object" && v.r !== undefined) {
-        const a = v.a !== undefined ? Math.round(v.a * 255) : 255;
-        kt.push(`      val ${name} = android.graphics.Color.argb(${a}, ${v.r}, ${v.g}, ${v.b})`);
+      const value = tokenValue(token);
+      if (value && typeof value === "object" && value.r !== undefined) {
+        kt.push("      val " + name + " = " + composeColor(value));
       }
     }
     kt.push("    }");
@@ -243,11 +266,11 @@ function emitCompose() {
 
   kt.push("  object Dp {");
   for (const [level, ltokens] of Object.entries(tokens.sizing)) {
-    kt.push(`    object ${levelName(level)} {`);
+    kt.push("    object " + levelName(level) + " {");
     for (const [name, token] of Object.entries(ltokens)) {
-      const v = tokenValue(token);
-      if (token.$type === "dimension" && typeof v === "number" && !name.startsWith("text")) {
-        kt.push(`      val ${name} = ${v}.dp`);
+      const value = tokenValue(token);
+      if (token.$type === "dimension" && typeof value === "number" && !name.startsWith("text")) {
+        kt.push("      val " + name + " = " + kotlinFloat(value) + ".dp");
       }
     }
     kt.push("    }");
@@ -256,11 +279,11 @@ function emitCompose() {
 
   kt.push("  object Sp {");
   for (const [level, ltokens] of Object.entries(tokens.sizing)) {
-    kt.push(`    object ${levelName(level)} {`);
+    kt.push("    object " + levelName(level) + " {");
     for (const [name, token] of Object.entries(ltokens)) {
-      const v = tokenValue(token);
-      if (token.$type === "dimension" && name.startsWith("text") && typeof v === "number") {
-        kt.push(`      val ${name} = ${v}.sp`);
+      const value = tokenValue(token);
+      if (token.$type === "dimension" && name.startsWith("text") && typeof value === "number") {
+        kt.push("      val " + name + " = " + kotlinFloat(value) + ".sp");
       }
     }
     kt.push("    }");
@@ -269,12 +292,45 @@ function emitCompose() {
 
   kt.push("  object Duration {");
   for (const [level, ltokens] of Object.entries(tokens.motion)) {
-    kt.push(`    object ${levelName(level)} {`);
+    kt.push("    object " + levelName(level) + " {");
     for (const [name, token] of Object.entries(ltokens)) {
-      const v = tokenValue(token);
-      if (token.$type === "duration" && typeof v === "number") {
-        kt.push(`      val ${name} = ${v}L`);
+      const value = tokenValue(token);
+      if (token.$type === "duration" && typeof value === "number") {
+        kt.push("      val " + name + " = " + value + "L");
       }
+    }
+    kt.push("    }");
+  }
+  kt.push("  }", "");
+
+  kt.push("  object Font {");
+  for (const [level, ltokens] of Object.entries(tokens.font ?? {})) {
+    kt.push("    object " + levelName(level) + " {");
+    for (const [name, token] of Object.entries(ltokens)) {
+      if (token.$type !== "fontFamily") continue;
+      const value = tokenValue(token);
+      const familyText = (Array.isArray(value) ? value.join(" ") : String(value)).toLowerCase();
+      const family = /mono|code/.test(name.toLowerCase() + " " + familyText)
+        ? "FontFamily.Monospace"
+        : "FontFamily.SansSerif";
+      kt.push("      val " + name + " = " + family);
+    }
+    kt.push("    }");
+  }
+  kt.push("  }", "");
+
+  kt.push("  object Easing {");
+  for (const [level, ltokens] of Object.entries(tokens.motion)) {
+    kt.push("    object " + levelName(level) + " {");
+    for (const [name, token] of Object.entries(ltokens)) {
+      if (token.$type !== "easing") continue;
+      const value = tokenValue(token);
+      const match = /^cubic-bezier\(\s*(-?(?:\d+\.?\d*|\.\d+))\s*,\s*(-?(?:\d+\.?\d*|\.\d+))\s*,\s*(-?(?:\d+\.?\d*|\.\d+))\s*,\s*(-?(?:\d+\.?\d*|\.\d+))\s*\)$/.exec(String(value));
+      if (!match) {
+        note("compose", "motion", name, "Formato easing no soportado: " + value);
+        continue;
+      }
+      kt.push("      val " + name + " = CubicBezierEasing(" + match.slice(1).map(kotlinFloat).join(", ") + ")");
     }
     kt.push("    }");
   }
@@ -282,33 +338,26 @@ function emitCompose() {
 
   kt.push("  object Shadow {");
   for (const [level, ltokens] of Object.entries(tokens.shadow)) {
-    kt.push(`    object ${levelName(level)} {`);
+    kt.push("    object " + levelName(level) + " {");
     for (const [name, token] of Object.entries(ltokens)) {
-      const v = resolveShadow(tokenValue(token));
-      if (v && v.blur !== undefined) {
-        note("compose", "shadow", name, "No hay equivalente directo en Compose Elevation; la definición queda documentada para traducción manual");
-        kt.push(`      // ${name}: color=${JSON.stringify(v.color)}, blur=${v.blur}, spread=${v.spread}, offset=(${v.offsetX},${v.offsetY}), opacity=${v.opacity}`);
-      }
+      const value = resolveShadow(tokenValue(token));
+      if (!value || value.blur === undefined || !value.color || value.color.r === undefined) continue;
+      kt.push("      val " + name + " = ShadowSpec(");
+      kt.push("        color = " + composeColor(value.color) + ",");
+      kt.push("        blur = " + kotlinFloat(value.blur) + ".dp,");
+      kt.push("        spread = " + kotlinFloat(value.spread) + ".dp,");
+      kt.push("        offsetX = " + kotlinFloat(value.offsetX) + ".dp,");
+      kt.push("        offsetY = " + kotlinFloat(value.offsetY) + ".dp,");
+      kt.push("        opacity = " + kotlinFloat(value.opacity));
+      kt.push("      )");
     }
     kt.push("    }");
   }
-  kt.push("  }");
+  kt.push("  }", "}");
 
-  // Estas conversiones requieren APIs de Compose específicas y permanecen como excepciones explícitas.
-  for (const [name] of Object.entries(tokens.font?.semantic ?? {})) {
-    note("compose", "font", name, "Compose requiere androidx.compose.ui.text.font.FontFamily; traducción manual documentada");
-  }
-  for (const [name, token] of Object.entries(tokens.motion?.semantic ?? {})) {
-    if (token?.$type === "easing") {
-      note("compose", "motion", name, "Traducir cubic-bezier a una clase Easing de Compose");
-    }
-  }
-
-  kt.push("}", "");
-  fs.writeFileSync(composePath, kt.join("\n"));
-  console.log("✔ NoctiluxTokens.kt generado con namespaces por nivel");
+  fs.writeFileSync(composePath, kt.join("\n") + "\n");
+  console.log("✔ NoctiluxTokens.kt generado con tipos nativos de Compose");
 }
-
 emitCss();
 emitTokensJson();
 emitTailwind();

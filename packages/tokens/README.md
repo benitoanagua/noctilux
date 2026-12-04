@@ -28,6 +28,12 @@ npm run verify-exports
 npm test
 ```
 
-The generator reports platform-specific tokens that require a manual mapping.
-Compose shadows, font families, and CSS cubic-bezier easings are documented as
-explicit translation cases rather than silently omitted.
+The Compose target emits native `Color`, `Dp`, `TextUnit`, `FontFamily`,
+`CubicBezierEasing`, and typed `ShadowSpec` values. Font families currently map
+to Compose generic sans-serif/monospace families because the repository does
+not bundle Geist font resources; applications can replace those values when
+they add the font assets.
+
+The Android library module under `targets/compose` compiles the generated file at `targets/compose/src/main/kotlin/noctilux/tokens/NoctiluxTokens.kt`
+against Jetpack Compose in CI. From that directory, run `gradle assembleDebug`
+to verify the Kotlin output locally with an Android SDK installed.
