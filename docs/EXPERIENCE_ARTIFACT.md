@@ -65,14 +65,18 @@ The consuming application/adapter owns current-state lifecycle, action handlers,
 
 ## Conventions and resolution
 
-An artifact contains only experience-specific decisions. Shared Noctilux conventions and defaults are inherited rather than repeated. Resolution follows:
+An artifact contains only experience-specific decisions. Shared Noctilux conventions and defaults are inherited rather than repeated. Visual convention resolution is implemented in Core with the following precedence:
 
-1. Noctilux identity contract, core conventions and sensible defaults.
-2. Project-level configuration and conventions, within the Noctilux identity.
-3. Experience-specific declarations, within the Noctilux identity.
-4. Explicit target-specific implementation details that do not change experience meaning or identity.
+1. Noctilux baseline defaults.
+2. Project-level conventions from a separate `noctilux.conventions.json` document.
+3. Experience-specific surface declarations.
+4. Target-specific materialization details, outside Core resolution, that do not change experience meaning or identity.
 
-More specific declarations may refine inherited defaults within their permitted scope; they must not replace Noctilux's UX philosophy or visual identity. Defaults must not invent consequential product intent. Ambiguity affecting goals, actions, permissions, data or destructive behavior remains explicit.
+Project conventions v1.0.0 deliberately supports only the existing visual vocabulary: `density`, `emphasis` and `token_refs`. Scalar values use nearest-layer-wins precedence; arrays replace rather than concatenate. The Core baseline supplies comfortable density. The resolver returns the resolved values and provenance for each value. Target adapters may map these values to native implementation details but cannot override the resolved identity.
+
+The schema is `packages/core/src/contracts/project-conventions.schema.json`, exported as `noctilux/project-conventions.schema`. The reference document is `examples/project/noctilux.conventions.json`. See [Core Experience API](../packages/core/src/experience/README.md) for the API and validation behavior.
+
+This first contract does not add theme selection, arbitrary token values, runtime target overrides or behavioral conventions. More-specific declarations may refine inherited defaults only within the supported vocabulary; they must not replace Noctilux's UX philosophy or visual identity. Defaults must not invent consequential product intent. Ambiguity affecting goals, actions, permissions, data or destructive behavior remains explicit.
 
 ## Boundaries
 
