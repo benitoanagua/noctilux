@@ -28,6 +28,10 @@ final class NoctiluxServiceProvider extends ServiceProvider
                 . '); ?>';
         });
 
+        Blade::directive('noctiluxExperience', function (string $expression): string {
+            return '<?php echo \\Noctilux\\Laravel\\ExperienceRenderer::toHtml(' . $expression . '); ?>';
+        });
+
         Blade::directive('noctiluxRecipeAssets', function (): string {
             return '<?php echo \\Noctilux\\Laravel\\AssetTags::recipes('
                 . 'asset(config("noctilux.recipes_css_path"))'
