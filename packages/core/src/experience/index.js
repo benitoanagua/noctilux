@@ -8,7 +8,7 @@ export class ExperienceArtifactParseError extends Error {
   }
 }
 
-const escapePointer = (value) => String(value).replace(/~/g, "~0").replace(/\\//g, "~1");
+const escapePointer = (value) => String(value).replace(/~/g, "~0").replace(/\//g, "~1");
 const addError = (errors, code, path, message) => errors.push({ code, path, message });
 
 function resolveReference(root, reference) {
