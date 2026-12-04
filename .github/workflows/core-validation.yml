@@ -111,7 +111,7 @@ jobs:
           channel: stable
       - name: Analyze Flutter tokens
         working-directory: packages/tokens/targets/flutter
-        run: flutter pub get && flutter analyze --fatal-infos
+        run: flutter pub get && flutter analyze --fatal-infos && flutter test
 
   blazor:
     name: Blazor WebAssembly token library build
