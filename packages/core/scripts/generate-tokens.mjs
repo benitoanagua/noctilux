@@ -396,7 +396,7 @@ function emitFlutter() {
     out.push("}", "");
   }
   fs.writeFileSync(path.join(dir, "noctilux_tokens.dart"), out.join("\n") + "\n");
-  fs.writeFileSync(path.resolve("../tokens/targets/flutter/pubspec.yaml"), "name: noctilux_tokens\ndescription: Generated Noctilux design tokens for Flutter.\nversion: 0.1.0\nenvironment:\n  sdk: '>=3.13.0 <4.0.0'\n  flutter: '>=3.50.0'\ndependencies:\n  flutter:\n    sdk: flutter\n  material_ui: ^1.12.0\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n");
+  fs.writeFileSync(path.resolve("../tokens/targets/flutter/pubspec.yaml"), "name: noctilux_tokens\ndescription: Generated Noctilux design tokens for Flutter.\nversion: 0.1.0\nenvironment:\n  sdk: '>=3.13.0 <4.0.0'\n  flutter: '>=3.50.0'\ndependencies:\n  flutter:\n    sdk: flutter\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n");
   console.log("✔ Flutter tokens generados con Color, Duration y BoxShadow nativos");
 }
 function emitUno() {
