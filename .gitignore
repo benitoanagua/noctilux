@@ -1,28 +1,34 @@
 node_modules/
 .DS_Store
 *.log
-# Generados por el build de Noctilux Core (no versionar)
+
+# Core generated distribution and reports
 packages/core/dist/
+packages/core/GENERATION_REPORT.md
 .tmp/
 
-# Build output and generated platform token sources (do not version).
+# Legacy React build output
 packages/react/dist/
-packages/tokens/targets/compose/
 
-# Native token outputs generated from packages/tokens/tokens.json
+# Generated native token values
+packages/tokens/targets/compose/src/main/kotlin/noctilux/tokens/NoctiluxTokens.kt
 packages/tokens/targets/flutter/lib/noctilux_tokens.dart
 packages/tokens/targets/flutter/pubspec.yaml
-packages/tokens/targets/blazor/NoctiluxTokens.cs
-packages/tokens/targets/blazor/Noctilux.Tokens.csproj
+packages/tokens/targets/uno/NoctiluxTokens.cs
 
-# Toolchain outputs
+# Flutter toolchain output
 packages/tokens/targets/flutter/.dart_tool/
 packages/tokens/targets/flutter/.flutter-plugins
 packages/tokens/targets/flutter/.flutter-plugins-dependencies
 packages/tokens/targets/flutter/build/
 packages/tokens/targets/flutter/pubspec.lock
-packages/tokens/targets/blazor/bin/
-packages/tokens/targets/blazor/obj/
+
+# Android/Gradle output
 packages/tokens/targets/compose/.gradle/
 packages/tokens/targets/compose/build/
-packages/core/GENERATION_REPORT.md
+
+# .NET output
+packages/tokens/targets/uno/bin/
+packages/tokens/targets/uno/obj/
+tests/uno/bin/
+tests/uno/obj/
