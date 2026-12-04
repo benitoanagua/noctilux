@@ -34,7 +34,7 @@ await build({
   jsx: "automatic",
   external: ["react", "noctilux"]
 });
-const { Button, Badge, Toggle, Progress, StatCard, EmptyState, Avatar, Modal } = await import(pathToFileURL(process.cwd() + "/" + output).href);
+const { Button, Badge, Toggle, Progress, StatCard, EmptyState, Avatar, Modal, ExperienceRenderer, translateExperienceToReact } = await import(pathToFileURL(process.cwd() + "/" + output).href);
 const reactEsmPath = process.cwd() + "/../react/dist/index.js";
 const reactCjsPath = process.cwd() + "/../react/dist/index.cjs";
 const reactTypesPath = process.cwd() + "/../react/dist/index.d.ts";
@@ -151,6 +151,87 @@ try {
   render(modal(true));
   mount.querySelector(".nx-modal-backdrop").dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
   assert.equal(closeCount, 2, "Backdrop click requests modal close");
+
+
+  const experience = JSON.parse(fs.readFileSync("../../examples/experience/product-management.json", "utf8"));
+  const projectConventions = JSON.parse(fs.readFileSync("../../examples/project/noctilux.conventions.json", "utf8"));
+  let actionEvent = null;
+  let fieldChange = null;
+  const rendererProps = {
+    artifact: experience,
+    flowId: "inspect-product",
+    currentStateId: "browsing",
+    projectConventions,
+    collections: {
+      "product-results": [{ "product-name": "Desk lamp" }]
+    },
+    fieldValues: { "product-search": "desk" },
+    onAction: (event) => { actionEvent = event; },
+    onFieldChange: (fieldId, value) => { fieldChange = { fieldId, value }; }
+  };
+  const translated = translateExperienceToReact(rendererProps);
+  assert.equal(translated.valid, true, "valid Experience Artifact translates to React");
+  assert.deepEqual(translated.diagnostics, [], "supported example produces no translation diagnostics");
+
+  render(React.createElement(ExperienceRenderer, rendererProps));
+  const experienceRoot = mount.querySelector('[data-nx-experience="product-management"]');
+  assert.ok(experienceRoot, "renderer exposes the artifact identity");
+  assert.equal(experienceRoot.getAttribute("data-nx-flow"), "inspect-product");
+  assert.equal(experienceRoot.getAttribute("data-nx-state"), "browsing");
+  const productSurface = mount.querySelector('[data-nx-surface="product-list"]');
+  assert.ok(productSurface, "renderer materializes the surface presented by the current state");
+  assert.equal(productSurface.getAttribute("data-nx-presentation-state"), "products-ready");
+  assert.equal(productSurface.getAttribute("data-nx-density"), "comfortable");
+  assert.equal(productSurface.getAttribute("data-nx-emphasis"), "secondary");
+  assert.equal(mount.querySelector('[data-nx-collection="product-results"] li').textContent, "Desk lampView product");
+  assert.equal(mount.querySelector('[data-nx-action="retry-products"]'), null, "actions unavailable from the current state are not rendered");
+  const searchInput = mount.querySelector('input[name="product-search"]');
+  assert.equal(searchInput.value, "desk");
+  act(() => {
+    searchInput.value = "desk lamp";
+    searchInput.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+  });
+  assert.deepEqual(fieldChange, { fieldId: "product-search", value: "desk lamp" }, "field changes are delegated to the application");
+  mount.querySelector('[data-nx-action="open-product"]').dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
+  assert.equal(actionEvent.actionId, "open-product");
+  assert.equal(actionEvent.transition.next_state_id, "viewing-product");
+  assert.equal(actionEvent.item["product-name"], "Desk lamp", "collection action carries its item context");
+
+  render(React.createElement(ExperienceRenderer, {
+    ...rendererProps,
+    currentStateId: "load-failed",
+    collections: {}
+  }));
+  assert.ok(mount.querySelector('[data-nx-action="retry-products"]'), "renderer exposes the action available in the error state");
+  assert.equal(mount.querySelector('[data-nx-action="open-product"]'), null);
+
+  const withMedia = JSON.parse(JSON.stringify(experience));
+  withMedia.surfaces[0].regions[1].elements.push({
+    id: "product-preview",
+    kind: "media",
+    media: { purpose: "preview", alternative_text: "Product preview" }
+  });
+  const mediaTranslation = translateExperienceToReact({
+    ...rendererProps,
+    artifact: withMedia,
+    mediaSources: {}
+  });
+  assert.equal(mediaTranslation.valid, true);
+  assert.ok(mediaTranslation.diagnostics.some((item) => item.code === "MEDIA_SOURCE_MISSING"));
+  render(React.createElement(ExperienceRenderer, {
+    ...rendererProps,
+    artifact: withMedia,
+    mediaSources: {}
+  }));
+  assert.ok(mount.querySelector('[data-nx-unresolved="media-source"]'), "missing media is represented explicitly, not silently dropped");
+
+  const invalidTranslation = translateExperienceToReact({
+    ...rendererProps,
+    artifact: { id: "invalid" }
+  });
+  assert.equal(invalidTranslation.valid, false);
+  render(React.createElement(ExperienceRenderer, { ...rendererProps, artifact: { id: "invalid" } }));
+  assert.ok(mount.querySelector(".nx-experience-error[role='alert']"), "invalid artifacts render an accessible error");
 
   console.log("✔ React adapter integration tests OK");
 } finally {
