@@ -30,7 +30,9 @@ try {
   run("npm", ["install", "--no-audit", "--no-fund", "--ignore-scripts", archive], consumer);
 
   const cli = path.join(consumer, "node_modules/noctilux/bin/noctilux.mjs");
-  assert.ok(fs.existsSync(path.join(consumer, "node_modules/.bin/noctilux")), "npm registers the noctilux CLI executable");
+  const cliExecutable = path.join(consumer, "node_modules/.bin/noctilux");
+  assert.ok(fs.existsSync(cliExecutable), "npm registers the noctilux CLI executable");
+  run(cliExecutable, ["--help"], consumer);
   run("node", [cli, "--help"], consumer);
   const starter = path.join(consumer, "starter");
   run("node", [cli, "init", starter], consumer);
