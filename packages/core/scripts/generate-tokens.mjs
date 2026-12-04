@@ -422,7 +422,7 @@ function emitUno() {
         expression = "new ShadowToken(" + JSON.stringify("#" + nativeColorHex(s.color).slice(2)) + ", " + s.blur + ", " + s.spread + ", " + s.offsetX + ", " + s.offsetY + ", " + s.opacity + ")";
       } else if (typeof value === "string") expression = JSON.stringify(value);
       else if (typeof value === "number") expression = String(value);
-      else { note("blazor", group, level + "." + name, "tipo DTCG no soportado: " + token.$type); continue; }
+      else { note("uno", group, level + "." + name, "tipo DTCG no soportado: " + token.$type); continue; }
       values.push("        [" + JSON.stringify(name) + "] = " + expression + ",");
     }
     if (values.length) {
@@ -432,7 +432,6 @@ function emitUno() {
   }
   out.push("}");
   fs.writeFileSync(path.join(dir, "NoctiluxTokens.cs"), out.join("\n") + "\n");
-  fs.writeFileSync(path.join(dir, "Noctilux.Tokens.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <TargetFramework>net8.0</TargetFramework>\n    <Nullable>enable</Nullable>\n    <ImplicitUsings>enable</ImplicitUsings>\n  </PropertyGroup>\n  <ItemGroup>\n    <PackageReference Include=\"Microsoft.AspNetCore.Components\" Version=\"8.0.0\" />\n  </ItemGroup>\n</Project>\n");
   console.log("✔ Uno Platform .NET tokens generados");
 }
 
