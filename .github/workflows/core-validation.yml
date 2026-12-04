@@ -19,85 +19,70 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
-
       - name: Set up Node.js
         uses: actions/setup-node@v7.2.0
         with:
           node-version: 22
-
       - name: Verify canonical npm registry URLs
         run: node scripts/verify-lockfile-registry.mjs
-
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
-
       - name: Lint composition constraints
         run: npm run lint
-
       - name: Build distributable assets
         run: npm run build
-
       - name: Verify package exports exist after build
         run: npm run verify-exports
-
       - name: Run behavior tests
         run: npm test
-
       - name: Check playground JavaScript syntax
         working-directory: .
         run: node --check examples/html/composition.js
-
-      - name: Check React adapter TSX syntax
+      - name: Check legacy React adapter syntax
         run: node scripts/check-react-adapter.mjs
 
-  compose:
-    name: Jetpack Compose token compilation
+  compose-android:
+    name: Jetpack Compose Android renderer and token compilation
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-
-      - name: Set up JDK
-        uses: actions/setup-java@v6.3.0
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
           java-version: "17"
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.4.1
         with:
           gradle-version: "8.9"
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v4.0.4
+      - uses: android-actions/setup-android@v4.0.4
         with:
           packages: "platform-tools"
-
       - name: Install Android platform
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v7.2.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: packages/core/package-lock.json
-
-      - name: Install token generator dependencies
+      - name: Install token generator dependencies and generate Compose tokens
         working-directory: packages/core
-        run: npm ci --no-audit --no-fund
-
-      - name: Regenerate Compose token source
-        working-directory: packages/core
-        run: npm run generate-tokens
-
-      - name: Compile generated Compose tokens
+        run: npm ci --no-audit --no-fund && npm run generate-tokens
+      - name: Compile renderer and generated tokens and run contract tests
         working-directory: packages/tokens/targets/compose
-        run: gradle --no-daemon assembleDebug
+        run: gradle --no-daemon testDebugUnitTest assembleDebug
 
-  flutter:
-    name: Flutter native token analysis
-    runs-on: ubuntu-latest
+  flutter-desktop:
+    name: Flutter Desktop build and renderer tests
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platform: linux
+          - os: windows-latest
+            platform: windows
+          - os: macos-latest
+            platform: macos
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.2.0
@@ -109,30 +94,71 @@ jobs:
       - uses: subosito/flutter-action@v2.23.0
         with:
           channel: stable
-      - name: Analyze Flutter tokens
+      - name: Analyze and test native Flutter renderer
         working-directory: packages/tokens/targets/flutter
         run: flutter pub get && flutter analyze --fatal-infos && flutter test
+      - name: Create and build a desktop host using the native renderer
+        working-directory: packages/tokens/targets/flutter
+        shell: bash
+        run: |
+          flutter create --platforms=${{ matrix.platform }} --project-name noctilux_desktop_example example_build
+          cat > example_build/pubspec.yaml <<'EOF'
+          name: noctilux_desktop_example
+          publish_to: none
+          environment:
+            sdk: '>=3.9.0 <4.0.0'
+          dependencies:
+            flutter:
+              sdk: flutter
+            noctilux_tokens:
+              path: ..
+          flutter:
+            uses-material-design: true
+          EOF
+          cat > example_build/lib/main.dart <<'EOF'
+          import 'package:flutter/material.dart';
+          import 'package:noctilux_tokens/noctilux_experience.dart';
 
-  blazor:
-    name: Blazor WebAssembly token library build
+          void main() => runApp(const NoctiluxDesktopExample());
+
+          class NoctiluxDesktopExample extends StatelessWidget {
+            const NoctiluxDesktopExample({super.key});
+            @override
+            Widget build(BuildContext context) => const MaterialApp(
+              home: Scaffold(
+                body: Center(
+                  child: NoctiluxExperience(
+                    artifact: {},
+                    flowId: 'desktop-preview',
+                    currentStateId: 'initial',
+                  ),
+                ),
+              ),
+            );
+          }
+          EOF
+          cd example_build
+          flutter pub get
+          flutter build ${{ matrix.platform }}
+
+  uno-wasm:
+    name: Uno Platform native renderer and WebAssembly consumer contract
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.2.0
         with:
           node-version: 22
-      - name: Generate .NET token library
+      - name: Generate native .NET design tokens
         working-directory: packages/core
         run: npm ci --no-audit --no-fund && npm run generate-tokens
       - uses: actions/setup-dotnet@v6.1.0
         with:
-          dotnet-version: 8.0.x
-      - name: Build Blazor-compatible token library
-        working-directory: packages/tokens/targets/blazor
-        run: dotnet build --configuration Release
-      - name: Run shared Blazor Experience renderer conformance
-        working-directory: packages/tokens/targets/blazor
-        run: dotnet run --project ../../../../tests/blazor/Noctilux.Blazor.Conformance.csproj --configuration Release
+          dotnet-version: 10.0.x
+      - name: Build Uno Platform native control library
+        run: dotnet build packages/tokens/targets/uno/Noctilux.Uno.csproj --configuration Release
+      - name: Run shared Experience action contract
+        run: dotnet run --project tests/uno/Noctilux.Uno.Conformance.csproj --configuration Release
 
   mcp:
     name: MCP server integration tests
@@ -143,18 +169,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
-
       - name: Set up Node.js
         uses: actions/setup-node@v7.2.0
         with:
           node-version: 22
-
       - name: Build Noctilux Core package
         working-directory: packages/core
         run: npm ci --no-audit --no-fund && npm run build
-
       - name: Install MCP adapter dependencies
         run: npm install --no-audit --no-fund
-
       - name: Run MCP protocol and stdio tests
         run: npm test
