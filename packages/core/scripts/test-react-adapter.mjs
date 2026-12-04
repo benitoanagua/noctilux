@@ -7,6 +7,8 @@ import { build } from "esbuild";
 import { JSDOM } from "jsdom";
 import React, { act } from "react";
 
+const conformance = JSON.parse(fs.readFileSync("../../tests/conformance/adapter-contract.json", "utf8"));
+
 const dom = new JSDOM("<!doctype html><html><body></body></html>", {
   url: "http://localhost",
   pretendToBeVisual: true
@@ -75,11 +77,13 @@ try {
   render(React.createElement(Button, { variant: "primary", size: "lg", onClick: () => {} }, "Save"));
   const button = mount.querySelector("button.nx-btn-primary");
   assert.ok(button, "Button emits the primary button primitive");
+  assert.ok(button.classList.contains(conformance.components.button.base_class));
+  assert.ok(button.classList.contains(conformance.components.button.primary_class));
   assert.ok(button.classList.contains("nx-btn-lg"), "Button applies the requested size");
   assert.equal(button.textContent, "Save");
 
   render(React.createElement(Badge, { variant: "neutral" }, "Pending"));
-  assert.ok(mount.querySelector(".nx-badge-muted"), "Badge maps neutral to the muted visual token");
+  assert.ok(mount.querySelector(`.${conformance.components.badge.base_class}.${conformance.components.badge.neutral_class.replace("nx-badge-", "nx-badge-")}`), "Badge maps neutral to the shared muted visual token");
 
   render(React.createElement(Avatar, { size: "sm", status: "away" }, "A"));
   assert.ok(mount.querySelector(".nx-avatar-sm .nx-away"), "Avatar exposes its size and status");
@@ -98,6 +102,9 @@ try {
 
   render(React.createElement(Progress, { value: 150, total: 100 }));
   const progress = mount.querySelector('[role="progressbar"]');
+  assert.equal(progress.getAttribute("role"), conformance.components.progress.role);
+  assert.equal(progress.getAttribute("aria-valuemin"), String(conformance.components.progress.minimum));
+  assert.equal(progress.getAttribute("aria-valuemax"), String(conformance.components.progress.maximum));
   assert.equal(progress.getAttribute("aria-valuenow"), "100", "Progress clamps values above total");
   assert.equal(mount.querySelector(".nx-progress-fill").style.getPropertyValue("--nx-progress"), "100%");
 
@@ -117,8 +124,9 @@ try {
 
   render(modal(true));
   const dialog = mount.querySelector('[role="dialog"]');
+  assert.equal(dialog.getAttribute("role"), conformance.components.modal.role);
   assert.equal(dialog.getAttribute("aria-label"), "Confirm action", "Modal exposes its accessible name");
-  assert.equal(dialog.getAttribute("aria-modal"), "true");
+  assert.equal(dialog.getAttribute("aria-modal"), conformance.components.modal.aria_modal);
   assert.equal(document.body.style.overflow, "hidden", "Modal locks background scrolling");
   assert.equal(trigger.inert, true, "Modal makes content outside the dialog inert");
   const first = mount.querySelector("#first-action");
