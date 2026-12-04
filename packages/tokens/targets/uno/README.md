@@ -6,7 +6,7 @@ This target materializes Experience Artifact v0.2.0 with native Uno Platform / W
 using System.Text.Json;
 using Noctilux.Tokens;
 
-using var document = JsonDocument.Parse(File.ReadAllText("experience.json"));
+using var document = JsonDocument.Parse(experienceJson);
 var view = NoctiluxExperienceRenderer.Render(
     document.RootElement,
     flowId: "inspect-product",
