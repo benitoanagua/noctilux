@@ -203,15 +203,38 @@ function renderSurface(
   context: RenderContext
 ): React.ReactElement {
   const presentationState = (surface.states as JsonRecord[]).find((state) => state.id === presentationStateId) as JsonRecord;
+  const surfaceRole = asText(surface.role);
+  if (surfaceRole === "dialog" || surfaceRole === "overlay") {
+    context.diagnostics.push({
+      code: "SURFACE_INTERACTION_UNSUPPORTED",
+      element_id: asText(surface.id),
+      message: `Surface role ${surfaceRole} requires host-specific focus and overlay behavior.`
+    });
+  }
   const regions = (surface.regions as JsonRecord[]).map((region) => {
     const role = asText(region.role);
     const tag = regionTags[role] ?? "section";
     const layout = (region.layout ?? {}) as JsonRecord;
+    if (layout.mode === "overlay") {
+      context.diagnostics.push({
+        code: "LAYOUT_MODE_UNSUPPORTED",
+        element_id: asText(region.id),
+        message: "Overlay layout requires host-specific positioning behavior."
+      });
+    }
+    if (layout.responsive === "collapse-secondary") {
+      context.diagnostics.push({
+        code: "RESPONSIVE_RULE_UNSUPPORTED",
+        element_id: asText(region.id),
+        message: "collapse-secondary requires an explicit secondary-region contract."
+      });
+    }
     const children = Array.isArray(region.elements)
       ? region.elements.map((element) => renderElement(element as JsonRecord, context))
       : [];
     return React.createElement(tag, {
       key: asText(region.id),
+      className: "nx-experience-region",
       "aria-label": role === "toolbar" ? asText(region.id) : undefined,
       role: role === "toolbar" ? "toolbar" : undefined,
       "data-nx-region": asText(region.id),
