@@ -26,7 +26,7 @@ final class ExperienceRenderer
 
     private static function object(mixed $value): bool
     {
-        return is_array($value) && !array_is_list($value);
+        return is_array($value) && ($value === [] || !array_is_list($value));
     }
 
     private static function parse(mixed $source): array
@@ -103,10 +103,18 @@ final class ExperienceRenderer
                     if (!self::object($element['action'] ?? null) || empty($element['label'])) {
                         $add('ACTION_INVALID', $itemPath, 'Action elements require a label and action definition.');
                     }
-                } elseif ($kind === 'field' && (empty($element['label']) || !self::object($element['field'] ?? null))) {
-                    $add('FIELD_INVALID', $itemPath, 'Field elements require a label and field definition.');
-                } elseif ($kind === 'media' && !self::object($element['media'] ?? null)) {
-                    $add('MEDIA_INVALID', $itemPath, 'Media elements require a media definition.');
+                } elseif ($kind === 'field') {
+                    $field = $element['field'] ?? null;
+                    if (empty($element['label']) || !self::object($field)
+                        || !in_array($field['purpose'] ?? null, ['input', 'search', 'filter', 'selection', 'other'], true)) {
+                        $add('FIELD_INVALID', $itemPath, 'Field elements require a label and supported field definition.');
+                    }
+                } elseif ($kind === 'media') {
+                    $media = $element['media'] ?? null;
+                    if (!self::object($media)
+                        || !in_array($media['purpose'] ?? null, ['illustration', 'thumbnail', 'avatar', 'preview', 'other'], true)) {
+                        $add('MEDIA_INVALID', $itemPath, 'Media elements require a supported media definition.');
+                    }
                 }
                 if ($kind === 'group') {
                     $visit($element['children'] ?? [], $surfaceId, "{$itemPath}/children");
