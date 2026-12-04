@@ -94,6 +94,31 @@ export function Modal({ open, onClose, size = "md", children, label, labelledBy,
   useEffect(() => {
     if (!open) return;
     const prev = document.activeElement as HTMLElement | null;
+    const body = document.body;
+    const previousOverflow = body.style.overflow;
+    const inerted: Array<[HTMLElement, boolean]> = [];
+    body.style.overflow = "hidden";
+
+    // Inertiza los hermanos a lo largo de la ruta hasta body, sin inertizar el diálogo.
+    const modalRoot = ref.current?.closest(".nx-modal-root") ?? null;
+    let current = modalRoot;
+    while (current?.parentElement && current.parentElement !== body) {
+      const parent = current.parentElement;
+      for (const sibling of Array.from(parent.children)) {
+        if (sibling === current || !(sibling instanceof HTMLElement)) continue;
+        inerted.push([sibling, sibling.inert]);
+        sibling.inert = true;
+      }
+      current = parent;
+    }
+    if (current?.parentElement === body) {
+      for (const sibling of Array.from(body.children)) {
+        if (sibling === current || !(sibling instanceof HTMLElement)) continue;
+        inerted.push([sibling, sibling.inert]);
+        sibling.inert = true;
+      }
+    }
+
     const initial = ref.current?.querySelector<HTMLElement>("[autofocus], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [href]");
     (initial ?? ref.current)?.focus();
     const key = (e: KeyboardEvent) => {
@@ -119,7 +144,12 @@ export function Modal({ open, onClose, size = "md", children, label, labelledBy,
       }
     };
     document.addEventListener("keydown", key);
-    return () => { document.removeEventListener("keydown", key); prev?.focus?.(); };
+    return () => {
+      document.removeEventListener("keydown", key);
+      for (const [element, wasInert] of inerted) element.inert = wasInert;
+      body.style.overflow = previousOverflow;
+      prev?.focus?.();
+    };
   }, [open, onClose]);
   if (!open) return null;
   return (

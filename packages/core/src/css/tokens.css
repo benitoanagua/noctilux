@@ -6,14 +6,14 @@
 
 :root {
   --nx-color-ink: rgb(255 255 255);
-  --nx-color-surface: rgb(17 27 33);
-  --nx-color-bg: rgb(11 20 26);
-  --nx-color-shadow: rgb(0 0 0);
-  --nx-color-accent: rgb(37 211 102);
-  --nx-color-accent-strong: rgb(0 168 132);
-  --nx-color-info: rgb(52 183 241);
-  --nx-color-danger: rgb(255 75 75);
-  --nx-color-warning: rgb(245 158 11);
+  --nx-color-primitive-surface: rgb(17 27 33);
+  --nx-color-primitive-bg: rgb(11 20 26);
+  --nx-color-primitive-shadow: rgb(0 0 0);
+  --nx-color-primitive-accent: rgb(37 211 102);
+  --nx-color-primitive-accent-strong: rgb(0 168 132);
+  --nx-color-primitive-info: rgb(52 183 241);
+  --nx-color-primitive-danger: rgb(255 75 75);
+  --nx-color-primitive-warning: rgb(245 158 11);
   --nx-color-muted: rgb(134 150 160);
   --nx-color-data1: rgb(37 211 102);
   --nx-color-data2: rgb(52 183 241);
@@ -56,26 +56,26 @@
   --nx-color-toast-surface: rgb(17 27 33);
   --nx-color-stat-card-surface: rgb(17 27 33);
   --nx-color-card-surface: rgb(17 27 33);
-  --nx-sizing-space-xs: 8px;
-  --nx-sizing-space-sm: 16px;
-  --nx-sizing-space-md: 24px;
-  --nx-sizing-space-lg: 32px;
-  --nx-sizing-space-xl: 48px;
-  --nx-sizing-space2-xl: 64px;
-  --nx-sizing-space3-xl: 96px;
-  --nx-sizing-radius-xs: 4px;
-  --nx-sizing-radius-sm: 8px;
-  --nx-sizing-radius: 12px;
-  --nx-sizing-radius-lg: 20px;
-  --nx-sizing-radius-pill: 100px;
-  --nx-sizing-border-width: 1px;
-  --nx-sizing-border-width-control: 1.5px;
-  --nx-sizing-text-micro: 9px;
-  --nx-sizing-text-tech: 10px;
-  --nx-sizing-text-label: 11px;
-  --nx-sizing-text-sm: 12px;
-  --nx-sizing-text-body: 14px;
-  --nx-sizing-text-lg: 16px;
+  --nx-sizing-primitive-space-xs: 8px;
+  --nx-sizing-primitive-space-sm: 16px;
+  --nx-sizing-primitive-space-md: 24px;
+  --nx-sizing-primitive-space-lg: 32px;
+  --nx-sizing-primitive-space-xl: 48px;
+  --nx-sizing-primitive-space2-xl: 64px;
+  --nx-sizing-primitive-space3-xl: 96px;
+  --nx-sizing-primitive-radius-xs: 4px;
+  --nx-sizing-primitive-radius-sm: 8px;
+  --nx-sizing-primitive-radius: 12px;
+  --nx-sizing-primitive-radius-lg: 20px;
+  --nx-sizing-primitive-radius-pill: 100px;
+  --nx-sizing-primitive-border-width: 1px;
+  --nx-sizing-primitive-border-width-control: 1.5px;
+  --nx-sizing-primitive-text-micro: 9px;
+  --nx-sizing-primitive-text-tech: 10px;
+  --nx-sizing-primitive-text-label: 11px;
+  --nx-sizing-primitive-text-sm: 12px;
+  --nx-sizing-primitive-text-body: 14px;
+  --nx-sizing-primitive-text-lg: 16px;
   --nx-sizing-space-xs: 8px;
   --nx-sizing-space-sm: 16px;
   --nx-sizing-space-md: 24px;
@@ -102,13 +102,13 @@
   --nx-sizing-breakpoint-sm: 640px;
   --nx-sizing-breakpoint-md: 768px;
   --nx-sizing-breakpoint-lg: 1024px;
-  --nx-motion-duration-instant: 100ms;
-  --nx-motion-duration-fast: 150ms;
-  --nx-motion-duration-base: 250ms;
-  --nx-motion-duration-slow: 400ms;
-  --nx-motion-ease-std: cubic-bezier(0.4, 0, 0.2, 1);
-  --nx-motion-ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --nx-motion-ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --nx-motion-primitive-duration-instant: 100ms;
+  --nx-motion-primitive-duration-fast: 150ms;
+  --nx-motion-primitive-duration-base: 250ms;
+  --nx-motion-primitive-duration-slow: 400ms;
+  --nx-motion-primitive-ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+  --nx-motion-primitive-ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --nx-motion-primitive-ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
   --nx-motion-duration-instant: 100ms;
   --nx-motion-duration-fast: 150ms;
   --nx-motion-duration-base: 250ms;
@@ -134,4 +134,3 @@
     --nx-motion-duration-slow: 1ms;
   }
 }
-

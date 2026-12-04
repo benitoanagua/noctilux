@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
+import { createRequire } from "node:module";
+import { spawnSync } from "node:child_process";
 import { build } from "esbuild";
 import { JSDOM } from "jsdom";
 import React, { act } from "react";
@@ -31,6 +33,39 @@ await build({
   external: ["react", "noctilux"]
 });
 const { Button, Badge, Toggle, Progress, StatCard, EmptyState, Avatar, Modal } = await import(pathToFileURL(process.cwd() + "/" + output).href);
+const reactEsmPath = process.cwd() + "/../react/dist/index.js";
+const reactCjsPath = process.cwd() + "/../react/dist/index.cjs";
+const reactTypesPath = process.cwd() + "/../react/dist/index.d.ts";
+assert.ok(fs.existsSync(reactEsmPath), "React package includes a compiled ESM entrypoint");
+assert.ok(fs.existsSync(reactCjsPath), "React package includes a compiled CommonJS entrypoint");
+assert.ok(fs.existsSync(reactTypesPath), "React package includes TypeScript declarations");
+const reactManifest = JSON.parse(fs.readFileSync("../react/package.json", "utf8"));
+assert.equal(reactManifest.main, "./dist/index.cjs", "React package main points to CommonJS output");
+assert.equal(reactManifest.module, "./dist/index.js", "React package module points to ESM output");
+assert.equal(reactManifest.types, "./dist/index.d.ts", "React package types point to declarations");
+assert.equal(reactManifest.scripts.prepack, "npm run build --prefix ../core", "React package builds before packing");
+assert.equal(reactManifest.peerDependenciesMeta["@types/react"].optional, true, "React type definitions remain an optional peer dependency");
+const packed = spawnSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], {
+  cwd: process.cwd() + "/../react",
+  encoding: "utf8"
+});
+assert.equal(packed.status, 0, packed.stderr || "React package dry-run pack succeeds");
+const packedFiles = JSON.parse(packed.stdout)[0].files.map((file) => file.path);
+for (const file of ["dist/index.js", "dist/index.cjs", "dist/index.d.ts"]) {
+  assert.ok(packedFiles.includes(file), "React package archive includes " + file);
+}
+
+const reactNodeModules = process.cwd() + "/../react/node_modules";
+let linkedReactDependencies = false;
+if (!fs.existsSync(reactNodeModules)) {
+  fs.symlinkSync(process.cwd() + "/node_modules", reactNodeModules, "junction");
+  linkedReactDependencies = true;
+}
+const packagedEsm = await import(pathToFileURL(reactEsmPath).href);
+assert.equal(typeof packagedEsm.Modal, "function", "React ESM package exports Modal");
+const require = createRequire(import.meta.url);
+const packagedCjs = require(reactCjsPath);
+assert.equal(typeof packagedCjs.Modal, "function", "React CommonJS package exports Modal");
 const mount = document.createElement("div");
 document.body.append(mount);
 const root = createRoot(mount);
@@ -69,7 +104,9 @@ try {
   const trigger = document.createElement("button");
   trigger.textContent = "Open dialog";
   document.body.insertBefore(trigger, mount);
+  trigger.inert = false;
   trigger.focus();
+  document.body.style.overflow = "auto";
   let closeCount = 0;
   const modal = (open) => React.createElement(Modal, {
     open,
@@ -82,6 +119,8 @@ try {
   const dialog = mount.querySelector('[role="dialog"]');
   assert.equal(dialog.getAttribute("aria-label"), "Confirm action", "Modal exposes its accessible name");
   assert.equal(dialog.getAttribute("aria-modal"), "true");
+  assert.equal(document.body.style.overflow, "hidden", "Modal locks background scrolling");
+  assert.equal(trigger.inert, true, "Modal makes content outside the dialog inert");
   const first = mount.querySelector("#first-action");
   const last = mount.querySelector("#last-action");
   assert.equal(document.activeElement, first, "Modal moves focus to the first action");
@@ -98,6 +137,8 @@ try {
   assert.equal(closeCount, 1, "Escape requests modal close");
   render(modal(false));
   assert.equal(document.activeElement, trigger, "Closing Modal restores the previously focused element");
+  assert.equal(trigger.inert, false, "Closing Modal restores the previous inert state");
+  assert.equal(document.body.style.overflow, "auto", "Closing Modal restores the previous body overflow value");
 
   render(modal(true));
   mount.querySelector(".nx-modal-backdrop").dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
@@ -108,4 +149,5 @@ try {
   act(() => root.unmount());
   dom.window.close();
   fs.rmSync(".tmp", { recursive: true, force: true });
+  if (linkedReactDependencies) fs.rmSync(reactNodeModules, { recursive: true, force: true });
 }

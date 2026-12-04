@@ -35,7 +35,7 @@ jobs:
         run: npm run build
 
       - name: Verify package exports exist after build
-        run: node -e "const fs=require('fs'),path=require('path');const p=require('./package.json');const root=path.resolve('.');let missing=[];for (const [k,v] of Object.entries(p.exports||{})){const targets=typeof v==='string'?[v]:Object.values(v);for (const f of targets){const fp=path.resolve(root,f);if(!fs.existsSync(fp))missing.push(k+' => '+f);}}if(missing.length){console.error('missing exports:');missing.forEach(m=>console.error(' - '+m));process.exit(1)}console.log('✔ exports OK');"
+        run: npm run verify-exports
 
       - name: Run behavior tests
         run: npm test
