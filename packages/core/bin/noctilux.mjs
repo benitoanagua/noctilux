@@ -1,0 +1,181 @@
+#!/usr/bin/env node
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  normalizeExperienceArtifact,
+  readExperienceArtifact,
+  resolveExperienceVisuals,
+  validateExperienceArtifact,
+  validateProjectConventions
+} from "../src/experience/index.js";
+
+const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const experienceSchema = JSON.parse(fs.readFileSync(path.join(packageRoot, "src/contracts/experience.schema.json"), "utf8"));
+const conventionsSchema = JSON.parse(fs.readFileSync(path.join(packageRoot, "src/contracts/project-conventions.schema.json"), "utf8"));
+
+const usage = `Noctilux CLI
+
+Usage:
+  noctilux init [directory] [--force]
+  noctilux validate <experience.json> [--project-conventions <file>]
+  noctilux normalize <experience.json> [--output <file>]
+  noctilux resolve-visual <experience.json> [--project-conventions <file>]
+  noctilux --help
+
+Commands:
+  init            Create a starter Experience Artifact and project conventions file.
+  validate        Validate an Experience Artifact and optional project conventions.
+  normalize       Validate and print a deterministic, non-mutating normalized artifact.
+  resolve-visual  Resolve per-surface visual conventions and report their provenance.
+
+Validation errors are written to stderr and return exit code 1.
+`;
+
+function optionValue(args, name) {
+  const index = args.indexOf(name);
+  if (index === -1) return undefined;
+  if (!args[index + 1] || args[index + 1].startsWith("--")) {
+    throw new Error(`Option ${name} requires a value.`);
+  }
+  return args[index + 1];
+}
+
+function readJson(file, label) {
+  const absolute = path.resolve(process.cwd(), file);
+  try {
+    return JSON.parse(fs.readFileSync(absolute, "utf8"));
+  } catch (error) {
+    throw new Error(`Cannot read ${label} at ${absolute}: ${error.message}`);
+  }
+}
+
+function printErrors(label, errors) {
+  console.error(`${label} is invalid:`);
+  for (const error of errors) {
+    console.error(`- [${error.code}] ${error.path || "/"}: ${error.message}`);
+  }
+}
+
+function validateArtifactFile(file) {
+  const artifact = readExperienceArtifact(readJson(file, "Experience Artifact"));
+  const result = validateExperienceArtifact(artifact, experienceSchema);
+  if (!result.valid) {
+    printErrors("Experience Artifact", result.errors);
+    return null;
+  }
+  return artifact;
+}
+
+function readAndValidateProjectConventions(file) {
+  if (!file) return undefined;
+  const conventions = readJson(file, "project conventions");
+  const result = validateProjectConventions(conventions, conventionsSchema);
+  if (!result.valid) {
+    printErrors("Project conventions", result.errors);
+    return null;
+  }
+  return conventions;
+}
+
+function initProject(args) {
+  const force = args.includes("--force");
+  const directoryArg = args.find((item, index) => index > 0 && !item.startsWith("--") && item !== "--force");
+  const destination = path.resolve(process.cwd(), directoryArg ?? ".");
+  const files = [
+    ["experience.json", "experience.json"],
+    ["noctilux.conventions.json", "noctilux.conventions.json"]
+  ];
+  const existing = files
+    .map(([name]) => path.join(destination, name))
+    .filter((file) => fs.existsSync(file));
+  if (existing.length && !force) {
+    throw new Error(`Refusing to overwrite existing file(s): ${existing.join(", ")}. Use --force to replace them.`);
+  }
+  fs.mkdirSync(destination, { recursive: true });
+  for (const [template, filename] of files) {
+    fs.copyFileSync(
+      path.join(packageRoot, "templates", template),
+      path.join(destination, filename)
+    );
+  }
+  console.log(`✔ Noctilux starter created in ${destination}`);
+  console.log("  - experience.json");
+  console.log("  - noctilux.conventions.json");
+}
+
+function main() {
+  const [command, ...args] = process.argv.slice(2);
+  if (!command || command === "--help" || command === "-h" || command === "help") {
+    console.log(usage);
+    return;
+  }
+
+  if (command === "init") {
+    initProject(args);
+    return;
+  }
+
+  const input = args.find((item) => !item.startsWith("--"));
+  if (!input) throw new Error(`Command ${command} requires an Experience Artifact path.\n\n${usage}`);
+
+  if (command === "validate") {
+    const artifact = validateArtifactFile(input);
+    if (!artifact) {
+      process.exitCode = 1;
+      return;
+    }
+    const conventionsPath = optionValue(args, "--project-conventions");
+    const conventions = readAndValidateProjectConventions(conventionsPath);
+    if (conventionsPath && !conventions) {
+      process.exitCode = 1;
+      return;
+    }
+    console.log(`✔ Experience Artifact valid: ${artifact.id} (schema v${artifact.schema_version})`);
+    if (conventions) console.log("✔ Project conventions valid (schema v1.0.0)");
+    return;
+  }
+
+  if (command === "normalize") {
+    const artifact = validateArtifactFile(input);
+    if (!artifact) {
+      process.exitCode = 1;
+      return;
+    }
+    const output = optionValue(args, "--output");
+    const serialized = `${JSON.stringify(normalizeExperienceArtifact(artifact), null, 2)}\n`;
+    if (output) {
+      fs.writeFileSync(path.resolve(process.cwd(), output), serialized, "utf8");
+      console.log(`✔ Normalized artifact written to ${path.resolve(process.cwd(), output)}`);
+    } else {
+      process.stdout.write(serialized);
+    }
+    return;
+  }
+
+  if (command === "resolve-visual") {
+    const artifact = validateArtifactFile(input);
+    if (!artifact) {
+      process.exitCode = 1;
+      return;
+    }
+    const conventionsPath = optionValue(args, "--project-conventions");
+    const conventions = readAndValidateProjectConventions(conventionsPath);
+    if (conventionsPath && !conventions) {
+      process.exitCode = 1;
+      return;
+    }
+    const resolved = resolveExperienceVisuals({ artifact, projectConventions: conventions });
+    process.stdout.write(`${JSON.stringify(resolved, null, 2)}\n`);
+    return;
+  }
+
+  throw new Error(`Unknown command: ${command}.\n\n${usage}`);
+}
+
+try {
+  main();
+} catch (error) {
+  console.error(`Error: ${error.message}`);
+  process.exitCode = 1;
+}
