@@ -34,6 +34,6 @@ to Compose generic sans-serif/monospace families because the repository does
 not bundle Geist font resources; applications can replace those values when
 they add the font assets.
 
-The Android library module under `targets/compose` compiles the generated file
+The Android library module under `targets/compose` compiles the generated file at `targets/compose/src/main/kotlin/noctilux/tokens/NoctiluxTokens.kt`
 against Jetpack Compose in CI. From that directory, run `gradle assembleDebug`
 to verify the Kotlin output locally with an Android SDK installed.
