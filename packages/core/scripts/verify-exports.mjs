@@ -14,7 +14,7 @@ function walk(dir) {
     else if (entry.isFile()) files.push(path.relative(root, full).split(path.sep).join("/"));
   }
 }
-walk(root);
+walk(path.resolve(root, "dist"));
 
 const targets = [];
 function collect(value, exportKey) {
