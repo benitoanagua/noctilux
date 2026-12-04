@@ -4,32 +4,22 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/), y este proyecto adhiere a [Versionado Semántico](https://semver.org/es/spec/v2.0.0.html) para el paquete core.
 
-Noctilux mantiene cuatro contratos versionados independientes (paquete Core, reglas de composición, Experience Artifact y convenciones de proyecto), además de versiones propias por adaptador. Véase `docs/VERSIONING.md`.
-
 ## [Unreleased]
 
-### Añadido
-- React Experience Artifact renderer para v0.2.0: materializa superficies por estado, colecciones/datos externos, campos, acciones con transiciones declaradas, medios y diagnósticos de capacidades no soportadas.
-- Primitivas CSS para layout y estructura de Experience Artifact en React.
-- Adaptador MCP `@noctilux/mcp` con servidor stdio y herramientas para validar, normalizar y resolver convenciones usando directamente el Core Experience API.
-- CLI `noctilux` con `init`, `validate`, `normalize` y `resolve-visual`; incluye scaffold de Experience Artifact y convenciones de proyecto, protección contra sobrescritura y pruebas de instalación externa.
-- Contrato versionado de convenciones de proyecto v1.0.0 y resolución visual determinista con precedencia Noctilux → proyecto → superficie, incluyendo procedencia de valores.
-- Suite común de conformidad para validar el contrato compartido por los adaptadores.
-- Target de tokens Jetpack Compose con tipos nativos y compilación Android verificada en CI.
-- Prueba de instalación desde un proyecto npm externo que valida CommonJS, ESM, CSS, tokens JSON y el preset de Tailwind.
+### Decidido
+- Adoptar Flutter/Dart exclusivamente para desktop (Windows, macOS y Linux).
+- Adoptar Kotlin + Jetpack Compose exclusivamente para Android nativo.
+- Adoptar Uno Platform + .NET/C# como único target WebAssembly.
+- Mantener Experience Artifact y Core como contratos portables; los renderers materializan controles y comportamiento nativos.
+- Retirar del alcance los adaptadores Phoenix, Django, Laravel y Rails, Blazor independiente y React como target de primera clase.
 
-### Corregido
-- La entrada CommonJS del paquete ahora se genera como `dist/noctilux.cjs`, extensión compatible con `"type": "module"`; se actualizaron `main` y los exports `require`/ `default`.
-- Se corrigió la documentación del nombre real del artefacto CommonJS para evitar referencias obsoletas a `noctilux.cjs.js`.
-
-### Higiene (FASE 1)
-- Añadir `LICENSE` (MIT, titular "Noctilux contributors", año 2026) en la raíz y en `packages/rails/` (el gemspec lo referencia en `spec.files`).
-- Añadir `LICENSE` a `files` de `packages/core/package.json`.
-- Dejar de versionar `dist/`: añadido `packages/core/dist/` y `.tmp/` a `.gitignore` y `git rm -r --cached packages/core/dist`.
-- CI: `npm install` → `npm ci`; generado `package-lock.json`; añadido job que verifica que los `exports` de `package.json` existen tras el build.
-- Corregir `exports["."]`: `import` → `dist/noctilux.esm.js`, `require`/`default` → `dist/noctilux.cjs`. Anteriormente `default` apuntaba al IIFE, inútil con `require`.
-- Unificar versionado: añadir `docs/VERSIONING.md` (qué versiona cada esquema: paquete 0.1.0, reglas 1.0.0, artefacto 0.2.0) y este `CHANGELOG.md`.
+### Planificado
+- Implementar renderer Experience Artifact para Compose Android.
+- Sustituir la dirección Blazor por un renderer genuino de Uno Platform WASM.
+- Restringir y validar Flutter para desktop.
+- Crear una suite de conformidad compartida para los tres targets.
+- Retirar gradualmente los outputs web heredados después de inventariar exports y consumidores.
 
 ## [0.1.0] — Línea base
 
-Versión inicial pública del paquete core, del contrato de composición (1.0.0) y del Experience Artifact (0.2.0). Incluye tokens CSS, comportamientos vanilla (`data-nx-*`), adapters React/Phoenix/Django/Rails/Laravel, recipes de UI y artefacto de ejemplo `product-management`.
+Versión inicial pública del paquete Core, del contrato de composición (1.0.0) y del Experience Artifact (0.2.0).
