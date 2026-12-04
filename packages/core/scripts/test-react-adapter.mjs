@@ -70,6 +70,7 @@ try {
   trigger.textContent = "Open dialog";
   document.body.insertBefore(trigger, mount);
   trigger.focus();
+  document.body.style.overflow = "auto";
   let closeCount = 0;
   const modal = (open) => React.createElement(Modal, {
     open,
@@ -101,7 +102,7 @@ try {
   render(modal(false));
   assert.equal(document.activeElement, trigger, "Closing Modal restores the previously focused element");
   assert.equal(trigger.inert, false, "Closing Modal restores the previous inert state");
-  assert.equal(document.body.style.overflow, "", "Closing Modal restores body scrolling");
+  assert.equal(document.body.style.overflow, "auto", "Closing Modal restores the previous body overflow value");
 
   render(modal(true));
   mount.querySelector(".nx-modal-backdrop").dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
