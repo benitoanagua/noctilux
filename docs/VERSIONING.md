@@ -1,6 +1,6 @@
 # Versionado de Noctilux
 
-Noctilux maneja **tres esquemas de versión independientes**, cada uno con su propio ciclo y alcance. No se migra automáticamente entre versiones; cada cambio de versión mayor del artefacto requiere una migración deliberada documentada.
+Noctilux mantiene **cuatro contratos versionados independientes**, cada uno con su propio ciclo y alcance: paquete Core, reglas de composición, Experience Artifact y convenciones de proyecto. Los adaptadores también versionan sus paquetes de forma independiente. No se migra automáticamente entre versiones; cada cambio de versión mayor del artefacto requiere una migración deliberada documentada.
 
 ## 1. Paquete npm (`noctilux` / `@noctilux/*`)
 
@@ -42,6 +42,8 @@ Cada esquema se publica desde su propio archivo fuente; `npm run build` copia lo
 |---|---|---|
 | Paquete core npm | `packages/core/package.json` | `0.1.0` |
 | React adapter | `packages/react/package.json` | `0.1.0` |
+| MCP adapter | `packages/mcp/package.json` | `0.1.0` |
 | Contrato de reglas | `src/contracts/composition-rules.json` | `1.0.0` |
 | Experience Artifact schema | `src/contracts/experience.schema.json` | `0.2.0` |
+| Project conventions schema | `src/contracts/project-conventions.schema.json` | `1.0.0` |
 | Rails gem | `packages/rails/noctilux-rails.gemspec` | `0.1.0` |
