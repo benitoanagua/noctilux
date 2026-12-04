@@ -12,8 +12,6 @@ Noctilux mantiene cuatro contratos versionados independientes (paquete Core, reg
 - Adaptador MCP `@noctilux/mcp` con servidor stdio y herramientas para validar, normalizar y resolver convenciones usando directamente el Core Experience API.
 - CLI `noctilux` con `init`, `validate`, `normalize` y `resolve-visual`; incluye scaffold de Experience Artifact y convenciones de proyecto, protección contra sobrescritura y pruebas de instalación externa.
 - Contrato versionado de convenciones de proyecto v1.0.0 y resolución visual determinista con precedencia Noctilux → proyecto → superficie, incluyendo procedencia de valores.
-
-### Añadido
 - Suite común de conformidad para validar el contrato compartido por los adaptadores.
 - Target de tokens Jetpack Compose con tipos nativos y compilación Android verificada en CI.
 - Prueba de instalación desde un proyecto npm externo que valida CommonJS, ESM, CSS, tokens JSON y el preset de Tailwind.
