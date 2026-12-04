@@ -94,6 +94,33 @@ export function Modal({ open, onClose, size = "md", children, label, labelledBy,
   useEffect(() => {
     if (!open) return;
     const prev = document.activeElement as HTMLElement | null;
+    const body = document.body;
+    const previousOverflow = body.style.overflow;
+    const inerted: Array<[HTMLElement, boolean]> = [];
+    body.style.overflow = "hidden";
+
+    // Inertiza el contenido exterior sin desactivar el backdrop ni el diálogo.
+    const modalRoot = ref.current?.closest(".nx-modal-root");
+    let ancestor = modalRoot?.parentElement ?? null;
+    while (ancestor) {
+      for (const sibling of Array.from(ancestor.children)) {
+        if (sibling === modalRoot || !(sibling instanceof HTMLElement)) continue;
+        inerted.push([sibling, sibling.inert]);
+        sibling.inert = true;
+      }
+      if (ancestor === body) break;
+      const nextModalRoot = ancestor;
+      ancestor = ancestor.parentElement;
+      if (ancestor === body) {
+        for (const sibling of Array.from(body.children)) {
+          if (sibling === nextModalRoot || !(sibling instanceof HTMLElement)) continue;
+          inerted.push([sibling, sibling.inert]);
+          sibling.inert = true;
+        }
+        break;
+      }
+    }
+
     const initial = ref.current?.querySelector<HTMLElement>("[autofocus], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [href]");
     (initial ?? ref.current)?.focus();
     const key = (e: KeyboardEvent) => {
@@ -119,7 +146,12 @@ export function Modal({ open, onClose, size = "md", children, label, labelledBy,
       }
     };
     document.addEventListener("keydown", key);
-    return () => { document.removeEventListener("keydown", key); prev?.focus?.(); };
+    return () => {
+      document.removeEventListener("keydown", key);
+      for (const [element, wasInert] of inerted) element.inert = wasInert;
+      body.style.overflow = previousOverflow;
+      prev?.focus?.();
+    };
   }, [open, onClose]);
   if (!open) return null;
   return (
