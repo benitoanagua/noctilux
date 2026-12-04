@@ -96,4 +96,4 @@ Pixel-perfect coordinates, arbitrary CSS, framework props, routes, data fetching
 
 ## Target materialization status
 
-The React adapter provides the first runtime materializer for Experience Artifact v0.2.0. It renders the surfaces declared by the selected flow state, delegates application data and events to the host, and reports unsupported target semantics. See [Translation and target support](TRANSLATION.md) and the [React adapter guide](../packages/react/README.md).
+React, Flutter and Blazor WebAssembly provide runtime materializers for Experience Artifact v0.2.0. They render the surfaces declared by the selected flow state, delegate application data and events to the host, and report unsupported target semantics. Jetpack Compose currently provides native tokens only. See [Translation and target support](TRANSLATION.md), the [React adapter guide](../packages/react/README.md), and the Flutter/Blazor target guides.

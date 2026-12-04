@@ -1,12 +1,12 @@
 # Experience integration code generation
 
-The Core generator creates integration scaffolding from a validated Experience Artifact. It does not generate a complete application or invent business behavior.
+The Core generator creates target-native integration scaffolds from a validated Experience Artifact. It does not generate a complete application or invent business behavior.
 
-Supported targets:
+## Supported targets
 
-- React — backed by the current Experience renderer.
-- Flutter — native Dart integration scaffold; Experience renderer pending.
-- Blazor WebAssembly — Razor integration scaffold; Experience renderer pending.
+- React — state-aware Experience renderer.
+- Flutter — native Dart/Flutter Experience renderer.
+- Blazor WebAssembly — native Blazor component renderer.
 
 ## API
 
@@ -20,7 +20,7 @@ const result = generateExperienceScaffold({
 });
 ```
 
-Each scaffold includes the artifact JSON, a target-specific entry file, a generation manifest and a README describing remaining host responsibilities. Flutter and Blazor placeholders are intentionally incomplete and report `NATIVE_RENDERER_REQUIRED`.
+Each scaffold includes the artifact JSON, a target-specific entry file, a generation manifest and a README describing host responsibilities. All targets report `HOST_BEHAVIOR_REQUIRED`: state lifecycle, events, data fetching, validation, authorization and persistence remain application-owned.
 
 ## CLI
 
@@ -34,4 +34,4 @@ Existing output files are protected. Use `--force` only when intentionally repla
 
 ## Deliberate boundary
 
-React currently has a state-aware Experience renderer. Flutter and Blazor have native token outputs and integration scaffolds, not complete Experience renderers. Implement native materialization for supported artifact elements and state transitions before production use. The consuming application remains responsible for state lifecycle, event handling, data fetching, authorization, domain validation and persistence.
+Renderers materialize supported Experience Artifact elements and declared state transitions; they do not execute business operations or change the current state. Unsupported target semantics are reported explicitly. The consuming application validates the canonical artifact, owns data and permissions, handles callbacks and decides when to advance state.

@@ -16,10 +16,13 @@ packages/tokens/targets/blazor/NoctiluxTokens.cs
 packages/tokens/targets/blazor/Noctilux.Tokens.csproj
 
 # Toolchain outputs
-**/bin/
-**/obj/
-**/.dart_tool/
-**/.flutter-plugins
-**/.flutter-plugins-dependencies
-**/build/
+packages/tokens/targets/flutter/.dart_tool/
+packages/tokens/targets/flutter/.flutter-plugins
+packages/tokens/targets/flutter/.flutter-plugins-dependencies
+packages/tokens/targets/flutter/build/
+packages/tokens/targets/flutter/pubspec.lock
+packages/tokens/targets/blazor/bin/
+packages/tokens/targets/blazor/obj/
+packages/tokens/targets/compose/.gradle/
+packages/tokens/targets/compose/build/
 packages/core/GENERATION_REPORT.md

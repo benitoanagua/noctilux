@@ -33,7 +33,7 @@ People · AI agents · Editors · Applications
        Validation · Composition rules
                  ↓
        Target materializers and helpers
-       React renderer · Flutter scaffold · Blazor WebAssembly scaffold
+       React · Flutter · Blazor WebAssembly Experience renderers
 
      Token outputs: CSS · JSON · Tailwind · Compose · Flutter · Blazor
 ```
@@ -64,11 +64,11 @@ Noctilux follows its engineering principles and one additional product-level con
 
 ## Current implementation
 
-The repository contains a framework-agnostic visual and behavioral core, UI Recipes, executable composition rules, React integration and a React Experience Artifact renderer, plus native token targets for Jetpack Compose, Flutter and Blazor WebAssembly. The Experience Artifact v0.2.0 has a structural schema, reference artifact, reusable Core Experience API, state-machine transition resolver and cross-reference validation. Design tokens are generated for CSS, JSON, Tailwind, Jetpack Compose, Flutter and Blazor-compatible .NET; native token targets are compiled or analyzed in CI.
+The repository contains a framework-agnostic visual and behavioral core, UI Recipes, executable composition rules, and Experience renderers for React, Flutter and Blazor WebAssembly, plus a native Jetpack Compose token target. The Experience Artifact v0.2.0 has a structural schema, reference artifact, reusable Core Experience API, state-machine transition resolver and cross-reference validation. Design tokens are generated for CSS, JSON, Tailwind, Jetpack Compose, Flutter and Blazor-compatible .NET; native token targets are compiled or analyzed in CI.
 
 The canonical Noctilux visual identity is defined once in `packages/core/src/css/tokens.css`. The Red-Mini visual line is the reference; alternate theme stylesheets and runtime theme switching are not part of the product.
 
-The CLI provides project scaffolding, artifact validation, deterministic normalization, visual convention resolution, normalized Design Source translation and framework integration scaffold generation. The Core translator converts a tool-agnostic Design Source v1.0.0 document into the canonical Experience Artifact v0.2.0; proprietary design-tool file importers remain separate connectors. The code generator produces React, Flutter and Blazor integration scaffolds without inventing host business logic. React currently has a state-aware Experience Artifact renderer; Flutter and Blazor are native integration scaffolds, not completed Experience renderers. The MCP adapter exposes Core operations as read-only MCP tools over stdio.
+The CLI provides project scaffolding, artifact validation, deterministic normalization, visual convention resolution, normalized Design Source translation and framework integration scaffold generation. The Core translator converts a tool-agnostic Design Source v1.0.0 document into the canonical Experience Artifact v0.2.0; proprietary design-tool file importers remain separate connectors. The code generator produces React, Flutter and Blazor integration scaffolds backed by target-native Experience renderers. Jetpack Compose remains token-only; its Experience renderer is a future target. The MCP adapter exposes Core operations as read-only MCP tools over stdio.
 
 ## Development
 

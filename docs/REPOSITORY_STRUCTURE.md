@@ -5,8 +5,8 @@
 - `packages/core/`: framework-agnostic contracts, CSS, JavaScript behaviors, token generation and composition rules.
 - `packages/react/`: React components and the current Experience Artifact renderer.
 - `packages/tokens/targets/compose/`: Jetpack Compose native token output and Android compilation module.
-- `packages/tokens/targets/flutter/`: Flutter/Dart native token output.
-- `packages/tokens/targets/blazor/`: .NET token library consumable by Blazor WebAssembly applications.
+- `packages/tokens/targets/flutter/`: Flutter/Dart native token output and Experience renderer.
+- `packages/tokens/targets/blazor/`: .NET token library and Blazor WebAssembly Experience component.
 - `packages/mcp/`: read-only MCP tools for Core operations.
 - `docs/`: principles, Experience Artifact model, architecture and integration guidance.
 - `examples/`: runnable/reference compositions.
@@ -14,7 +14,7 @@
 
 ## Architectural direction
 
-Noctilux has one canonical Experience Artifact and platform-specific materializers. Current renderer coverage is React; Jetpack Compose, Flutter and Blazor WebAssembly have native token targets, with Flutter and Blazor Experience materializers still to be implemented.
+Noctilux has one canonical Experience Artifact and platform-specific materializers. Current Experience renderers are React, Flutter and Blazor WebAssembly. Jetpack Compose has native token compilation; its Experience renderer remains a future target.
 
 ## Source-of-truth rules
 

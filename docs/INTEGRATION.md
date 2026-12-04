@@ -26,13 +26,13 @@ Los tokens canónicos se generan como valores Kotlin nativos en `packages/tokens
 
 Los tokens se generan como valores Dart/Flutter nativos en `packages/tokens/targets/flutter`, incluyendo `Color`, dimensiones, `Duration` y `BoxShadow`. Ejecuta `npm run generate-tokens` desde `packages/core`, luego `flutter pub get` y `flutter analyze` dentro del target.
 
-El scaffold de Experience generado por CLI es un placeholder: el renderer nativo Flutter todavía debe implementarse. No lo uses como materializador completo en producción.
+El CLI genera un componente que usa `NoctiluxExperience`, el renderer Flutter nativo. Materializa texto, grupos, campos, colecciones, acciones, media y separadores. Valida el artefacto con el schema canónico antes de renderizar. La aplicación conserva el ciclo de vida del estado, datos, permisos y ejecución de acciones.
 
 ## Blazor WebAssembly
 
 Los tokens se generan como una biblioteca .NET compatible con Blazor WebAssembly en `packages/tokens/targets/blazor`. Ejecuta `npm run generate-tokens` desde `packages/core` y luego `dotnet build` dentro del target.
 
-El scaffold Razor de Experience es un placeholder: el renderer nativo Blazor todavía debe implementarse. No es una capa HTML generada por Django, Laravel, Phoenix o Rails ni un renderer completo.
+El scaffold Razor usa `NoctiluxExperienceRenderer`, un componente Blazor que materializa texto, grupos, campos, colecciones, acciones, media y separadores. Valida el artefacto con el schema canónico antes de renderizar. La aplicación conserva el ciclo de vida del estado, datos, permisos y ejecución de acciones.
 
 ## Vue, Svelte, Solid y Angular
 

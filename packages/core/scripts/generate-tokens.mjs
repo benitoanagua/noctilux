@@ -380,7 +380,7 @@ function emitFlutter() {
       else if (token.$type === "dimension" && typeof value === "number") expression = String(value);
       else if (token.$type === "duration" && typeof value === "number") expression = "Duration(milliseconds: " + Math.round(token.$unit === "s" ? value * 1000 : value) + ")";
       else if (token.$type === "easing" && typeof value === "string") {
-        const match = /^cubic-bezier\\((-?[0-9.]+),\\s*(-?[0-9.]+),\\s*(-?[0-9.]+),\\s*(-?[0-9.]+)\\)$/.exec(value);
+        const match = /^cubic-bezier\((-?[0-9.]+),\s*(-?[0-9.]+),\s*(-?[0-9.]+),\s*(-?[0-9.]+)\)$/.exec(value);
         if (!match) { note("flutter", group, level + "." + name, "curva easing no compatible con Cubic"); continue; }
         expression = "Cubic(" + match.slice(1).join(", ") + ")";
       } else if (token.$type === "fontFamily" && Array.isArray(value) && value.every((item) => typeof item === "string")) expression = "<String>[" + value.map((item) => JSON.stringify(item)).join(", ") + "]";
@@ -412,7 +412,7 @@ function emitBlazor() {
       else if (token.$type === "dimension" && typeof value === "number") expression = String(value);
       else if (token.$type === "duration" && typeof value === "number") expression = "TimeSpan.FromMilliseconds(" + (token.$unit === "s" ? value * 1000 : value) + ")";
       else if (token.$type === "easing" && typeof value === "string") {
-        const match = /^cubic-bezier\\((-?[0-9.]+),\\s*(-?[0-9.]+),\\s*(-?[0-9.]+),\\s*(-?[0-9.]+)\\)$/.exec(value);
+        const match = /^cubic-bezier\((-?[0-9.]+),\s*(-?[0-9.]+),\s*(-?[0-9.]+),\s*(-?[0-9.]+)\)$/.exec(value);
         if (!match) { note("blazor", group, level + "." + name, "curva easing no compatible con EasingToken"); continue; }
         expression = "new EasingToken(" + match.slice(1).join(", ") + ")";
       } else if (token.$type === "fontFamily" && Array.isArray(value) && value.every((item) => typeof item === "string")) expression = "new[] { " + value.map((item) => JSON.stringify(item)).join(", ") + " }";
@@ -432,7 +432,7 @@ function emitBlazor() {
   }
   out.push("}");
   fs.writeFileSync(path.join(dir, "NoctiluxTokens.cs"), out.join("\n") + "\n");
-  fs.writeFileSync(path.join(dir, "Noctilux.Tokens.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <TargetFramework>net8.0</TargetFramework>\n    <Nullable>enable</Nullable>\n    <ImplicitUsings>enable</ImplicitUsings>\n  </PropertyGroup>\n</Project>\n");
+  fs.writeFileSync(path.join(dir, "Noctilux.Tokens.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <TargetFramework>net8.0</TargetFramework>\n    <Nullable>enable</Nullable>\n    <ImplicitUsings>enable</ImplicitUsings>\n  </PropertyGroup>\n  <ItemGroup>\n    <PackageReference Include=\"Microsoft.AspNetCore.Components\" Version=\"8.0.0\" />\n  </ItemGroup>\n</Project>\n");
   console.log("✔ Blazor-compatible .NET tokens generados");
 }
 

@@ -21,20 +21,20 @@ This is a normalized, tool-agnostic interchange contract, not a native Figma, Sk
 |---|---|---|
 | React | Experience Artifact renderer and integration scaffold | Implemented |
 | Jetpack Compose | Native Kotlin token generation and Android compilation | Implemented |
-| Flutter | Native Dart token generation and integration scaffold | Scaffold; Experience renderer pending |
-| Blazor WebAssembly | .NET token library compatible with Blazor WASM and Razor integration scaffold | Scaffold; Experience renderer pending |
+| Flutter | Native Dart token generation and Experience renderer | Implemented |
+| Blazor WebAssembly | .NET token library and native Blazor component renderer | Implemented |
 
 The retired Django, Laravel, Phoenix LiveView and Rails adapters have been removed. They all materialized HTML/CSS and duplicated the web target rather than providing distinct native rendering platforms.
 
 ## Token generation
 
-`packages/tokens/tokens.json` is the DTCG source of truth. The generator emits CSS variables, flat JSON and Tailwind for web; native Kotlin Compose values; Flutter `Color`, `Duration`, `BoxShadow` and numeric layout values; and Blazor-compatible .NET color strings, dimensions, `TimeSpan` durations and typed shadow records.
+`packages/tokens/tokens.json` is the DTCG source of truth. The generator emits CSS variables, flat JSON and Tailwind for web; native Kotlin Compose values; Flutter `Color`, `Duration`, `Cubic`, `BoxShadow` and font-family fallbacks; and Blazor-compatible .NET color strings, dimensions, `TimeSpan`, typed easing/shadow records and font-family fallbacks.
 
 Regenerate from `packages/core` with `npm run generate-tokens`. CI compiles Compose output, analyzes Flutter output and builds the .NET token library.
 
 ## Experience scaffolding
 
-The Core package exposes `generateExperienceScaffold({ artifact, target, flowId, currentStateId })` for `react`, `flutter` and `blazor`. Flutter and Blazor outputs are integration placeholders: they intentionally do not pretend that a complete native Experience renderer exists. A future renderer must map supported artifact elements and state transitions to native platform controls and report unsupported semantics explicitly.
+The Core package exposes `generateExperienceScaffold({ artifact, target, flowId, currentStateId })` for `react`, `flutter` and `blazor`. Flutter and Blazor scaffolds call their target-native Experience renderers. Both materialize supported elements and declared action transitions, report unsupported semantics and leave host behavior to the consuming application.
 
 ## Application boundaries
 

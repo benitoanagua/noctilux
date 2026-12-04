@@ -7,8 +7,8 @@
 
 - CSS variables, flat JSON and Tailwind preset for web.
 - Jetpack Compose: native Kotlin `Color`, `Dp`, `TextUnit`, easing and shadow values.
-- Flutter: Dart `Color`, numeric dimensions, `Duration` and `BoxShadow`.
-- Blazor WebAssembly: .NET color strings, numeric dimensions, `TimeSpan` and typed `ShadowToken` values.
+- Flutter: Dart `Color`, numeric dimensions, `Duration`, `Cubic`, `BoxShadow` and ordered font-family fallbacks. A native Experience renderer is provided in `targets/flutter/lib/noctilux_experience.dart`.
+- Blazor WebAssembly: .NET color strings, numeric dimensions, `TimeSpan`, typed `EasingToken`/`ShadowToken` values and font-family fallbacks. `targets/blazor/NoctiluxExperienceRenderer.cs` provides the Blazor Experience component.
 
 The generator preserves DTCG group and level names. It resolves token references before emitting platform values and reports values that cannot be represented.
 
