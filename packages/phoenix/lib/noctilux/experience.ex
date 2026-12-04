@@ -79,8 +79,6 @@ defmodule Noctilux.Experience do
 
     surfaces = if is_list(surfaces), do: surfaces, else: []
     flows = if is_list(flows), do: flows, else: []
-    surface_ids = Enum.map(surfaces, & &1["id"])
-    surface_map = Map.new(Enum.filter(surfaces, &object?/1), fn surface -> {surface["id"], surface} end)
     actions = Enum.flat_map(surfaces, fn surface ->
       Enum.flat_map(surface["regions"] || [], fn region ->
         actions_in_elements(region["elements"] || [], surface["id"])
@@ -112,7 +110,6 @@ defmodule Noctilux.Experience do
     surface_errors = Enum.flat_map(surfaces, fn surface ->
       surface_id = surface["id"]
       states = surface["states"] || []
-      state_ids = Enum.map(states, & &1["id"])
       regions = surface["regions"] || []
       invalid_regions = Enum.filter(regions, fn region -> not Map.has_key?(@region_tags, region["role"]) end)
       missing_states = Enum.filter(states, &(not is_binary(&1["id"]) or not is_binary(&1["kind"])))
@@ -369,7 +366,7 @@ defmodule Noctilux.Experience do
     end
   rescue
     error in ArgumentError ->
-      %{valid: false, html: "", errors: [%{code: "VISUAL_CONVENTIONS_INVALID", path: "/visual", message: error.message}], diagnostics: diagnostics}
+      %{valid: false, html: "", errors: [%{code: "VISUAL_CONVENTIONS_INVALID", path: "/visual", message: error.message}], diagnostics: []}
   end
 
   def to_html(source, flow_id, current_state_id, opts \\ []) do
