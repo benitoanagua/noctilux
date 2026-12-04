@@ -1,18 +1,18 @@
 # Noctilux Design Tokens
 
-`tokens.json` is the single DTCG source of truth. Each group may contain
-`primitive`, `semantic`, and `component` levels.
+`tokens.json` is the single DTCG source of truth. Each group may contain `primitive`, `semantic` and `component` levels.
 
-## Generated targets
+## Accepted native targets
 
-- CSS variables, flat JSON and Tailwind preset for web.
-- Jetpack Compose: native Kotlin `Color`, `Dp`, `TextUnit`, easing and shadow values.
-- Flutter: Dart `Color`, numeric dimensions, `Duration`, `Cubic`, `BoxShadow` and ordered font-family fallbacks. The native Experience renderer is `targets/flutter/lib/noctilux_experience.dart`.
-- Blazor WebAssembly: .NET color strings, numeric dimensions, `TimeSpan`, typed `EasingToken`/`ShadowToken` values and font-family fallbacks. The native Experience component is `targets/blazor/NoctiluxExperienceRenderer.cs`.
+- **Flutter Desktop:** Dart token values for Flutter widgets and desktop layouts.
+- **Jetpack Compose Android:** Kotlin values for Compose, compiled against the Android target.
+- **Uno Platform WASM:** .NET token values consumed by Uno controls and XAML resources.
 
-The React, Flutter and Blazor targets materialize the same Experience Artifact contract using platform-native components. Jetpack Compose currently provides native token compilation; its Experience renderer remains a separate future gap.
+The same semantic token values are shared across targets. Each generator maps them to native types; a target must not create an independent visual identity.
 
-The generator preserves DTCG group and level names. It resolves token references before emitting platform values and reports values that cannot be represented.
+## Legacy compatibility outputs
+
+CSS variables, flat JSON for web, Tailwind and React outputs are legacy compatibility surfaces during migration. They are not first-class runtime targets and must not dictate native renderer design. Removal requires a separate dependency/export inventory and migration plan.
 
 ## Regenerate and verify
 
@@ -25,4 +25,4 @@ npm run verify-exports
 npm test
 ```
 
-CI compiles Jetpack Compose, analyzes and tests the Flutter renderer, builds the Blazor token library and runs its shared Experience renderer conformance smoke test. Generated platform files are ignored by Git and must not be edited by hand. The consuming application retains state lifecycle, data loading, authorization, business validation, action execution and persistence.
+Generated platform files are outputs and must not be edited by hand.
