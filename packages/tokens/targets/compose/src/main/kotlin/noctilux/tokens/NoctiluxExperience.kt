@@ -76,12 +76,26 @@ fun NoctiluxExperience(
             }
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    val surfaceRole = surface.optString("role")
+                    if (surfaceRole == "dialog" || surfaceRole == "overlay") onDiagnostic?.invoke(
+                        ExperienceDiagnostic("SURFACE_INTERACTION_UNSUPPORTED", surfaceId, "Dialog and overlay roles require host-managed focus and route behavior.")
+                    )
+                    val surfaceName = surface.optString("name")
+                    if (surfaceName.isNotBlank()) Text(surfaceName)
                     val description = presentationState.optString("description")
                     if (presentationState.optString("kind") != "ready" && description.isNotBlank()) Text(description)
                     val regions = surface.optJSONArray("regions") ?: JSONArray()
                     for (regionIndex in 0 until regions.length()) {
                         val region = regions.optJSONObject(regionIndex) ?: continue
-                        val layout = region.optJSONObject("layout")?.optString("mode") ?: "stack"
+                        val layoutObject = region.optJSONObject("layout")
+                        val layout = layoutObject?.optString("mode") ?: "stack"
+                        val responsive = layoutObject?.optString("responsive") ?: ""
+                        if (layout == "overlay") onDiagnostic?.invoke(
+                            ExperienceDiagnostic("LAYOUT_MODE_UNSUPPORTED", region.optString("id"), "Overlay layout requires host-specific positioning.")
+                        )
+                        if (responsive == "collapse-secondary") onDiagnostic?.invoke(
+                            ExperienceDiagnostic("RESPONSIVE_RULE_UNSUPPORTED", region.optString("id"), "collapse-secondary requires an explicit secondary-region contract.")
+                        )
                         val elements = region.optJSONArray("elements") ?: JSONArray()
                         if (layout == "split") {
                             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
