@@ -100,7 +100,8 @@ export function Modal({ open, onClose, size = "md", children, label, labelledBy,
     body.style.overflow = "hidden";
 
     // Inertiza los hermanos a lo largo de la ruta hasta body, sin inertizar el diálogo.
-    let current = modalRoot ?? null;
+    const modalRoot = ref.current?.closest(".nx-modal-root") ?? null;
+    let current = modalRoot;
     while (current?.parentElement && current.parentElement !== body) {
       const parent = current.parentElement;
       for (const sibling of Array.from(parent.children)) {
