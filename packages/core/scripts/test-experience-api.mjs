@@ -14,6 +14,9 @@ import {
 
 const schema = JSON.parse(fs.readFileSync("src/contracts/experience.schema.json", "utf8"));
 const projectConventionsSchema = JSON.parse(fs.readFileSync("src/contracts/project-conventions.schema.json", "utf8"));
+const projectConventionsExample = JSON.parse(fs.readFileSync("../../examples/project/noctilux.conventions.json", "utf8"));
+assert.equal(projectConventionsSchema.$id, "urn:noctilux:project-conventions:1.0.0");
+assert.equal(validateProjectConventions(projectConventionsExample, projectConventionsSchema).valid, true);
 const source = fs.readFileSync("../../examples/experience/product-management.json", "utf8");
 const artifact = readExperienceArtifact(source);
 const flow = artifact.flows[0];
