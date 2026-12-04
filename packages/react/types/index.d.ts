@@ -78,10 +78,9 @@ export declare const cx: (...classes: (string | false | null | undefined)[]) => 
 export type ExperienceActionEvent = {
   actionId: string;
   transition: {
-    status: "matched" | "unhandled" | "invalid_state" | "ambiguous";
-    transition_id?: string;
-    next_state_id?: string;
-    current_state_id?: string;
+    status: "matched";
+    transition_id: string;
+    next_state_id: string;
   };
   item?: Record<string, unknown>;
 };
