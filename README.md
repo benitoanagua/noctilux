@@ -6,7 +6,7 @@ Noctilux is a specific implementation of a deliberate philosophy of user experie
 
 Noctilux makes a deliberate set of choices about how experiences are structured, how people interact with them, and how the interface looks and behaves. Its purpose is to make those choices coherent, reusable and exceptionally well implemented—not to support every possible approach.
 
-The **Experience Artifact** is the portable representation of an experience within the Noctilux philosophy. People and AI agents can create, inspect, validate and evolve the same artifact. Technology-specific adapters materialize it using the idioms and capabilities of their host platforms without changing Noctilux's UX or visual identity.
+The **Experience Artifact** is the portable representation of an experience within the Noctilux philosophy. People and AI agents can create, inspect, validate and evolve the same artifact. Target adapters materialize it only within their declared capabilities, using host-platform idioms without changing Noctilux's UX or visual identity.
 
 A different UX philosophy or visual identity belongs in a different project, not in another Noctilux theme, mode or configuration.
 
@@ -32,8 +32,8 @@ People · AI agents · Editors · Applications
    Experience Artifact · Identity contract
        Validation · Composition rules
                  ↓
-       Technology-specific adapters
-       React · Rails · Django · Phoenix · Laravel
+       Target materializers and helpers
+       React renderer · Rails · Django · Phoenix · Laravel
 
      Token outputs: CSS · JSON · Tailwind · Compose
 ```
@@ -52,6 +52,8 @@ The canonical interchange contract is JSON with JSON Schema Draft 2020-12. Exper
 - [Project conventions example](examples/project/noctilux.conventions.json)
 - [CLI guide](docs/CLI.md)
 - [MCP adapter](packages/mcp/README.md)
+- [Translation and target support](docs/TRANSLATION.md)
+- [React adapter](packages/react/README.md)
 - [Reference artifact](examples/experience/product-management.json)
 
 ## Principles
@@ -60,11 +62,11 @@ Noctilux follows its engineering principles and one additional product-level con
 
 ## Current implementation
 
-The repository contains a framework-agnostic visual and behavioral core, UI Recipes, executable composition rules, and integrations for React, Phoenix, Django, Rails and Laravel. The Experience Artifact v0.2.0 has a structural schema, reference artifact, reusable Core Experience API, state-machine transition resolver and cross-reference validation. Design tokens are generated for CSS, JSON, Tailwind and Jetpack Compose; the Compose target is compiled in CI.
+The repository contains a framework-agnostic visual and behavioral core, UI Recipes, executable composition rules, framework integrations for React, Phoenix, Django, Rails and Laravel, and a React Experience Artifact renderer. The Experience Artifact v0.2.0 has a structural schema, reference artifact, reusable Core Experience API, state-machine transition resolver and cross-reference validation. Design tokens are generated for CSS, JSON, Tailwind and Jetpack Compose; the Compose target is compiled in CI.
 
 The canonical Noctilux visual identity is defined once in `packages/core/src/css/tokens.css`. The Red-Mini visual line is the reference; alternate theme stylesheets and runtime theme switching are not part of the product.
 
-The CLI provides project scaffolding, artifact validation, deterministic normalization and visual convention resolution. The MCP adapter exposes those Core operations as read-only MCP tools over stdio. Design/code translators remain future capabilities; they are not represented as implemented.
+The CLI provides project scaffolding, artifact validation, deterministic normalization and visual convention resolution. The MCP adapter exposes those Core operations as read-only MCP tools over stdio. The React adapter materializes Experience Artifact states and transitions; the other framework packages remain integration helpers rather than full artifact renderers. Design-to-artifact translation and code generation for additional targets remain future capabilities.
 
 ## Development
 
