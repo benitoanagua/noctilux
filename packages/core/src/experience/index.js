@@ -343,6 +343,17 @@ function applyVisualLayer(result, sources, visual, source) {
       throw new TypeError(`Unsupported visual convention: ${key}.`);
     }
     const value = visual[key];
+    if (key === "density" && !["comfortable", "compact", "spacious"].includes(value)) {
+      throw new TypeError(`${source} density must be comfortable, compact or spacious.`);
+    }
+    if (key === "emphasis" && !["primary", "secondary", "subtle"].includes(value)) {
+      throw new TypeError(`${source} emphasis must be primary, secondary or subtle.`);
+    }
+    if (key === "token_refs" && (!Array.isArray(value)
+      || value.some((item) => typeof item !== "string" || item.length === 0)
+      || new Set(value).size !== value.length)) {
+      throw new TypeError(`${source} token_refs must be an array of unique non-empty strings.`);
+    }
     result[key] = Array.isArray(value) ? [...value] : value;
     sources[key] = source;
   }
