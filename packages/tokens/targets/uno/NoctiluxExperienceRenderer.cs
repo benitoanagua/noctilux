@@ -56,7 +56,7 @@ public static class NoctiluxExperienceRenderer
                 onDiagnostic?.Invoke(new("SURFACE_INTERACTION_UNSUPPORTED", surfaceId, "Dialog and overlay roles require host-managed focus and route behavior."));
             var surfaceName = String(surface.Value, "name");
             if (!string.IsNullOrWhiteSpace(surfaceName))
-                content.Children.Add(new TextBlock { Text = surfaceName, FontSize = 20 });
+                content.Children.Add(new TextBlock { Text = surfaceName, FontSize = 20, Foreground = TokenBrush("text", Microsoft.UI.Colors.Black) });
             var kind = String(presentationState.Value, "kind");
             var description = String(presentationState.Value, "description");
             if (kind != "ready" && !string.IsNullOrWhiteSpace(description))
@@ -83,7 +83,7 @@ public static class NoctiluxExperienceRenderer
                 Padding = new Thickness(16),
                 CornerRadius = new CornerRadius(12),
                 BorderThickness = new Thickness(1),
-                BorderBrush = new SolidColorBrush(Microsoft.UI.Colors.LightGray),
+                BorderBrush = TokenBrush("borderSubtle", Microsoft.UI.Colors.LightGray),
                 Child = content
             });
         }
@@ -112,7 +112,7 @@ public static class NoctiluxExperienceRenderer
         switch (kind)
         {
             case "text":
-                return new TextBlock { Text = itemValue ?? label, TextWrapping = TextWrapping.Wrap };
+                return new TextBlock { Text = itemValue ?? label, TextWrapping = TextWrapping.Wrap, Foreground = TokenBrush("text", Microsoft.UI.Colors.Black) };
             case "group":
                 var group = new StackPanel { Spacing = 6 };
                 foreach (var child in Array(element, "children"))
@@ -125,7 +125,10 @@ public static class NoctiluxExperienceRenderer
                     Header = label,
                     Text = itemValue ?? fieldValues.GetValueOrDefault(id, ""),
                     PlaceholderText = field is { } fieldJson ? String(fieldJson, "placeholder") : "",
-                    IsReadOnly = onFieldChange is null
+                    IsReadOnly = onFieldChange is null,
+                    Foreground = TokenBrush("inputText", Microsoft.UI.Colors.Black),
+                    Background = TokenBrush("inputBg", Microsoft.UI.Colors.White),
+                    BorderBrush = TokenBrush("inputBorder", Microsoft.UI.Colors.LightGray)
                 };
                 if (onFieldChange is not null)
                     input.TextChanged += (_, _) => onFieldChange(new ExperienceFieldChangeEvent(id, input.Text, item));
@@ -137,7 +140,7 @@ public static class NoctiluxExperienceRenderer
                     onDiagnostic?.Invoke(new("ACTION_TRANSITION_UNRESOLVED", id, "Action must resolve to exactly one declared transition."));
                     return new Border();
                 }
-                var button = new Button { Content = label, IsEnabled = onAction is not null };
+                var button = new Button { Content = label, IsEnabled = onAction is not null, Background = TokenBrush("buttonPrimaryBg", Microsoft.UI.Colors.Black), Foreground = TokenBrush("buttonPrimaryText", Microsoft.UI.Colors.White) };
                 button.Click += (_, _) => onAction?.Invoke(resolved);
                 return button;
             case "collection":
@@ -177,6 +180,20 @@ public static class NoctiluxExperienceRenderer
             .Where(t => String(t, "from_state_id") == stateId && Property(t, "trigger") is { } trigger && String(trigger, "type") == "action")
             .Select(t => Property(t, "trigger") is { } trigger ? String(trigger, "action_id") : "")
             .Where(value => value.Length > 0).ToHashSet(StringComparer.Ordinal);
+
+
+    private static SolidColorBrush TokenBrush(string name, Windows.UI.Color fallback)
+    {
+        if (NoctiluxTokens.color_semantic.TryGetValue(name, out var token) && token is string hex && hex.Length == 7 && hex[0] == '#')
+        {
+            try
+            {
+                return new SolidColorBrush(Windows.UI.Color.FromArgb(255, Convert.ToByte(hex.Substring(1, 2), 16), Convert.ToByte(hex.Substring(3, 2), 16), Convert.ToByte(hex.Substring(5, 2), 16)));
+            }
+            catch (FormatException) { }
+        }
+        return new SolidColorBrush(fallback);
+    }
 
     private static UIElement Error(string code) => new TextBlock { Text = code };
     private static IEnumerable<JsonElement> Array(JsonElement element, string name) =>
