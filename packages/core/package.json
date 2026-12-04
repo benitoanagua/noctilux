@@ -30,6 +30,7 @@
     "./composition-rules": "./dist/contracts/composition-rules.json",
     "./composition-rules.schema": "./dist/contracts/composition-rules.schema.json",
     "./experience.schema": "./dist/contracts/experience.schema.json",
+    "./project-conventions.schema": "./dist/contracts/project-conventions.schema.json",
     "./experience": "./dist/experience/index.js"
   },
   "scripts": {
