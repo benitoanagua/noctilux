@@ -20,7 +20,7 @@
     ".": {
       "import": "./dist/noctilux.esm.js",
       "require": "./dist/noctilux.cjs",
-      "default": "./dist/noctilux.cjs.js"
+      "default": "./dist/noctilux.cjs"
     },
     "./css": "./dist/noctilux.css",
     "./css/min": "./dist/noctilux.min.css",
