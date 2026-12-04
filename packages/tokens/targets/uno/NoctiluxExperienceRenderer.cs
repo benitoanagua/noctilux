@@ -55,6 +55,12 @@ public static class NoctiluxExperienceRenderer
             }
 
             var content = new StackPanel { Spacing = 12 };
+            var surfaceRole = String(surface.Value, "role");
+            if (surfaceRole is "dialog" or "overlay")
+                onDiagnostic?.Invoke(new("SURFACE_INTERACTION_UNSUPPORTED", surfaceId, "Dialog and overlay roles require host-managed focus and route behavior."));
+            var surfaceName = String(surface.Value, "name");
+            if (!string.IsNullOrWhiteSpace(surfaceName))
+                content.Children.Add(new TextBlock { Text = surfaceName, FontSize = 20, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold });
             var kind = String(presentationState.Value, "kind");
             var description = String(presentationState.Value, "description");
             if (kind != "ready" && !string.IsNullOrWhiteSpace(description))
@@ -62,6 +68,14 @@ public static class NoctiluxExperienceRenderer
 
             foreach (var region in Array(surface.Value, "regions"))
             {
+                var regionId = String(region, "id");
+                var layout = Property(region, "layout");
+                var layoutMode = layout is { } layoutJson ? String(layoutJson, "mode") : "stack";
+                var responsive = layout is { } responsiveJson ? String(responsiveJson, "responsive") : "";
+                if (layoutMode is "overlay" or "grid" or "split")
+                    onDiagnostic?.Invoke(new("LAYOUT_MODE_UNSUPPORTED", regionId, $"Layout mode '{layoutMode}' is not yet materialized by the Uno renderer."));
+                if (responsive == "collapse-secondary")
+                    onDiagnostic?.Invoke(new("RESPONSIVE_RULE_UNSUPPORTED", regionId, "collapse-secondary requires an explicit secondary-region contract."));
                 var regionPanel = new StackPanel { Spacing = 8 };
                 foreach (var element in Array(region, "elements"))
                     regionPanel.Children.Add(RenderElement(element, flow.Value, currentStateId, collections, fieldValues, mediaSources, onAction, onFieldChange, onDiagnostic));
@@ -167,7 +181,7 @@ public static class NoctiluxExperienceRenderer
                 }
                 return new Image
                 {
-                    Source = new BitmapImage(new Uri(source, UriKind.RelativeOrAbsolute)),
+                    Source = new BitmapImage { UriSource = new Uri(source, UriKind.RelativeOrAbsolute) },
                     Stretch = Stretch.Uniform
                 };
             case "separator":
