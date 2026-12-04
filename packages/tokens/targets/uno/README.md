@@ -16,10 +16,10 @@ var view = NoctiluxExperienceRenderer.Render(
 
 The materializer creates native StackPanel, Border, TextBlock, TextBox, Button and ScrollViewer controls. It resolves only declared action transitions and reports unsupported or missing semantics through diagnostics. The consuming application owns state lifecycle, data, authorization, action execution, validation and persistence.
 
-Build the library with .NET 10:
+Generate the shared token sources first from packages/core, then build the library with .NET 10:
 
 ```sh
-dotnet build packages/tokens/targets/uno/Noctilux.Uno.csproj --configuration Release
+cd packages/core && npm ci && npm run generate-tokens\ncd ../..\ndotnet build packages/tokens/targets/uno/Noctilux.Uno.csproj --configuration Release
 ```
 
 Reference the library from a Uno Platform WebAssembly application. Do not add Blazor or a separate Razor renderer.
