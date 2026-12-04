@@ -1,3 +1,5 @@
+> **Legacy compatibility package:** React is not a first-class Noctilux runtime target. This package remains available during migration for existing consumers; new renderer work targets Flutter Desktop, Jetpack Compose Android and Uno Platform WebAssembly.
+
 # @noctilux/react
 
 Adaptador React para componer con las clases, comportamientos y contratos de Noctilux. No agrega una identidad visual alternativa ni ejecuta operaciones de negocio.

@@ -43,7 +43,7 @@ const parseError = translateDesignToExperience("{invalid", { designSchema, exper
 assert.equal(parseError.valid, false);
 assert.equal(parseError.errors[0].code, "DESIGN_SOURCE_PARSE_ERROR");
 
-for (const target of ["react", "django", "laravel", "rails", "phoenix"]) {
+for (const target of ["flutter-desktop", "compose-android", "uno-wasm"]) {
   const result = generateExperienceScaffold({
     artifact: translated.artifact,
     target,
@@ -56,10 +56,14 @@ for (const target of ["react", "django", "laravel", "rails", "phoenix"]) {
   assert.ok(result.files.some((file) => file.path === "noctilux.codegen.json"));
   assert.ok(result.files.some((file) => file.content.includes("state lifecycle")));
   assert.ok(result.diagnostics.some((item) => item.code === "HOST_BEHAVIOR_REQUIRED"));
+  if (target === "flutter-desktop") assert.ok(result.files.some((file) => file.content.includes("NoctiluxExperience")));
+  if (target === "compose-android") assert.ok(result.files.some((file) => file.content.includes("NoctiluxExperience")));
+  if (target === "uno-wasm") assert.ok(result.files.some((file) => file.content.includes("NoctiluxExperienceRenderer")));
 }
 
+assert.equal(generateExperienceScaffold({ artifact: translated.artifact, target: "react" }).errors[0].code, "TARGET_UNSUPPORTED");
+assert.equal(generateExperienceScaffold({ artifact: translated.artifact, target: "blazor" }).errors[0].code, "TARGET_UNSUPPORTED");
 assert.equal(generateExperienceScaffold({ artifact: translated.artifact, target: "unknown" }).errors[0].code, "TARGET_UNSUPPORTED");
-assert.equal(generateExperienceScaffold({ artifact: translated.artifact, target: "react", flowId: "missing" }).errors[0].code, "FLOW_NOT_FOUND");
-assert.equal(generateExperienceScaffold({ artifact: translated.artifact, target: "react", flowId: "inspect-product", currentStateId: "missing" }).errors[0].code, "STATE_NOT_FOUND");
+assert.equal(generateExperienceScaffold({ artifact: translated.artifact, target: "flutter-desktop", flowId: "missing" }).errors[0].code, "FLOW_NOT_FOUND");
+assert.equal(generateExperienceScaffold({ artifact: translated.artifact, target: "flutter-desktop", flowId: "inspect-product", currentStateId: "missing" }).errors[0].code, "STATE_NOT_FOUND");
 
-console.log("✔ Design Source translation and React/Django/Laravel/Rails/Phoenix scaffold generation");

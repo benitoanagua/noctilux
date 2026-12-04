@@ -45,6 +45,19 @@ for (const [section, values] of Object.entries(preset.theme.extend)) {
   }
 }
 
+const flutter = fs.readFileSync("../tokens/targets/flutter/lib/noctilux_tokens.dart", "utf8");
+assert.ok(flutter.includes("Color(0x"), "Flutter colors use native Color values");
+assert.ok(flutter.includes("Duration(milliseconds:"), "Flutter durations use native Duration values");
+assert.ok(flutter.includes("BoxShadow("), "Flutter shadows use native BoxShadow values");
+assert.ok(flutter.includes("Cubic("), "Flutter easing tokens use native Cubic curves");
+assert.ok(flutter.includes("<String>["), "Flutter font families preserve ordered native string fallbacks");
+const uno = fs.readFileSync("../tokens/targets/uno/NoctiluxTokens.cs", "utf8");
+assert.ok(uno.includes("IReadOnlyDictionary<string, object>"), "Uno tokens expose typed dictionaries");
+assert.ok(uno.includes("TimeSpan.FromMilliseconds("), "Uno durations use native TimeSpan values");
+assert.ok(uno.includes("record struct ShadowToken"), "Uno shadows have a typed representation");
+assert.ok(uno.includes("new EasingToken("), "Uno easing tokens have a typed representation");
+assert.ok(uno.includes("new[] {"), "Uno font families preserve ordered string fallbacks");
+
 const kotlin = fs.readFileSync("../tokens/targets/compose/src/main/kotlin/noctilux/tokens/NoctiluxTokens.kt", "utf8");
 for (const level of ["Primitive", "Semantic", "Component"]) {
   assert.ok(kotlin.includes("object " + level + " {"), "Compose output has " + level + " namespace");

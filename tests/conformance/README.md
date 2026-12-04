@@ -1,19 +1,17 @@
-# Adapter conformance contract
+# Renderer conformance contract
 
-`tests/conformance/adapter-contract.json` is the shared, machine-readable contract consumed by the integration tests for all five adapters.
+The repository keeps one canonical Experience Artifact fixture at `tests/conformance/experience-renderer.json`. Native materializers consume the same artifact and collection data so they preserve portable intent without forcing identical widget trees.
 
 ## Coverage
 
-| Adapter | Shared contract exercised | Adapter-specific behavior |
-| --- | --- | --- |
-| React | Component class names and accessibility semantics | Interactive state, modal focus management, package exports |
-| Phoenix | Component class names and accessibility semantics | HEEx rendering and LiveView semantics |
-| Django | Base asset URLs, deferred runtime, opt-in recipe stylesheet | Django static URL resolution and settings |
-| Laravel | Base asset URLs, deferred runtime, opt-in recipe stylesheet | URL escaping and runtime omission |
-| Rails | Base asset URLs, deferred runtime, opt-in recipe stylesheet | Asset-pipeline helpers and path overrides |
+| Target | Shared contract exercised | Platform behavior |
+|---|---|---|
+| Flutter Desktop | Surface identity, collection records, declared actions, safe text, invalid artifacts and unresolved presentation diagnostics | Flutter widgets and semantics; Windows/macOS/Linux build |
+| Compose Android | Native text, groups, fields, collections, declared action callbacks and unique transition resolution | Jetpack Compose controls and Android compilation |
+| Uno Platform WASM | Native Uno control materialization and unique declared action transition resolution | Uno/WinUI controls compiled into a generated WebAssembly consumer |
 
-The fixture defines shared expectations; each adapter retains native APIs and its own implementation. Tests must not force an adapter to expose capabilities it does not provide.
+The fixture deliberately includes untrusted markup-like text. Renderers must treat it as text and never materialize it as executable markup. Each target may report unsupported platform-specific semantics through diagnostics; it must not silently invent behavior.
 
 ## Running
 
-Run the normal repository CI matrix. Each adapter's existing integration-test command loads the shared fixture directly, so changes to the contract are checked alongside the adapter behavior tests.
+Run the repository CI workflow. The Flutter job tests the renderer and builds a desktop host on Windows, macOS and Linux. The Compose job compiles the Android library and runs transition contract tests. The Uno job builds the native Uno library, creates a Uno Platform WebAssembly host and compiles that host against the renderer.

@@ -52,11 +52,11 @@ Technology independence does not mean design neutrality:
 - The artifact must not become a generic canvas for arbitrary CSS, framework props or unrelated design systems.
 - Adapters preserve the meaning and identity of the artifact when translating it to a host technology.
 
-## Technology-specific adapters
+## Native platform targets
 
-Rails, Django, Phoenix, Laravel and other supported targets may require different APIs, templates, components, helpers or asset conventions.
+Flutter Desktop, Jetpack Compose Android and Uno Platform WebAssembly require different APIs, components, platform primitives and asset conventions.
 
-Those differences are implementation details. Adapters must:
+Those differences are implementation details. Native materializers must:
 
 - Materialize the same Noctilux UX and UI.
 - Use host-framework idioms and capabilities.

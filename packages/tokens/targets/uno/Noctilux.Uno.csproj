@@ -1,0 +1,17 @@
+<Project Sdk="Uno.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-browserwasm</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <PackageId>Noctilux.Uno</PackageId>
+    <Description>Native Uno Platform materializer for Noctilux Experience Artifacts.</Description>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="NoctiluxExperienceRenderer.cs" />
+    <Compile Include="NoctiluxTokens.cs" Condition="Exists('NoctiluxTokens.cs')" />
+    <ProjectReference Include="Noctilux.Uno.Contracts.csproj" />
+  </ItemGroup>
+</Project>

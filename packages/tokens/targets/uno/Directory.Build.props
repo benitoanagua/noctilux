@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Noctilux.Uno.Contracts'">
+    <!-- The contracts project sits beside the Uno renderer project. Give it an
+         isolated intermediate directory so its restore cannot overwrite the
+         renderer's project.assets.json (or vice versa). -->
+    <BaseIntermediateOutputPath>obj/contracts/</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>obj/contracts/</MSBuildProjectExtensionsPath>
+  </PropertyGroup>
+</Project>

@@ -1,6 +1,6 @@
 # Versionado de Noctilux
 
-Noctilux mantiene **cuatro líneas de versión independientes**: el paquete Core, el contrato de reglas de composición, el Experience Artifact y las convenciones de proyecto. Cada una tiene su propio alcance y ciclo. Los adaptadores también versionan sus paquetes de forma independiente. No se migra automáticamente entre versiones; cada cambio incompatible del Experience Artifact requiere una migración deliberada y documentada.
+Noctilux mantiene **cuatro contratos/líneas de versión independientes**: el paquete Core, el contrato de reglas de composición, el Experience Artifact y las convenciones de proyecto. React y MCP, como paquetes publicados, mantienen sus propias versiones independientes. No se migra automáticamente entre versiones; cada cambio incompatible del Experience Artifact requiere una migración deliberada y documentada.
 
 ## 1. Paquete npm Core (`noctilux`)
 
@@ -33,12 +33,10 @@ Noctilux mantiene **cuatro líneas de versión independientes**: el paquete Core
 
 ## Paquetes adaptadores
 
-Los adaptadores tienen versiones independientes del Core y de los contratos:
+Las integraciones publicadas tienen versiones independientes del Core y de los contratos:
 
 - React: `packages/react/package.json`, versión `0.1.0`.
 - MCP: `packages/mcp/package.json`, versión `0.1.0`.
-- Rails: `packages/rails/noctilux-rails.gemspec`, versión `0.1.0`.
-- Django, Phoenix y Laravel mantienen sus propios metadatos de paquete.
 
 ## Cómo se publica cada uno
 
@@ -54,4 +52,3 @@ Cada contrato se publica desde su propio archivo fuente; `npm run build` copia l
 | Contrato de reglas | `src/contracts/composition-rules.json` | `1.0.0` |
 | Experience Artifact schema | `src/contracts/experience.schema.json` | `0.2.0` |
 | Project conventions schema | `src/contracts/project-conventions.schema.json` | `1.0.0` |
-| Rails gem | `packages/rails/noctilux-rails.gemspec` | `0.1.0` |

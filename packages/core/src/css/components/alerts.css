@@ -46,7 +46,7 @@
     display: none;
 }
 
-/* ── Semantic Transitions (LiveView) ─────────────────────────── */
+/* ── Semantic transitions ───────────────────────────────────── */
 
 .nx-toast-entrance {
     transition: all var(--nx-motion-duration-slow) var(--nx-motion-ease-elastic);

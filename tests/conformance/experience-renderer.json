@@ -1,0 +1,117 @@
+{
+  "artifact": {
+    "schema_version": "0.2.0",
+    "id": "renderer-conformance",
+    "name": "Renderer conformance",
+    "surfaces": [
+      {
+        "id": "catalog-surface",
+        "name": "Catalog",
+        "role": "page",
+        "regions": [
+          {
+            "id": "main-region",
+            "role": "main",
+            "elements": [
+              {
+                "id": "heading",
+                "kind": "text",
+                "label": "Catalog"
+              },
+              {
+                "id": "items",
+                "kind": "collection",
+                "label": "Products",
+                "item_template": [
+                  {
+                    "id": "item-name",
+                    "kind": "text",
+                    "label": "Product name"
+                  },
+                  {
+                    "id": "view-item",
+                    "kind": "action",
+                    "label": "View item",
+                    "action": {
+                      "intent": "Inspect item",
+                      "outcome": "navigate"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "ready",
+            "kind": "ready"
+          }
+        ],
+        "visual": {
+          "density": "compact"
+        }
+      }
+    ],
+    "flows": [
+      {
+        "id": "catalog-flow",
+        "name": "Catalog flow",
+        "goal": "Inspect a product",
+        "initial_state_id": "browsing",
+        "states": [
+          {
+            "id": "browsing",
+            "presentation": [
+              {
+                "surface_id": "catalog-surface",
+                "presentation_state_id": "ready"
+              }
+            ]
+          },
+          {
+            "id": "viewing",
+            "presentation": [
+              {
+                "surface_id": "catalog-surface",
+                "presentation_state_id": "ready"
+              }
+            ]
+          }
+        ],
+        "signals": [],
+        "transitions": [
+          {
+            "id": "open-item",
+            "from_state_id": "browsing",
+            "trigger": {
+              "type": "action",
+              "action_id": "view-item"
+            },
+            "to_state_id": "viewing"
+          }
+        ]
+      }
+    ],
+    "intent": {
+      "goal": "Inspect a product in the catalog."
+    }
+  },
+  "collections": {
+    "items": [
+      {
+        "item-name": "Desk lamp <script>alert(1)</script>"
+      }
+    ]
+  },
+  "expectations": {
+    "visible_text": [
+      "Catalog",
+      "Desk lamp <script>alert(1)</script>",
+      "View item"
+    ],
+    "action_id": "view-item",
+    "next_state_id": "viewing",
+    "unsafe_html_fragment": "<script>alert(1)</script>"
+  }
+}

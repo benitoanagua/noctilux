@@ -25,7 +25,7 @@ Usage:
   noctilux normalize <experience.json> [--output <file>]
   noctilux resolve-visual <experience.json> [--project-conventions <file>]
   noctilux translate-design <design-source.json> [--output <experience.json>] [--force]
-  noctilux generate <experience.json> --target <react|django|laravel|rails|phoenix> --output <directory> [--flow <id>] [--state <id>] [--force]
+  noctilux generate <experience.json> --target <flutter-desktop|compose-android|uno-wasm> --output <directory> [--flow <id>] [--state <id>] [--force]
   noctilux --help
 
 Commands:

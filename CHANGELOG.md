@@ -4,32 +4,36 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/), y este proyecto adhiere a [Versionado Semántico](https://semver.org/es/spec/v2.0.0.html) para el paquete core.
 
-Noctilux mantiene cuatro contratos versionados independientes (paquete Core, reglas de composición, Experience Artifact y convenciones de proyecto), además de versiones propias por adaptador. Véase `docs/VERSIONING.md`.
+Noctilux mantiene cuatro contratos versionados independientes (paquete Core, reglas de composición, Experience Artifact y convenciones de proyecto); React y MCP versionan sus paquetes publicados de forma independiente. Véase `docs/VERSIONING.md`.
 
 ## [Unreleased]
 
 ### Añadido
-- React Experience Artifact renderer para v0.2.0: materializa superficies por estado, colecciones/datos externos, campos, acciones con transiciones declaradas, medios y diagnósticos de capacidades no soportadas.
-- Primitivas CSS para layout y estructura de Experience Artifact en React.
-- Adaptador MCP `@noctilux/mcp` con servidor stdio y herramientas para validar, normalizar y resolver convenciones usando directamente el Core Experience API.
-- CLI `noctilux` con `init`, `validate`, `normalize` y `resolve-visual`; incluye scaffold de Experience Artifact y convenciones de proyecto, protección contra sobrescritura y pruebas de instalación externa.
-- Contrato versionado de convenciones de proyecto v1.0.0 y resolución visual determinista con precedencia Noctilux → proyecto → superficie, incluyendo procedencia de valores.
-- Suite común de conformidad para validar el contrato compartido por los adaptadores.
-- Target de tokens Jetpack Compose con tipos nativos y compilación Android verificada en CI.
+- Renderer nativo Flutter/Dart limitado a desktop (Windows, macOS y Linux).
+- Renderer nativo Kotlin + Jetpack Compose limitado a Android.
+- Renderer nativo Uno Platform/WinUI para aplicaciones WebAssembly.
+- Generación nativa de tokens Flutter/Dart, Kotlin/Compose y .NET/Uno.
+- Scaffolds CLI para `flutter-desktop`, `compose-android` y `uno-wasm`.
+- CI para Flutter desktop en tres sistemas operativos, compilación Compose Android y un consumidor Uno WebAssembly.
+- Suite de conformidad compartida para acciones y transiciones del Experience Artifact.
+- Adaptador MCP `@noctilux/mcp` con servidor stdio y herramientas para validar, normalizar y resolver convenciones usando el Core Experience API.
+- CLI `noctilux` con `init`, `validate`, `normalize`, `resolve-visual`, traducción de Design Source y generación de integraciones.
+- Contrato versionado de convenciones de proyecto v1.0.0 y resolución visual determinista con precedencia Noctilux → proyecto → superficie.
 - Prueba de instalación desde un proyecto npm externo que valida CommonJS, ESM, CSS, tokens JSON y el preset de Tailwind.
 
-### Corregido
-- La entrada CommonJS del paquete ahora se genera como `dist/noctilux.cjs`, extensión compatible con `"type": "module"`; se actualizaron `main` y los exports `require`/ `default`.
-- Se corrigió la documentación del nombre real del artefacto CommonJS para evitar referencias obsoletas a `noctilux.cjs.js`.
+### Eliminado
+- Renderer Blazor y sus pruebas; Uno Platform es el único target .NET/WASM.
+- Scaffolds de React, Blazor y frameworks server-side como targets de primera clase.
+- Adaptadores HTML/CSS redundantes de Django, Laravel, Phoenix LiveView y Rails, incluidos sus paquetes, pruebas y workflows dedicados.
 
-### Higiene (FASE 1)
-- Añadir `LICENSE` (MIT, titular "Noctilux contributors", año 2026) en la raíz y en `packages/rails/` (el gemspec lo referencia en `spec.files`).
-- Añadir `LICENSE` a `files` de `packages/core/package.json`.
-- Dejar de versionar `dist/`: añadido `packages/core/dist/` y `.tmp/` a `.gitignore` y `git rm -r --cached packages/core/dist`.
-- CI: `npm install` → `npm ci`; generado `package-lock.json`; añadido job que verifica que los `exports` de `package.json` existen tras el build.
-- Corregir `exports["."]`: `import` → `dist/noctilux.esm.js`, `require`/`default` → `dist/noctilux.cjs`. Anteriormente `default` apuntaba al IIFE, inútil con `require`.
-- Unificar versionado: añadir `docs/VERSIONING.md` (qué versiona cada esquema: paquete 0.1.0, reglas 1.0.0, artefacto 0.2.0) y este `CHANGELOG.md`.
+### En migración
+- React y las salidas CSS/HTML/Tailwind permanecen temporalmente como compatibilidad heredada. No son targets runtime de primera clase; su retirada requiere inventario de exports y consumidores.
+
+### Corregido
+- La entrada CommonJS se genera como `dist/noctilux.cjs`, compatible con `"type": "module"`; se actualizaron `main` y los exports `require`/`default`.
+- La documentación de generación, integración, versionado y conformidad refleja los targets aprobados.
+- Los artefactos generados, cachés, dependencias y salidas temporales de herramientas quedan fuera del control de versiones mediante `.gitignore`.
 
 ## [0.1.0] — Línea base
 
-Versión inicial pública del paquete core, del contrato de composición (1.0.0) y del Experience Artifact (0.2.0). Incluye tokens CSS, comportamientos vanilla (`data-nx-*`), adapters React/Phoenix/Django/Rails/Laravel, recipes de UI y artefacto de ejemplo `product-management`.
+Versión inicial pública del paquete Core, del contrato de composición (1.0.0) y del Experience Artifact (0.2.0). Incluye tokens CSS, comportamientos vanilla (`data-nx-*`), UI Recipes y el artefacto de ejemplo `product-management`.
