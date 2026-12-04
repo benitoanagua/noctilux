@@ -73,6 +73,25 @@ The helper emits the shared stylesheet and deferred IIFE runtime. UI Recipes are
 </head>
 ```
 
+## Render an Experience Artifact
+
+Render one flow state from a parsed artifact or JSON string:
+
+```erb
+<%= noctilux_experience(
+  @experience,
+  flow_id: "inspect-product",
+  current_state_id: @current_state_id,
+  project_conventions: @project_conventions,
+  collections: { "product-results" => @products },
+  field_values: { "product-search" => params[:q] }
+) %>
+```
+
+The helper delegates to `Noctilux::Rails::ExperienceRenderer.render`, which returns `valid`, `html`, `errors` and `diagnostics`. Only surfaces presented by the selected state and actions with declared outgoing transitions are rendered. Collection-item actions include their host record in escaped `data-nx-item` JSON. Missing media, invalid rows and unsupported overlay semantics are diagnostics.
+
+Rails applications own action execution, state lifecycle, data loading, validation, authorization and persistence. The renderer does not execute actions or invent fallback transitions.
+
 ## Configuration
 
 Override asset paths or omit the runtime per layout:

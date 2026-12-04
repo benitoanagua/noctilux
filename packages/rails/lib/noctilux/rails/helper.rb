@@ -14,6 +14,26 @@ module Noctilux
         safe_join(tags, "\n")
       end
 
+      # Render one Experience Artifact state. The host app owns all behavior.
+      def noctilux_experience(artifact, flow_id:, current_state_id:,
+                              project_conventions: nil, collections: {},
+                              field_values: {}, media_sources: {})
+        result = ExperienceRenderer.render(
+          artifact, flow_id, current_state_id,
+          project_conventions: project_conventions,
+          collections: collections,
+          field_values: field_values,
+          media_sources: media_sources
+        )
+        markup = if result[:valid]
+                   result[:html]
+                 else
+                   message = result[:errors].map { |error| error[:message] }.join("; ")
+                   %(<div class="nx-experience-error" role="alert">#{ERB::Util.html_escape(message)}</div>)
+                 end
+        markup.html_safe
+      end
+
       # Load the optional UI Recipes stylesheet on pages that use a recipe.
       def noctilux_recipe_assets(path: "noctilux/patterns/ui-recipes")
         stylesheet_link_tag(path)
