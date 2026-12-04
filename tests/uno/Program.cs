@@ -15,5 +15,5 @@ var expectations = root.GetProperty("expectations");
 var actionId = expectations.GetProperty("action_id").GetString()!;
 Check(ExperienceTransitionResolver.TryResolveAction(flow, "browsing", actionId, out var action), "Declared action must resolve.");
 Check(action!.NextStateId == expectations.GetProperty("next_state_id").GetString(), "Resolved next state must match the shared fixture.");
-Check(!NoctiluxExperienceRenderer.TryResolveAction(flow, "missing-state", actionId, out _), "An action must not resolve from an undeclared state.");
+Check(!ExperienceTransitionResolver.TryResolveAction(flow, "missing-state", actionId, out _), "An action must not resolve from an undeclared state.");
 Console.WriteLine("Uno native Experience action conformance passed.");
