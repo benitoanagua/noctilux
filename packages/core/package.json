@@ -13,13 +13,13 @@
     "src"
   ],
   "style": "dist/noctilux.css",
-  "main": "dist/noctilux.esm.js",
+  "main": "dist/noctilux.cjs",
   "module": "dist/noctilux.esm.js",
   "unpkg": "dist/noctilux.iife.js",
   "exports": {
     ".": {
       "import": "./dist/noctilux.esm.js",
-      "require": "./dist/noctilux.cjs.js",
+      "require": "./dist/noctilux.cjs",
       "default": "./dist/noctilux.cjs.js"
     },
     "./css": "./dist/noctilux.css",
@@ -47,5 +47,6 @@
     "jsdom": "^31.0.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
-  }
+  },
+  "types": "dist/noctilux.d.ts"
 }
