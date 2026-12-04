@@ -26,6 +26,8 @@ This is a product constraint, not a limitation to be bypassed with configuration
 ```text
 People · AI agents · Editors · Applications
                  ↓
+            CLI / Scaffold
+                 ↓
            Noctilux Core
    Experience Artifact · Identity contract
        Validation · Composition rules
