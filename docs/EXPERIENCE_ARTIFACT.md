@@ -96,4 +96,4 @@ Pixel-perfect coordinates, arbitrary CSS, framework props, routes, data fetching
 
 ## Target materialization status
 
-React, Flutter and Blazor WebAssembly provide runtime materializers for Experience Artifact v0.2.0. They render the surfaces declared by the selected flow state, delegate application data and events to the host, and report unsupported target semantics. Jetpack Compose currently provides native tokens only. See [Translation and target support](TRANSLATION.md), the [React adapter guide](../packages/react/README.md), and the Flutter/Blazor target guides.
+Flutter Desktop, Jetpack Compose Android and Uno Platform WebAssembly provide native runtime materializers for Experience Artifact v0.2.0. They render surfaces declared by the selected flow state, delegate application data and events to the host, and report unsupported target semantics. See [Translation and target support](TRANSLATION.md) and the target-specific integration guides.
