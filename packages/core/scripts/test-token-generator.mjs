@@ -4,7 +4,7 @@ import fs from "node:fs";
 const doc = JSON.parse(fs.readFileSync("../tokens/tokens.json", "utf8"));
 const tokens = doc.$designTokens.tokens;
 const css = fs.readFileSync("src/css/tokens.css", "utf8");
-const cssDeclarations = css.split("@media")[0].match(/^\\s*(--nx-[a-z0-9-]+):/gm) ?? [];
+const cssDeclarations = css.split("@media")[0].match(/^\s*(--nx-[a-z0-9-]+):/gm) ?? [];
 const cssNames = cssDeclarations.map((line) => line.trim().split(":")[0]);
 assert.equal(new Set(cssNames).size, cssNames.length, "CSS token variables must be unique");
 
@@ -34,8 +34,8 @@ for (const [group, levels] of Object.entries(tokens)) {
 const flat = JSON.parse(fs.readFileSync("dist/tokens.json", "utf8"));
 assert.equal(Object.keys(flat).length, total, "JSON output preserves every DTCG token");
 assert.equal(new Set(Object.keys(flat)).size, total, "JSON token names are unique");
-
-const kotlin = fs.readFileSync("../tokens/targets/compose/NoctiluxTokens.kt", "utf8");
+for (const match of kotlin.matchAll(/object (Primitive|Semantic|Component) \{([\s\S]*?)\n    \}/g)) {
+  const names = [...match[2].matchAll(/^\s*val ([A-Za-z_][A-Za-z0-9_]*)/gm)].map((item) => item[1]);
 for (const level of ["Primitive", "Semantic", "Component"]) {
   assert.ok(kotlin.includes(`object ${level} {`), `Compose output has ${level} namespace`);
 }
