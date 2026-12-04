@@ -73,3 +73,56 @@ export declare function Modal(props: ModalProps): React.ReactElement;
 
 export declare function useNoctilux(deps?: React.DependencyList): void;
 export declare const cx: (...classes: (string | false | null | undefined)[]) => string;
+
+
+export type ExperienceActionEvent = {
+  actionId: string;
+  transition: {
+    status: "matched" | "unhandled" | "invalid_state" | "ambiguous";
+    transition_id?: string;
+    next_state_id?: string;
+    current_state_id?: string;
+  };
+  item?: Record<string, unknown>;
+};
+
+export type ExperienceRenderDiagnostic = {
+  code: string;
+  element_id: string;
+  message: string;
+};
+
+export type TranslateExperienceOptions = {
+  artifact: unknown;
+  flowId: string;
+  currentStateId: string;
+  projectConventions?: unknown;
+  collections?: Record<string, Record<string, unknown>[]>;
+  fieldValues?: Record<string, string>;
+  mediaSources?: Record<string, string>;
+  onAction?: (event: ExperienceActionEvent) => void;
+  onFieldChange?: (fieldId: string, value: string, item?: Record<string, unknown>) => void;
+  className?: string;
+};
+
+export type ExperienceTranslationResult =
+  | {
+      valid: true;
+      errors: [];
+      diagnostics: ExperienceRenderDiagnostic[];
+      element: React.ReactElement;
+    }
+  | {
+      valid: false;
+      errors: Array<{ code: string; path?: string; message: string }>;
+      diagnostics: ExperienceRenderDiagnostic[];
+      element: null;
+    };
+
+export declare function translateExperienceToReact(
+  options: TranslateExperienceOptions
+): ExperienceTranslationResult;
+
+export declare function ExperienceRenderer(
+  options: TranslateExperienceOptions
+): React.ReactElement;
