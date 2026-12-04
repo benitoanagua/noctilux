@@ -44,7 +44,10 @@ defmodule Noctilux.ExperienceTest do
   end
 
   test "missing media and invalid collection rows are diagnosed" do
-    artifact = put_in(@artifact, ["surfaces", Access.at(0), "regions", Access.at(1), "elements"], @artifact["surfaces"] |> Enum.at(0) |> Map.get("regions") |> Enum.at(1) |> Map.get("elements") |> Kernel.++([%{"id" => "product-preview", "kind" => "media", "media" => %{"purpose" => "preview", "alternative_text" => "Product preview"}}]))
+    surface = Enum.at(@artifact["surfaces"], 0)
+    region = Enum.at(surface["regions"], 1)
+    elements = region["elements"] ++ [%{"id" => "product-preview", "kind" => "media", "media" => %{"purpose" => "preview", "alternative_text" => "Product preview"}}]
+    artifact = put_in(@artifact, ["surfaces", Access.at(0), "regions", Access.at(1), "elements"], elements)
     result = Experience.render(artifact, "inspect-product", "browsing", collections: %{"product-results" => [nil]})
     assert result.valid, inspect(result.errors)
     codes = Enum.map(result.diagnostics, & &1.code)
