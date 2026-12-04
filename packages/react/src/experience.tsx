@@ -134,7 +134,15 @@ function renderElement(element: JsonRecord, context: RenderContext, item?: JsonR
         "data-nx-collection": id,
         "aria-label": authoredLabel || undefined
       }, ...values.map((record, index) => {
-        const row = record && typeof record === "object" && !Array.isArray(record) ? record : {};
+        if (!record || typeof record !== "object" || Array.isArray(record)) {
+          context.diagnostics.push({
+            code: "COLLECTION_ITEM_INVALID",
+            element_id: id,
+            message: `Collection item at index ${index} must be an object.`
+          });
+          return null;
+        }
+        const row = record as JsonRecord;
         const rowKey = asText(row.id, String(index));
         return React.createElement("li", {
           key: rowKey,
@@ -147,7 +155,7 @@ function renderElement(element: JsonRecord, context: RenderContext, item?: JsonR
 
     case "media": {
       const media = (element.media ?? {}) as JsonRecord;
-      const source = asText(itemValue, context.mediaSources[id] ?? "");
+      const source = typeof itemValue === "string" ? itemValue : context.mediaSources[id] ?? "";
       const alternativeText = asText(media.alternative_text, authoredLabel);
       if (!source) {
         context.diagnostics.push({
@@ -275,6 +283,14 @@ function renderSurface(
  */
 export function translateExperienceToReact(options: TranslateExperienceOptions) {
   const diagnostics: RenderContext["diagnostics"] = [];
+  if (!options || typeof options !== "object") {
+    return {
+      valid: false,
+      errors: [{ code: "RENDER_OPTIONS_REQUIRED", path: "", message: "Renderer options are required." }],
+      diagnostics,
+      element: null
+    };
+  }
   let artifact: JsonRecord;
   try {
     artifact = readExperienceArtifact(options?.artifact) as JsonRecord;
