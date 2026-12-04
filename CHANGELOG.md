@@ -9,6 +9,8 @@ Noctilux mantiene cuatro contratos versionados independientes (paquete Core, reg
 ## [Unreleased]
 
 ### Añadido
+- React Experience Artifact renderer para v0.2.0: materializa superficies por estado, colecciones/datos externos, campos, acciones con transiciones declaradas, medios y diagnósticos de capacidades no soportadas.
+- Primitivas CSS para layout y estructura de Experience Artifact en React.
 - Adaptador MCP `@noctilux/mcp` con servidor stdio y herramientas para validar, normalizar y resolver convenciones usando directamente el Core Experience API.
 - CLI `noctilux` con `init`, `validate`, `normalize` y `resolve-visual`; incluye scaffold de Experience Artifact y convenciones de proyecto, protección contra sobrescritura y pruebas de instalación externa.
 - Contrato versionado de convenciones de proyecto v1.0.0 y resolución visual determinista con precedencia Noctilux → proyecto → superficie, incluyendo procedencia de valores.
