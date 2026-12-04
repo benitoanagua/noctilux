@@ -54,7 +54,7 @@ Technology independence does not mean design neutrality:
 
 ## Native platform targets
 
-React, Jetpack Compose, Flutter and Blazor WebAssembly require different APIs, components, platform primitives and asset conventions.
+Flutter Desktop, Jetpack Compose Android and Uno Platform WebAssembly require different APIs, components, platform primitives and asset conventions.
 
 Those differences are implementation details. Native materializers must:
 
