@@ -83,7 +83,8 @@ def _validate_artifact(artifact: dict[str, Any]) -> list[dict[str, str]]:
             if kind not in {"group", "text", "field", "collection", "action", "media", "separator"}:
                 error("ELEMENT_KIND_INVALID", f"{item_path}/kind", "Unsupported element kind.")
             if kind == "action":
-                actions[element.get("id")] = surface_id
+                if isinstance(element.get("id"), str):
+                    actions[element["id"]] = surface_id
                 if not _object(element.get("action")) or not element.get("label"):
                     error("ACTION_INVALID", item_path, "Action elements require a label and action definition.")
             if kind == "field" and (not element.get("label") or not _object(element.get("field"))):
@@ -112,7 +113,8 @@ def _validate_artifact(artifact: dict[str, Any]) -> list[dict[str, str]]:
                     error("PRESENTATION_STATE_INVALID", f"{path}/states/{state_index}", "Presentation state must be an object.")
                     continue
                 register(state.get("id"), f"{path}/states/{state_index}/id")
-                state_ids.add(state.get("id"))
+                if isinstance(state.get("id"), str):
+                    state_ids.add(state["id"])
             regions = surface.get("regions")
             if not isinstance(regions, list) or not regions:
                 error("SURFACE_REGIONS_INVALID", f"{path}/regions", "Surface must declare at least one region.")
@@ -126,7 +128,8 @@ def _validate_artifact(artifact: dict[str, Any]) -> list[dict[str, str]]:
                 if region.get("role") not in _REGION_TAGS:
                     error("REGION_ROLE_INVALID", f"{region_path}/role", "Unsupported region role.")
                 visit(region.get("elements", []), surface.get("id", ""), f"{region_path}/elements")
-            surfaces[surface.get("id")] = {"states": state_ids, "surface": surface}
+            if isinstance(surface.get("id"), str):
+                surfaces[surface["id"]] = {"states": state_ids, "surface": surface}
 
     if isinstance(artifact.get("flows"), list):
         for flow_index, flow in enumerate(artifact["flows"]):
@@ -147,7 +150,8 @@ def _validate_artifact(artifact: dict[str, Any]) -> list[dict[str, str]]:
                     error("EXPERIENCE_STATE_INVALID", state_path, "Experience state must be an object.")
                     continue
                 register(state.get("id"), f"{state_path}/id")
-                state_ids.add(state.get("id"))
+                if isinstance(state.get("id"), str):
+                    state_ids.add(state["id"])
                 presented: set[str] = set()
                 for presentation_index, presentation in enumerate(state.get("presentation", [])):
                     p_path = f"{state_path}/presentation/{presentation_index}"
@@ -155,15 +159,16 @@ def _validate_artifact(artifact: dict[str, Any]) -> list[dict[str, str]]:
                         error("PRESENTATION_INVALID", p_path, "Presentation must be an object.")
                         continue
                     surface_id = presentation.get("surface_id")
-                    target = surfaces.get(surface_id)
+                    target = surfaces.get(surface_id) if isinstance(surface_id, str) else None
                     if not target:
                         error("UNKNOWN_PRESENTATION_SURFACE", f"{p_path}/surface_id", f"Unknown surface: {surface_id}.")
                     elif presentation.get("presentation_state_id") not in target["states"]:
                         error("UNKNOWN_PRESENTATION_STATE", f"{p_path}/presentation_state_id", "Presentation state does not belong to the referenced surface.")
-                    presented.add(surface_id)
+                    if isinstance(surface_id, str):
+                        presented.add(surface_id)
                 state_surfaces[state.get("id")] = presented
             initial = flow.get("initial_state_id")
-            if initial not in state_ids:
+            if not isinstance(initial, str) or initial not in state_ids:
                 error("UNKNOWN_INITIAL_EXPERIENCE_STATE", f"{path}/initial_state_id", "Initial state is not declared.")
             adjacency = {state_id: [] for state_id in state_ids}
             triggers: set[tuple[str, str, str]] = set()
@@ -175,11 +180,11 @@ def _validate_artifact(artifact: dict[str, Any]) -> list[dict[str, str]]:
                 register(transition.get("id"), f"{t_path}/id")
                 source, target = transition.get("from_state_id"), transition.get("to_state_id")
                 trigger = transition.get("trigger") or {}
-                if source not in state_ids:
+                if not isinstance(source, str) or source not in state_ids:
                     error("UNKNOWN_SOURCE_EXPERIENCE_STATE", f"{t_path}/from_state_id", "Transition source state is unknown.")
-                if target not in state_ids:
+                if not isinstance(target, str) or target not in state_ids:
                     error("UNKNOWN_TARGET_EXPERIENCE_STATE", f"{t_path}/to_state_id", "Transition target state is unknown.")
-                if source in state_ids and target in state_ids:
+                if isinstance(source, str) and source in state_ids and isinstance(target, str) and target in state_ids:
                     adjacency[source].append(target)
                 if not _object(trigger) or trigger.get("type") not in {"action", "signal"}:
                     error("TRIGGER_INVALID", f"{t_path}/trigger", "Trigger must be an action or signal.")
@@ -190,10 +195,10 @@ def _validate_artifact(artifact: dict[str, Any]) -> list[dict[str, str]]:
                     error("AMBIGUOUS_TRANSITION", f"{t_path}/trigger", "Only one transition may exist for a source state and trigger.")
                 triggers.add(key)
                 if trigger["type"] == "action":
-                    action_surface = actions.get(reference)
+                    action_surface = actions.get(reference) if isinstance(reference, str) else None
                     if action_surface is None:
                         error("UNKNOWN_ACTION", f"{t_path}/trigger/action_id", f"Unknown action: {reference}.")
-                    elif source in state_ids and action_surface not in state_surfaces.get(source, set()):
+                    elif isinstance(source, str) and source in state_ids and action_surface not in state_surfaces.get(source, set()):
                         error("ACTION_NOT_PRESENTED_IN_SOURCE_STATE", f"{t_path}/trigger/action_id", "Action is not presented in the source state.")
             if initial in state_ids:
                 reachable = {initial}
