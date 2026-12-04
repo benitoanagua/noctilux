@@ -369,6 +369,11 @@ export function resolveSurfaceVisual({ surface, projectConventions } = {}) {
   if (!surface || typeof surface !== "object" || Array.isArray(surface)) {
     throw new TypeError("A surface object is required to resolve visual conventions.");
   }
+  if (projectConventions !== undefined
+    && (!projectConventions || typeof projectConventions !== "object"
+      || Array.isArray(projectConventions) || projectConventions.schema_version !== "1.0.0")) {
+    throw new TypeError("Project conventions must be a validated v1.0.0 document.");
+  }
   const visual = { density: "comfortable" };
   const sources = { density: "noctilux" };
   applyVisualLayer(visual, sources, projectConventions?.visual, "project");
