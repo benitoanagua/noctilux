@@ -40,8 +40,10 @@ if (!fs.existsSync(reactNodeModules)) {
 }
 const reactEsmPath = process.cwd() + "/../react/dist/index.js";
 const reactCjsPath = process.cwd() + "/../react/dist/index.cjs";
+const reactTypesPath = process.cwd() + "/../react/dist/index.d.ts";
 assert.ok(fs.existsSync(reactEsmPath), "React package includes a compiled ESM entrypoint");
 assert.ok(fs.existsSync(reactCjsPath), "React package includes a compiled CommonJS entrypoint");
+assert.ok(fs.existsSync(reactTypesPath), "React package includes TypeScript declarations");
 const packagedEsm = await import(pathToFileURL(reactEsmPath).href);
 assert.equal(typeof packagedEsm.Modal, "function", "React ESM package exports Modal");
 const require = createRequire(import.meta.url);
