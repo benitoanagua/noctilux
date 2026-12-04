@@ -43,7 +43,7 @@ for (const { exportKey, target } of targets) {
     continue;
   }
 
-  const escaped = normalized.split("*").map((part) => part.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")).join(".*");
+  const escaped = normalized.split("*").map((part) => part.replaceAll(".", "\\\\.")).join(".*");
   const matcher = new RegExp(`^${escaped}$`);
   const matches = files.filter((file) => matcher.test(file));
   if (matches.length === 0) missing.push(`${exportKey} => ${target} (pattern matched no files)`);
