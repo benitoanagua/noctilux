@@ -206,7 +206,17 @@ function main() {
   }
 
   const input = positionalArgs(args)[0];
-  if (!input) throw new Error(`Command ${command} requires an Experience Artifact path.\n\n${usage}`);
+  if (!input) throw new Error(`Command ${command} requires an input file.\n\n${usage}`);
+
+  if (command === "translate-design") {
+    translateDesignCommand(input, args);
+    return;
+  }
+
+  if (command === "generate") {
+    generateCommand(input, args);
+    return;
+  }
 
   if (command === "validate") {
     const artifact = validateArtifactFile(input);
