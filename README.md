@@ -55,6 +55,8 @@ The canonical interchange contract is JSON with JSON Schema Draft 2020-12. Exper
 - [Translation and target support](docs/TRANSLATION.md)
 - [React adapter](packages/react/README.md)
 - [Reference artifact](examples/experience/product-management.json)
+- [Design Source v1.0.0](docs/DESIGN_TO_ARTIFACT.md)
+- [Integration code generation](docs/CODE_GENERATION.md)
 
 ## Principles
 
@@ -66,7 +68,7 @@ The repository contains a framework-agnostic visual and behavioral core, UI Reci
 
 The canonical Noctilux visual identity is defined once in `packages/core/src/css/tokens.css`. The Red-Mini visual line is the reference; alternate theme stylesheets and runtime theme switching are not part of the product.
 
-The CLI provides project scaffolding, artifact validation, deterministic normalization and visual convention resolution. The MCP adapter exposes those Core operations as read-only MCP tools over stdio. The React adapter materializes Experience Artifact states and transitions; the other framework packages remain integration helpers rather than full artifact renderers. Design-to-artifact translation and code generation for additional targets remain future capabilities.
+The CLI provides project scaffolding, artifact validation, deterministic normalization, visual convention resolution, normalized Design Source translation and framework integration scaffold generation. The Core translator converts a tool-agnostic Design Source v1.0.0 document into the canonical Experience Artifact v0.2.0; proprietary design-tool file importers remain separate connectors. The code generator produces React, Django, Laravel, Rails and Phoenix integration scaffolds without inventing host business logic. React, Django, Laravel, Rails and Phoenix now have state-aware Experience Artifact renderers; the MCP adapter exposes Core operations as read-only MCP tools over stdio.
 
 ## Development
 

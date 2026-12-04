@@ -69,4 +69,4 @@ A missing transition returns `{ status: "unhandled", current_state_id, trigger }
 
 The API does not read files, access networks, mutate inputs, fetch product data, execute actions or implement application business rules. File and transport access belong to the calling interface.
 
-The Core Experience API validates the supported project-conventions contract and resolves its visual precedence. Design-tool ingestion, design-to-artifact translation and code generation for additional targets remain separate future capabilities; they must not introduce a second source of truth or silently alter Noctilux's UX and visual identity.
+The normalized Design Source v1.0.0 contract is translated by `noctilux/design` into the canonical Experience Artifact; see [Design Source translation](../../../docs/DESIGN_TO_ARTIFACT.md). The `noctilux/codegen` API emits framework integration scaffolds for React, Django, Laravel, Rails and Phoenix; see [Integration code generation](../../../docs/CODE_GENERATION.md). Neither capability creates a second source of truth, imports proprietary design files directly or invents application business behavior.
