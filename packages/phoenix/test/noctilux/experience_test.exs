@@ -38,7 +38,7 @@ defmodule Noctilux.ExperienceTest do
   end
 
   test "host-provided values are escaped" do
-    result = render("browsing", field_values: %{"product-search" => ~s(" onfocus="alert(1))})
+    result = render("browsing", field_values: %{"product-search" => ~s|" onfocus="alert(1)|})
     assert result.html =~ "&quot; onfocus=&quot;alert(1)"
     refute result.html =~ ~s(value="" onfocus=)
   end
