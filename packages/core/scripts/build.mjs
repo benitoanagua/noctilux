@@ -6,7 +6,7 @@ const dist = "dist";
 fs.mkdirSync(dist, { recursive: true });
 // Limpiar solo lo que build regenera; dist/tokens.json y dist/tailwind-preset.cjs
 // son generados por scripts/generate-tokens.mjs y no deben borrarse aquí.
-for (const d of ["contracts", "experience", "patterns"]) {
+for (const d of ["contracts", "experience", "design", "codegen", "patterns"]) {
   fs.rmSync(path.join(dist, d), { recursive: true, force: true });
 }
 for (const f of ["noctilux.css", "noctilux.min.css", "noctilux.esm.js", "noctilux.cjs", "noctilux.cjs.js", "noctilux.iife.js", "noctilux.d.ts"]) {
@@ -14,8 +14,12 @@ for (const f of ["noctilux.css", "noctilux.min.css", "noctilux.esm.js", "noctilu
 }
 fs.mkdirSync(`${dist}/contracts`, { recursive: true });
 fs.mkdirSync(`${dist}/experience`, { recursive: true });
+fs.mkdirSync(`${dist}/design`, { recursive: true });
+fs.mkdirSync(`${dist}/codegen`, { recursive: true });
 fs.copyFileSync("src/experience/index.js", `${dist}/experience/index.js`);
-for (const file of ["composition-rules.json", "composition-rules.schema.json", "experience.schema.json", "project-conventions.schema.json"]) {
+fs.copyFileSync("src/design/index.js", `${dist}/design/index.js`);
+fs.copyFileSync("src/codegen/index.js", `${dist}/codegen/index.js`);
+for (const file of ["composition-rules.json", "composition-rules.schema.json", "experience.schema.json", "project-conventions.schema.json", "design-source.schema.json"]) {
   fs.copyFileSync(`src/contracts/${file}`, `${dist}/contracts/${file}`);
 }
 const external = ["https://*"];
