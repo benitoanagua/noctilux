@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 
 const doc = JSON.parse(fs.readFileSync("../tokens/tokens.json", "utf8"));
 const tokens = doc.$designTokens.tokens;
@@ -34,6 +35,15 @@ for (const [group, levels] of Object.entries(tokens)) {
 const flat = JSON.parse(fs.readFileSync("dist/tokens.json", "utf8"));
 assert.equal(Object.keys(flat).length, total, "JSON output preserves every DTCG token");
 assert.equal(new Set(Object.keys(flat)).size, total, "JSON token names are unique");
+
+const require = createRequire(import.meta.url);
+const preset = require("../dist/tailwind-preset.cjs");
+for (const [section, values] of Object.entries(preset.theme.extend)) {
+  for (const value of Object.values(values)) {
+    const variable = /^var\((--nx-[a-z0-9-]+)\)$/.exec(value)?.[1];
+    assert.ok(variable && cssNames.includes(variable), "Tailwind " + section + " references an emitted CSS token");
+  }
+}
 
 const kotlin = fs.readFileSync("../tokens/targets/compose/NoctiluxTokens.kt", "utf8");
 for (const level of ["Primitive", "Semantic", "Component"]) {
