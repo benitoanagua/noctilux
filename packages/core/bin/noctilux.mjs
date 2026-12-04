@@ -41,6 +41,18 @@ function optionValue(args, name) {
   return args[index + 1];
 }
 
+function positionalArgs(args) {
+  const values = [];
+  for (let index = 0; index < args.length; index += 1) {
+    if (["--project-conventions", "--output"].includes(args[index])) {
+      index += 1;
+      continue;
+    }
+    if (!args[index].startsWith("--")) values.push(args[index]);
+  }
+  return values;
+}
+
 function readJson(file, label) {
   const absolute = path.resolve(process.cwd(), file);
   try {
@@ -116,7 +128,7 @@ function main() {
     return;
   }
 
-  const input = args.find((item) => !item.startsWith("--"));
+  const input = positionalArgs(args)[0];
   if (!input) throw new Error(`Command ${command} requires an Experience Artifact path.\n\n${usage}`);
 
   if (command === "validate") {
