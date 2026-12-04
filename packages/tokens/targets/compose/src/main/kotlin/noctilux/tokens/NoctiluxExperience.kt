@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import coil.compose.AsyncImage
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.HorizontalDivider
@@ -176,10 +177,13 @@ private fun RenderElement(
         }
         "media" -> {
             val alt = element.optJSONObject("media")?.optString("alternative_text").orEmpty().ifBlank { label }
-            if (mediaSources[id].isNullOrBlank()) onDiagnostic?.invoke(
-                ExperienceDiagnostic("MEDIA_SOURCE_MISSING", id, "No media source was supplied.")
-            )
-            Text(alt)
+            val source = item?.get(id) ?: mediaSources[id]
+            if (source.isNullOrBlank()) {
+                onDiagnostic?.invoke(ExperienceDiagnostic("MEDIA_SOURCE_MISSING", id, "No media source was supplied."))
+                Text(alt)
+            } else {
+                AsyncImage(model = source, contentDescription = alt, modifier = Modifier.fillMaxWidth())
+            }
         }
         "separator" -> HorizontalDivider()
         else -> onDiagnostic?.invoke(ExperienceDiagnostic("UNSUPPORTED_ELEMENT_KIND", id, "Unsupported Experience Artifact element kind: $kind."))
