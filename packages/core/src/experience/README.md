@@ -6,20 +6,26 @@ The Core Experience API operates on the canonical Experience Artifact. It is del
 
 - `readExperienceArtifact(source)`: parses a JSON string or safely copies an already parsed JSON object. It throws `ExperienceArtifactParseError` when the input is not a JSON object.
 - `validateExperienceArtifact(artifact, schema)`: validates against the supplied JSON Schema and checks globally unique IDs, experience-state reachability and cross-references. It returns `{ valid, errors }`; each error has a stable `code`, JSON Pointer `path` and human-readable `message`.
-- `resolveTransition({ flow, currentStateId, trigger })`: resolves one action or signal trigger against the current experience state. It returns `matched` with a transition and next-state ID, or an explicit `unhandled`, `ambiguous` or `invalid_state` status.
-- `getAvailableActions(flow, currentStateId)`: returns action IDs that have outgoing transitions from the given state.
+- `resolveTransition({ flow, currentStateId, trigger })`: resolves one action or signal trigger against the current experience state. It returns `matched`, `unhandled`, `ambiguous` or `invalid_state` without executing application behavior.
+- `getAvailableActions(flow, currentStateId)`: derives action IDs from outgoing action transitions.
 - `normalizeExperienceArtifact(artifact)`: returns a non-mutating representation with object keys sorted recursively. Array order is preserved because it may carry authoring or presentation meaning.
+- `validateProjectConventions(conventions, schema)`: validates the optional, versioned project conventions document.
+- `resolveSurfaceVisual({ surface, projectConventions })`: resolves supported visual values for one surface and reports the source of each value.
+- `resolveExperienceVisuals({ artifact, projectConventions })`: resolves visual conventions for every surface in an artifact.
 
 ## Usage
 
 ```js
 import schema from "noctilux/experience.schema" with { type: "json" };
+import conventionsSchema from "noctilux/project-conventions.schema" with { type: "json" };
 import {
   readExperienceArtifact,
   validateExperienceArtifact,
   normalizeExperienceArtifact,
   resolveTransition,
-  getAvailableActions
+  getAvailableActions,
+  validateProjectConventions,
+  resolveExperienceVisuals
 } from "noctilux/experience";
 
 const artifact = readExperienceArtifact(jsonText);
@@ -36,23 +42,22 @@ if (!validation.valid) {
     currentStateId: "browsing",
     trigger: { type: "action", action_id: "open-product" }
   });
+
+  const conventions = readExperienceArtifact(conventionsJsonText);
+  const conventionsValidation = validateProjectConventions(conventions, conventionsSchema);
+  if (conventionsValidation.valid) {
+    const visuals = resolveExperienceVisuals({ artifact: normalized, projectConventions: conventions });
+  }
 }
 ```
 
-
-- `validateProjectConventions(conventions, schema)`: validates the optional, versioned project conventions document.
-- `resolveSurfaceVisual({ surface, projectConventions })`: resolves supported visual values with fixed precedence: Noctilux defaults, then project conventions, then surface-level experience declarations. It returns both resolved values and their source.
-- `resolveExperienceVisuals({ artifact, projectConventions })`: resolves the visual conventions for every surface in an artifact.
-
 ## Project conventions v1.0.0
 
-The project conventions document is separate from an experience artifact and may be shared by multiple experiences. Its schema is published as `noctilux/project-conventions.schema` and defined in `src/contracts/project-conventions.schema.json`.
+Project conventions are implemented as a separate, versioned JSON document. The schema is published as `noctilux/project-conventions.schema` and defined in `src/contracts/project-conventions.schema.json`; the reference document is `examples/project/noctilux.conventions.json`.
 
 Only the existing visual vocabulary is supported in v1.0.0: `density`, `emphasis` and `token_refs`. Scalar values use nearest-layer-wins precedence. Arrays replace the previous array; they are never concatenated. The Core baseline supplies `density: "comfortable"`; project values refine it, and a surface's explicit `visual` values take final precedence.
 
 The resolver does not accept alternate themes, arbitrary token values, runtime target overrides or UX behavior settings. Target adapters may translate resolved values into native implementation details, but may not redefine Noctilux identity. The resolver is pure and does not mutate the artifact or project conventions.
-
-Example project document: `examples/project/noctilux.conventions.json`.
 
 ## Transition semantics
 
@@ -64,4 +69,4 @@ A missing transition returns `{ status: "unhandled", current_state_id, trigger }
 
 The API does not read files, access networks, mutate inputs, fetch product data, execute actions or implement application business rules. File and transport access belong to the calling interface.
 
-Convention resolution is intentionally not exposed yet: the artifact documents precedence, but does not define a serializable project-conventions contract. The Core must not invent merge semantics or defaults before that contract is explicit. This is a separate design decision, not hidden behavior in normalization.
+The Core Experience API validates the supported project-conventions contract and resolves its visual precedence. Design-tool ingestion, design-to-artifact translation and code generation for additional targets remain separate future capabilities; they must not introduce a second source of truth or silently alter Noctilux's UX and visual identity.
