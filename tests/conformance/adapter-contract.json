@@ -24,5 +24,36 @@
       "role": "dialog",
       "aria_modal": "true"
     }
+  },
+  "experience": {
+    "flow_id": "inspect-product",
+    "browsing": {
+      "state_id": "browsing",
+      "visible_surface": "product-list",
+      "hidden_surface": "product-detail",
+      "available_action": "open-product",
+      "unavailable_action": "retry-products",
+      "next_state": "viewing-product"
+    },
+    "error": {
+      "state_id": "load-failed",
+      "available_action": "retry-products",
+      "unavailable_action": "open-product",
+      "alert_role": "alert"
+    },
+    "escaped_field": {
+      "field_id": "product-search",
+      "input": "\" onfocus=\"alert(1)",
+      "escaped_fragment": "&quot; onfocus=&quot;alert(1)",
+      "unsafe_fragment": "value=\"\" onfocus="
+    },
+    "invalid_state": {
+      "state_id": "missing-state",
+      "error_code": "STATE_NOT_FOUND"
+    },
+    "diagnostics": {
+      "missing_media": "MEDIA_SOURCE_MISSING",
+      "invalid_collection": "COLLECTION_ITEM_INVALID"
+    }
   }
 }

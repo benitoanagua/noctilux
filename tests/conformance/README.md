@@ -12,7 +12,7 @@
 | Laravel | Base asset URLs, deferred runtime, opt-in recipe stylesheet | URL escaping and runtime omission |
 | Rails | Base asset URLs, deferred runtime, opt-in recipe stylesheet | Asset-pipeline helpers and path overrides |
 
-The fixture defines shared expectations; each adapter retains native APIs and its own implementation. Tests must not force an adapter to expose capabilities it does not provide.
+The fixture defines shared expectations for component primitives and Experience rendering. Its `experience` scenarios standardize visible surfaces, state-gated actions, next-state metadata, HTML escaping, and invalid-state diagnostics across React, Django, Laravel, Phoenix, and Rails. Each adapter retains native APIs and implementation details; tests must not force an adapter to expose capabilities it does not provide.
 
 ## Running
 

@@ -110,4 +110,28 @@ final class ExperienceRendererTest extends TestCase
         self::assertFalse($result['valid']);
         self::assertContains('SCHEMA_VERSION_UNSUPPORTED', array_column($result['errors'], 'code'));
     }
+    public function test_shared_conformance_contract(): void
+    {
+        $contract = json_decode(file_get_contents(dirname(__DIR__, 3) . '/tests/conformance/adapter-contract.json'), true, 512, JSON_THROW_ON_ERROR)['experience'];
+        $browsing = $contract['browsing'];
+        $result = $this->render($browsing['state_id'], ['collections' => ['product-results' => [['product-name' => 'Desk lamp']]]]);
+        self::assertStringContainsString('data-nx-surface="' . $browsing['visible_surface'] . '"', $result['html']);
+        self::assertStringNotContainsString('data-nx-surface="' . $browsing['hidden_surface'] . '"', $result['html']);
+        self::assertStringContainsString('data-nx-action="' . $browsing['available_action'] . '"', $result['html']);
+        self::assertStringNotContainsString('data-nx-action="' . $browsing['unavailable_action'] . '"', $result['html']);
+        self::assertStringContainsString('data-nx-next-state="' . $browsing['next_state'] . '"', $result['html']);
+        $error = $contract['error'];
+        $errorResult = $this->render($error['state_id']);
+        self::assertStringContainsString('data-nx-action="' . $error['available_action'] . '"', $errorResult['html']);
+        self::assertStringNotContainsString('data-nx-action="' . $error['unavailable_action'] . '"', $errorResult['html']);
+        self::assertStringContainsString('role="' . $error['alert_role'] . '"', $errorResult['html']);
+        $escaped = $contract['escaped_field'];
+        $escapedResult = $this->render('browsing', ['field_values' => [$escaped['field_id'] => $escaped['input']]]);
+        self::assertStringContainsString($escaped['escaped_fragment'], $escapedResult['html']);
+        self::assertStringNotContainsString($escaped['unsafe_fragment'], $escapedResult['html']);
+        $invalid = $contract['invalid_state'];
+        $invalidResult = $this->render($invalid['state_id']);
+        self::assertFalse($invalidResult['valid']);
+        self::assertSame($invalid['error_code'], $invalidResult['errors'][0]['code']);
+    }
 }

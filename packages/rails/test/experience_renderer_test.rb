@@ -79,3 +79,27 @@ class NoctiluxRailsExperienceRendererTest < Minitest::Test
     assert_includes result[:errors].map { |item| item[:code] }, "SCHEMA_VERSION_UNSUPPORTED"
   end
 end
+
+  def test_shared_conformance_contract
+    contract = JSON.parse(File.read(File.expand_path("../../../tests/conformance/adapter-contract.json", __dir__)))["experience"]
+    browsing = contract["browsing"]
+    result = render(browsing["state_id"], collections: { "product-results" => [{ "product-name" => "Desk lamp" }] })
+    assert_includes result[:html], %Q(data-nx-surface="#{browsing["visible_surface"]}")
+    refute_includes result[:html], %Q(data-nx-surface="#{browsing["hidden_surface"]}")
+    assert_includes result[:html], %Q(data-nx-action="#{browsing["available_action"]}")
+    refute_includes result[:html], %Q(data-nx-action="#{browsing["unavailable_action"]}")
+    assert_includes result[:html], %Q(data-nx-next-state="#{browsing["next_state"]}")
+    error = contract["error"]
+    error_result = render(error["state_id"])
+    assert_includes error_result[:html], %Q(data-nx-action="#{error["available_action"]}")
+    refute_includes error_result[:html], %Q(data-nx-action="#{error["unavailable_action"]}")
+    assert_includes error_result[:html], %Q(role="#{error["alert_role"]}")
+    escaped = contract["escaped_field"]
+    escaped_result = render(field_values: { escaped["field_id"] => escaped["input"] })
+    assert_includes escaped_result[:html], escaped["escaped_fragment"]
+    refute_includes escaped_result[:html], escaped["unsafe_fragment"]
+    invalid = contract["invalid_state"]
+    invalid_result = render(invalid["state_id"])
+    refute invalid_result[:valid]
+    assert_equal invalid["error_code"], invalid_result[:errors].first[:code]
+  end

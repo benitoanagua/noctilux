@@ -185,8 +185,8 @@ try {
   render(React.createElement(ExperienceRenderer, rendererProps));
   const experienceRoot = mount.querySelector('[data-nx-experience="product-management"]');
   assert.ok(experienceRoot, "renderer exposes the artifact identity");
-  assert.equal(experienceRoot.getAttribute("data-nx-flow"), "inspect-product");
-  assert.equal(experienceRoot.getAttribute("data-nx-state"), "browsing");
+  assert.equal(experienceRoot.getAttribute("data-nx-flow"), conformance.experience.flow_id);
+  assert.equal(experienceRoot.getAttribute("data-nx-state"), conformance.experience.browsing.state_id);
   const productSurface = mount.querySelector('[data-nx-surface="product-list"]');
   assert.ok(productSurface, "renderer materializes the surface presented by the current state");
   assert.equal(productSurface.getAttribute("data-nx-presentation-state"), "products-ready");

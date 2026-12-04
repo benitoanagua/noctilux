@@ -62,4 +62,27 @@ defmodule Noctilux.ExperienceTest do
     refute result.valid
     assert Enum.any?(result.errors, &(&1.code == "SCHEMA_VERSION_UNSUPPORTED"))
   end
+  test "shared conformance contract" do
+    contract = Path.expand("../../../../tests/conformance/adapter-contract.json", __DIR__) |> File.read!() |> Jason.decode!() |> Map.fetch!("experience")
+    browsing = contract["browsing"]
+    result = render(browsing["state_id"], collections: %{"product-results" => [%{"product-name" => "Desk lamp"}]})
+    assert result.html =~ ~s(data-nx-surface="#{browsing["visible_surface"]}")
+    refute result.html =~ ~s(data-nx-surface="#{browsing["hidden_surface"]}")
+    assert result.html =~ ~s(data-nx-action="#{browsing["available_action"]}")
+    refute result.html =~ ~s(data-nx-action="#{browsing["unavailable_action"]}")
+    assert result.html =~ ~s(data-nx-next-state="#{browsing["next_state"]}")
+    error = contract["error"]
+    error_result = render(error["state_id"])
+    assert error_result.html =~ ~s(data-nx-action="#{error["available_action"]}")
+    refute error_result.html =~ ~s(data-nx-action="#{error["unavailable_action"]}")
+    assert error_result.html =~ ~s(role="#{error["alert_role"]}")
+    escaped = contract["escaped_field"]
+    escaped_result = render("browsing", field_values: %{escaped["field_id"] => escaped["input"]})
+    assert escaped_result.html =~ escaped["escaped_fragment"]
+    refute escaped_result.html =~ escaped["unsafe_fragment"]
+    invalid = contract["invalid_state"]
+    invalid_result = render(invalid["state_id"])
+    refute invalid_result.valid
+    assert hd(invalid_result.errors).code == invalid["error_code"]
+  end
 end

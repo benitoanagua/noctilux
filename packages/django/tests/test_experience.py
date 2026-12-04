@@ -86,6 +86,29 @@ class ExperienceRendererTests(unittest.TestCase):
         self.assertFalse(result["valid"])
         self.assertEqual(result["errors"][0]["code"], "RENDER_OPTIONS_INVALID")
 
+    def test_shared_conformance_contract(self):
+        contract = json.loads((Path(__file__).resolve().parents[3] / "tests/conformance/adapter-contract.json").read_text())["experience"]
+        browsing = contract["browsing"]
+        result = self.render(browsing["state_id"], collections={"product-results": [{"product-name": "Desk lamp"}]})
+        self.assertIn(f'data-nx-surface="{browsing["visible_surface"]}"', result["html"])
+        self.assertNotIn(f'data-nx-surface="{browsing["hidden_surface"]}"', result["html"])
+        self.assertIn(f'data-nx-action="{browsing["available_action"]}"', result["html"])
+        self.assertNotIn(f'data-nx-action="{browsing["unavailable_action"]}"', result["html"])
+        self.assertIn(f'data-nx-next-state="{browsing["next_state"]}"', result["html"])
+        error = contract["error"]
+        error_result = self.render(error["state_id"])
+        self.assertIn(f'data-nx-action="{error["available_action"]}"', error_result["html"])
+        self.assertNotIn(f'data-nx-action="{error["unavailable_action"]}"', error_result["html"])
+        self.assertIn(f'role="{error["alert_role"]}"', error_result["html"])
+        escaped = contract["escaped_field"]
+        escaped_result = self.render(field_values={escaped["field_id"]: escaped["input"]})
+        self.assertIn(escaped["escaped_fragment"], escaped_result["html"])
+        self.assertNotIn(escaped["unsafe_fragment"], escaped_result["html"])
+        invalid = contract["invalid_state"]
+        invalid_result = self.render(invalid["state_id"])
+        self.assertFalse(invalid_result["valid"])
+        self.assertEqual(invalid["error_code"], invalid_result["errors"][0]["code"])
+
 
 if __name__ == "__main__":
     unittest.main()
