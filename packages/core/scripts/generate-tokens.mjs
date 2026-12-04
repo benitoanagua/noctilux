@@ -2,7 +2,7 @@
 // Generador de tokens Noctilux por target.
 // Lee packages/tokens/tokens.json (DTCG, única fuente de verdad) y emite:
 //   - Web: tokens.css (variables --nx-*), dist/tokens.json plano, dist/tailwind-preset.cjs
-//   - Native: Kotlin Jetpack Compose, Dart/Flutter y .NET para Blazor WebAssembly.
+//   - Native: Kotlin Jetpack Compose, Dart/Flutter y .NET para Uno Platform WebAssembly.
 // Los archivos de destino son generados y no deben editarse manualmente.
 // Reporta tokens no representables en consola y en un informe local efímero.
 import fs from "node:fs";
@@ -399,10 +399,10 @@ function emitFlutter() {
   fs.writeFileSync(path.resolve("../tokens/targets/flutter/pubspec.yaml"), "name: noctilux_tokens\ndescription: Generated Noctilux design tokens for Flutter.\nversion: 0.1.0\nenvironment:\n  sdk: '>=3.13.0 <4.0.0'\n  flutter: '>=3.50.0'\ndependencies:\n  flutter:\n    sdk: flutter\n  material_ui: ^1.12.0\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n");
   console.log("✔ Flutter tokens generados con Color, Duration y BoxShadow nativos");
 }
-function emitBlazor() {
-  const dir = path.resolve("../tokens/targets/blazor");
+function emitUno() {
+  const dir = path.resolve("../tokens/targets/uno");
   fs.mkdirSync(dir, { recursive: true });
-  const out = ["// GENERATED from packages/tokens/tokens.json (DTCG). Do not edit by hand.", "using System;", "using System.Collections.Generic;", "", "namespace Noctilux.Tokens;", "", "public readonly record struct ShadowToken(string Color, double Blur, double Spread, double OffsetX, double OffsetY, double Opacity);", "public readonly record struct EasingToken(double X1, double Y1, double X2, double Y2);", "", "/// <summary>Canonical Noctilux design tokens for Blazor WebAssembly applications.</summary>", "public static class NoctiluxTokens", "{"];
+  const out = ["// GENERATED from packages/tokens/tokens.json (DTCG). Do not edit by hand.", "using System;", "using System.Collections.Generic;", "", "namespace Noctilux.Tokens;", "", "public readonly record struct ShadowToken(string Color, double Blur, double Spread, double OffsetX, double OffsetY, double Opacity);", "public readonly record struct EasingToken(double X1, double Y1, double X2, double Y2);", "", "/// <summary>Canonical Noctilux design tokens for Uno Platform applications.</summary>", "public static class NoctiluxTokens", "{"];
   for (const [group, levels] of Object.entries(tokens)) for (const [level, entries] of Object.entries(levels)) {
     const values = [];
     for (const [name, token] of Object.entries(entries)) {
@@ -413,7 +413,7 @@ function emitBlazor() {
       else if (token.$type === "duration" && typeof value === "number") expression = "TimeSpan.FromMilliseconds(" + (token.$unit === "s" ? value * 1000 : value) + ")";
       else if (token.$type === "easing" && typeof value === "string") {
         const match = /^cubic-bezier\((-?[0-9.]+),\s*(-?[0-9.]+),\s*(-?[0-9.]+),\s*(-?[0-9.]+)\)$/.exec(value);
-        if (!match) { note("blazor", group, level + "." + name, "curva easing no compatible con EasingToken"); continue; }
+        if (!match) { note("uno", group, level + "." + name, "curva easing no compatible con EasingToken"); continue; }
         expression = "new EasingToken(" + match.slice(1).join(", ") + ")";
       } else if (token.$type === "fontFamily" && Array.isArray(value) && value.every((item) => typeof item === "string")) expression = "new[] { " + value.map((item) => JSON.stringify(item)).join(", ") + " }";
       else if (token.$type === "shadow") {
@@ -433,7 +433,7 @@ function emitBlazor() {
   out.push("}");
   fs.writeFileSync(path.join(dir, "NoctiluxTokens.cs"), out.join("\n") + "\n");
   fs.writeFileSync(path.join(dir, "Noctilux.Tokens.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <TargetFramework>net8.0</TargetFramework>\n    <Nullable>enable</Nullable>\n    <ImplicitUsings>enable</ImplicitUsings>\n  </PropertyGroup>\n  <ItemGroup>\n    <PackageReference Include=\"Microsoft.AspNetCore.Components\" Version=\"8.0.0\" />\n  </ItemGroup>\n</Project>\n");
-  console.log("✔ Blazor-compatible .NET tokens generados");
+  console.log("✔ Uno Platform .NET tokens generados");
 }
 
 emitCss();
@@ -441,7 +441,7 @@ emitTokensJson();
 emitTailwind();
 emitCompose();
 emitFlutter();
-emitBlazor();
+emitUno();
 
 fs.writeFileSync(REPORT, reportLines.join("\n") + "\n");
 console.log(failures === 0 ? "✔ Sin tokens no representables" : `⚠ ${failures} token(es) no representable(s) — revisar packages/core/GENERATION_REPORT.md`);
