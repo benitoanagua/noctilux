@@ -197,7 +197,8 @@ try {
   const searchInput = mount.querySelector('input[name="product-search"]');
   assert.equal(searchInput.value, "desk");
   act(() => {
-    searchInput.value = "desk lamp";
+    const setNativeValue = Object.getOwnPropertyDescriptor(dom.window.HTMLInputElement.prototype, "value").set;
+    setNativeValue.call(searchInput, "desk lamp");
     searchInput.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
   });
   assert.deepEqual(fieldChange, { fieldId: "product-search", value: "desk lamp" }, "field changes are delegated to the application");
