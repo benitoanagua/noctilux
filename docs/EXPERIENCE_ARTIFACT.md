@@ -97,5 +97,3 @@ Pixel-perfect coordinates, arbitrary CSS, framework props, routes, data fetching
 ## Target materialization status
 
 The React adapter provides the first runtime materializer for Experience Artifact v0.2.0. It renders the surfaces declared by the selected flow state, delegates application data and events to the host, and reports unsupported target semantics. See [Translation and target support](TRANSLATION.md) and the [React adapter guide](../packages/react/README.md).
-
-Django, Laravel, Phoenix and Rails currently provide framework integration primitives, not full Experience Artifact renderers. Their materialization support must be implemented and tested against the same target capability expectations before claiming parity.
