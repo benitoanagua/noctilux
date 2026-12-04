@@ -34,13 +34,16 @@ await build({
   jsx: "automatic",
   external: ["react", "noctilux"]
 });
-const { Button, Badge, Toggle, Progress, StatCard, EmptyState, Avatar, Modal } = await import(pathToFileURL(process.cwd() + "/" + output).href);
+const { Button, Badge, Toggle, Progress, StatCard, EmptyState, Avatar, Modal, ExperienceRenderer, translateExperienceToReact } = await import(pathToFileURL(process.cwd() + "/" + output).href);
 const reactEsmPath = process.cwd() + "/../react/dist/index.js";
 const reactCjsPath = process.cwd() + "/../react/dist/index.cjs";
 const reactTypesPath = process.cwd() + "/../react/dist/index.d.ts";
 assert.ok(fs.existsSync(reactEsmPath), "React package includes a compiled ESM entrypoint");
 assert.ok(fs.existsSync(reactCjsPath), "React package includes a compiled CommonJS entrypoint");
 assert.ok(fs.existsSync(reactTypesPath), "React package includes TypeScript declarations");
+const coreCss = fs.readFileSync("dist/noctilux.css", "utf8");
+assert.ok(coreCss.includes("nx-experience-region") && coreCss.includes("data-nx-layout"), "Core CSS includes Experience Artifact layout primitives");
+assert.ok(coreCss.includes("data-nx-responsive"), "Core CSS includes Experience Artifact responsive primitives");
 const reactManifest = JSON.parse(fs.readFileSync("../react/package.json", "utf8"));
 assert.equal(reactManifest.main, "./dist/index.cjs", "React package main points to CommonJS output");
 assert.equal(reactManifest.module, "./dist/index.js", "React package module points to ESM output");
@@ -62,6 +65,12 @@ let linkedReactDependencies = false;
 if (!fs.existsSync(reactNodeModules)) {
   fs.symlinkSync(process.cwd() + "/node_modules", reactNodeModules, "junction");
   linkedReactDependencies = true;
+}
+const noctiluxPackageLink = process.cwd() + "/node_modules/noctilux";
+let linkedNoctiluxPackage = false;
+if (!fs.existsSync(noctiluxPackageLink)) {
+  fs.symlinkSync(process.cwd(), noctiluxPackageLink, "junction");
+  linkedNoctiluxPackage = true;
 }
 const packagedEsm = await import(pathToFileURL(reactEsmPath).href);
 assert.equal(typeof packagedEsm.Modal, "function", "React ESM package exports Modal");
@@ -152,10 +161,110 @@ try {
   mount.querySelector(".nx-modal-backdrop").dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
   assert.equal(closeCount, 2, "Backdrop click requests modal close");
 
+
+  const experience = JSON.parse(fs.readFileSync("../../examples/experience/product-management.json", "utf8"));
+  const projectConventions = JSON.parse(fs.readFileSync("../../examples/project/noctilux.conventions.json", "utf8"));
+  let actionEvent = null;
+  let fieldChange = null;
+  const rendererProps = {
+    artifact: experience,
+    flowId: "inspect-product",
+    currentStateId: "browsing",
+    projectConventions,
+    collections: {
+      "product-results": [{ "product-name": "Desk lamp" }]
+    },
+    fieldValues: { "product-search": "desk" },
+    onAction: (event) => { actionEvent = event; },
+    onFieldChange: (fieldId, value) => { fieldChange = { fieldId, value }; }
+  };
+  const translated = translateExperienceToReact(rendererProps);
+  assert.equal(translated.valid, true, "valid Experience Artifact translates to React");
+  assert.deepEqual(translated.diagnostics, [], "supported example produces no translation diagnostics");
+
+  render(React.createElement(ExperienceRenderer, rendererProps));
+  const experienceRoot = mount.querySelector('[data-nx-experience="product-management"]');
+  assert.ok(experienceRoot, "renderer exposes the artifact identity");
+  assert.equal(experienceRoot.getAttribute("data-nx-flow"), "inspect-product");
+  assert.equal(experienceRoot.getAttribute("data-nx-state"), "browsing");
+  const productSurface = mount.querySelector('[data-nx-surface="product-list"]');
+  assert.ok(productSurface, "renderer materializes the surface presented by the current state");
+  assert.equal(productSurface.getAttribute("data-nx-presentation-state"), "products-ready");
+  assert.equal(productSurface.getAttribute("data-nx-density"), "comfortable");
+  assert.equal(productSurface.getAttribute("data-nx-emphasis"), "secondary");
+  assert.equal(mount.querySelector('[data-nx-collection="product-results"] li').textContent, "Desk lampView product");
+  assert.equal(mount.querySelector('[data-nx-action="retry-products"]'), null, "actions unavailable from the current state are not rendered");
+  const searchInput = mount.querySelector('input[name="product-search"]');
+  assert.equal(searchInput.value, "desk");
+  act(() => {
+    const setNativeValue = Object.getOwnPropertyDescriptor(dom.window.HTMLInputElement.prototype, "value").set;
+    setNativeValue.call(searchInput, "desk lamp");
+    searchInput.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+  });
+  assert.deepEqual(fieldChange, { fieldId: "product-search", value: "desk lamp" }, "field changes are delegated to the application");
+  mount.querySelector('[data-nx-action="open-product"]').dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
+  assert.equal(actionEvent.actionId, "open-product");
+  assert.equal(actionEvent.transition.next_state_id, "viewing-product");
+  assert.equal(actionEvent.item["product-name"], "Desk lamp", "collection action carries its item context");
+
+  render(React.createElement(ExperienceRenderer, {
+    ...rendererProps,
+    currentStateId: "load-failed",
+    collections: {}
+  }));
+  assert.ok(mount.querySelector('[data-nx-action="retry-products"]'), "renderer exposes the action available in the error state");
+  assert.equal(mount.querySelector('[data-nx-action="open-product"]'), null);
+
+  const withMedia = JSON.parse(JSON.stringify(experience));
+  withMedia.surfaces[0].regions[1].elements.push({
+    id: "product-preview",
+    kind: "media",
+    media: { purpose: "preview", alternative_text: "Product preview" }
+  });
+  const mediaTranslation = translateExperienceToReact({
+    ...rendererProps,
+    artifact: withMedia,
+    mediaSources: {}
+  });
+  assert.equal(mediaTranslation.valid, true);
+  assert.ok(mediaTranslation.diagnostics.some((item) => item.code === "MEDIA_SOURCE_MISSING"));
+  render(React.createElement(ExperienceRenderer, {
+    ...rendererProps,
+    artifact: withMedia,
+    mediaSources: {}
+  }));
+  assert.ok(mount.querySelector('[data-nx-unresolved="media-source"]'), "missing media is represented explicitly, not silently dropped");
+
+  const invalidCollection = translateExperienceToReact({
+    ...rendererProps,
+    collections: { "product-results": [null] }
+  });
+  assert.ok(invalidCollection.diagnostics.some((item) => item.code === "COLLECTION_ITEM_INVALID"));
+
+  const unsupportedLayout = JSON.parse(JSON.stringify(experience));
+  unsupportedLayout.surfaces[0].role = "dialog";
+  unsupportedLayout.surfaces[0].regions[1].layout = { mode: "overlay", responsive: "collapse-secondary" };
+  const unsupportedTranslation = translateExperienceToReact({
+    ...rendererProps,
+    artifact: unsupportedLayout
+  });
+  assert.ok(unsupportedTranslation.diagnostics.some((item) => item.code === "SURFACE_INTERACTION_UNSUPPORTED"));
+  assert.ok(unsupportedTranslation.diagnostics.some((item) => item.code === "LAYOUT_MODE_UNSUPPORTED"));
+  assert.ok(unsupportedTranslation.diagnostics.some((item) => item.code === "RESPONSIVE_RULE_UNSUPPORTED"));
+
+  const invalidTranslation = translateExperienceToReact({
+    ...rendererProps,
+    artifact: { id: "invalid" }
+  });
+  assert.equal(invalidTranslation.valid, false);
+  render(React.createElement(ExperienceRenderer, { ...rendererProps, artifact: { id: "invalid" } }));
+  assert.ok(mount.querySelector(".nx-experience-error[role='alert']"), "invalid artifacts render an accessible error");
+
   console.log("✔ React adapter integration tests OK");
 } finally {
   act(() => root.unmount());
   dom.window.close();
   fs.rmSync(".tmp", { recursive: true, force: true });
   if (linkedReactDependencies) fs.rmSync(reactNodeModules, { recursive: true, force: true });
+  if (linkedNoctiluxPackage) fs.rmSync(noctiluxPackageLink, { recursive: true, force: true });
 }

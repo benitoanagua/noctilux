@@ -1,0 +1,119 @@
+/* Noctilux Experience Artifact — semantic React materialization primitives. */
+
+.nx-experience {
+  display: grid;
+  gap: var(--nx-sizing-space-lg);
+  min-width: 0;
+}
+
+.nx-experience-surface {
+  --nx-experience-gap: var(--nx-sizing-space-md);
+  display: grid;
+  gap: var(--nx-experience-gap);
+  min-width: 0;
+}
+
+.nx-experience-surface[data-nx-density="compact"] {
+  --nx-experience-gap: var(--nx-sizing-space-sm);
+}
+
+.nx-experience-surface[data-nx-density="spacious"] {
+  --nx-experience-gap: var(--nx-sizing-space-lg);
+}
+
+.nx-experience-region {
+  display: grid;
+  gap: var(--nx-experience-gap);
+  min-width: 0;
+}
+
+.nx-experience-region[data-nx-layout="stack"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nx-experience-gap);
+}
+
+.nx-experience-region[data-nx-layout="split"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--nx-experience-gap);
+}
+
+.nx-experience-region[data-nx-layout="grid"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--nx-experience-gap);
+}
+
+.nx-experience-region[data-nx-layout="flow"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nx-experience-gap);
+}
+
+.nx-experience-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nx-sizing-space-sm);
+  min-width: 0;
+}
+
+.nx-experience-field {
+  display: grid;
+  gap: var(--nx-sizing-space-xs);
+  min-width: 0;
+}
+
+.nx-experience-collection {
+  display: grid;
+  gap: var(--nx-sizing-space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nx-experience-collection > li {
+  min-width: 0;
+}
+
+.nx-experience-collection img,
+.nx-experience-surface img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.nx-experience-state-description {
+  margin: 0;
+}
+
+.nx-experience-error {
+  padding: var(--nx-sizing-space-md);
+  border: 1px solid var(--nx-color-border-divider);
+  color: var(--nx-color-text);
+}
+
+.nx-experience-error p {
+  margin: 0;
+}
+
+[data-nx-responsive="scroll"] {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+@media (max-width: 768px) {
+  [data-nx-layout="split"][data-nx-responsive="reflow"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-nx-layout="grid"][data-nx-responsive="reflow"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-nx-responsive="stack"] {
+    display: flex;
+    flex-direction: column;
+  }
+}
