@@ -116,7 +116,7 @@ function translateDesignCommand(input, args) {
     process.exitCode = 1;
     return;
   }
-  const serialized = `${JSON.stringify(artifact, null, 2)}\\n`;
+  const serialized = `${JSON.stringify(artifact, null, 2)}\n`;
   const output = optionValue(args, "--output");
   if (output) {
     const destination = path.resolve(process.cwd(), output);
