@@ -5,7 +5,8 @@ using Microsoft.AspNetCore.Components.Rendering;
 namespace Noctilux.Tokens;
 
 public sealed record ExperienceDiagnostic(string Code, string ElementId, string Message);
-public sealed record ExperienceActionEvent(string ActionId, JsonElement Transition, JsonElement? Item);
+public sealed record ExperienceTransition(string Status, string TransitionId, string NextStateId);
+public sealed record ExperienceActionEvent(string ActionId, ExperienceTransition Transition, JsonElement? Item);
 public sealed record ExperienceFieldChangeEvent(string FieldId, string Value, JsonElement? Item);
 
 /// <summary>
@@ -208,7 +209,7 @@ public sealed class NoctiluxExperienceRenderer : ComponentBase
                 {
                     var transition = matches[0];
                     builder.AddAttribute(5, "onclick", EventCallback.Factory.Create(this,
-                        () => OnAction.InvokeAsync(new ExperienceActionEvent(id, transition, item))));
+                        () => OnAction.InvokeAsync(new ExperienceActionEvent(id, new ExperienceTransition("matched", ReadString(transition, "id"), ReadString(transition, "to_state_id")), item))));
                 }
                 builder.AddContent(6, label);
                 builder.CloseElement();

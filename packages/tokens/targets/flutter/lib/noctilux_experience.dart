@@ -187,6 +187,8 @@ Widget _renderElement(
         diagnostics.add(ExperienceDiagnostic('ACTION_TRANSITION_UNRESOLVED', id, 'Action must resolve to exactly one declared transition.'));
         return const SizedBox.shrink();
       }
+      final declaredTransition = matches.single;
+      final resolvedTransition = <String, dynamic>{'status': 'matched', 'transition_id': declaredTransition['id'], 'next_state_id': declaredTransition['to_state_id']};
       return FilledButton(
         style: FilledButton.styleFrom(
           backgroundColor: NoctiluxColorComponent.buttonPrimaryBg,
@@ -194,7 +196,7 @@ Widget _renderElement(
           padding: EdgeInsets.symmetric(horizontal: NoctiluxSizingSemantic.spaceLg, vertical: NoctiluxSizingSemantic.spaceSm),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(NoctiluxSizingSemantic.radius)),
         ),
-        onPressed: onAction == null ? null : () => onAction(ExperienceActionEvent(actionId: id, transition: matches.single, item: item)),
+        onPressed: onAction == null ? null : () => onAction(ExperienceActionEvent(actionId: id, transition: resolvedTransition, item: item)),
         child: Text(label, style: TextStyle(fontFamily: NoctiluxFontSemantic.sans.first)),
       );
     case 'collection':
