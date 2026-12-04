@@ -82,6 +82,8 @@ try {
   const dialog = mount.querySelector('[role="dialog"]');
   assert.equal(dialog.getAttribute("aria-label"), "Confirm action", "Modal exposes its accessible name");
   assert.equal(dialog.getAttribute("aria-modal"), "true");
+  assert.equal(document.body.style.overflow, "hidden", "Modal locks background scrolling");
+  assert.equal(trigger.inert, true, "Modal makes content outside the dialog inert");
   const first = mount.querySelector("#first-action");
   const last = mount.querySelector("#last-action");
   assert.equal(document.activeElement, first, "Modal moves focus to the first action");
@@ -98,6 +100,8 @@ try {
   assert.equal(closeCount, 1, "Escape requests modal close");
   render(modal(false));
   assert.equal(document.activeElement, trigger, "Closing Modal restores the previously focused element");
+  assert.equal(trigger.inert, false, "Closing Modal restores the previous inert state");
+  assert.equal(document.body.style.overflow, "", "Closing Modal restores body scrolling");
 
   render(modal(true));
   mount.querySelector(".nx-modal-backdrop").dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
