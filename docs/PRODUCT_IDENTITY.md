@@ -18,11 +18,12 @@ Noctilux defines one coherent philosophy of interaction and experience. That phi
 
 - How users understand the current context and available actions.
 - How information and tasks are organized.
-- How interaction flows and transitions are represented.
+- How interaction flows and transitions are represented through task-oriented experience state machines.
+- How experience states connect to the presentation states of the UI.
 - How feedback, errors, loading, empty and success conditions are communicated.
 - How accessibility and predictable behavior are built into the experience.
 
-The normative UX baseline is defined in [UX Philosophy](UX_PHILOSOPHY.md). Detailed policies that the current model does not establish remain explicitly open there. Examples such as a state-machine-centered experience are possible design directions, not decisions implied by this document.
+The normative UX baseline is defined in [UX Philosophy](UX_PHILOSOPHY.md). The Experience Artifact v0.2.0 makes its state-machine foundation explicit while keeping application state and business behavior in the consuming product.
 
 ## One UI
 
@@ -81,6 +82,6 @@ The guiding principle is:
 
 ## Consequences for the existing repository
 
-The alternate `ember` and `paper` theme stylesheets, theme export, build copying and playground switcher have been removed. The base token set remains the canonical UI identity. Technology adapters continue loading the same shared stylesheet and require no theme selection.
+The alternate ember and paper theme stylesheets, theme export, build copying and playground switcher have been removed. The base token set remains the canonical UI identity. Technology adapters continue loading the same shared stylesheet and require no theme selection.
 
-The normative UX baseline is defined in [UX Philosophy](UX_PHILOSOPHY.md). Detailed interaction policies and any future state model remain open where that document says they are not established; they must not be inferred from the Experience Artifact's presentation states and flows.
+The normative UX baseline is defined in [UX Philosophy](UX_PHILOSOPHY.md). The task-oriented experience state machine is now part of the canonical Experience Artifact contract; runtime policies not established by that contract remain explicitly open.
