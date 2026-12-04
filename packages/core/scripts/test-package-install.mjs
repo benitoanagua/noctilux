@@ -35,6 +35,8 @@ try {
     assert.ok(cjs && typeof cjs === "object", "CommonJS package entry loads");
     const tokens = require("noctilux/tokens.json");
     assert.ok(tokens && Object.keys(tokens).length > 0, "published token JSON export loads");
+    const conventionsSchema = require("noctilux/project-conventions.schema");
+    assert.equal(conventionsSchema.$id, "urn:noctilux:project-conventions:1.0.0", "project conventions schema export loads");
     const tailwind = require("noctilux/tailwind");
     assert.ok(tailwind && tailwind.theme && tailwind.theme.extend, "Tailwind preset export loads");
     assert.ok(require.resolve("noctilux/css"), "CSS export resolves");
@@ -48,7 +50,7 @@ try {
     });
   `;
   run("node", ["-e", smoke], consumer);
-  console.log("✔ External consumer can install Noctilux and load its CommonJS, ESM, CSS, tokens and Tailwind exports");
+  console.log("✔ External consumer can install Noctilux and load CommonJS, ESM, CSS, tokens, Tailwind and project conventions schema");
 } finally {
   fs.rmSync(tempRoot, { recursive: true, force: true });
 }
