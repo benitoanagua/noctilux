@@ -92,6 +92,7 @@ public sealed class NoctiluxExperienceRenderer : ComponentBase
         builder.AddAttribute(4, "data-nx-surface-role", role);
         builder.AddAttribute(5, "data-nx-state-kind", stateKind);
         builder.AddAttribute(6, "data-nx-presentation-state", ReadString(presentationState, "id"));
+        if (stateKind == "loading") builder.AddAttribute(7, "aria-busy", "true");
         builder.AddAttribute(7, "data-nx-density", visual.GetValueOrDefault("density"));
         builder.AddAttribute(8, "data-nx-emphasis", visual.GetValueOrDefault("emphasis"));
         if (visual.TryGetValue("token_refs", out var refs)) builder.AddAttribute(9, "data-nx-token-refs", refs);
@@ -131,6 +132,7 @@ public sealed class NoctiluxExperienceRenderer : ComponentBase
         builder.AddAttribute(3, "data-nx-region-role", role);
         if (role == "toolbar") builder.AddAttribute(4, "role", "toolbar");
         builder.AddAttribute(5, "data-nx-responsive", responsive);
+        builder.AddAttribute(6, "data-nx-layout", layout);
         var sequence = 6;
         foreach (var element in GetArray(region, "elements"))
             builder.AddContent(sequence++, RenderElement(element, flow, null));

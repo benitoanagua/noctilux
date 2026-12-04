@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'noctilux_tokens.dart';
 
 extension _FirstOrNull<E> on Iterable<E> {
   E? get firstOrNull => isEmpty ? null : first;
@@ -83,7 +84,7 @@ ExperienceRenderResult translateExperienceToFlutter({
     final visual = <String, dynamic>{'density': 'comfortable', ...projectVisual,
       ...Map<String, dynamic>.from(surface['visual'] as Map? ?? const {})};
     final density = visual['density'];
-    final padding = density == 'compact' ? 8.0 : density == 'spacious' ? 24.0 : 16.0;
+    final padding = density == 'compact' ? NoctiluxSizingSemantic.spaceSm : density == 'spacious' ? NoctiluxSizingSemantic.spaceXl : NoctiluxSizingSemantic.spaceMd;
     final stateKind = presentationState['kind']?.toString() ?? 'custom';
     if (surface['role'] == 'dialog' || surface['role'] == 'overlay') {
       diagnostics.add(ExperienceDiagnostic('SURFACE_INTERACTION_UNSUPPORTED', surfaceId, 'Dialog and overlay roles require host-managed route and focus behavior.'));
@@ -120,7 +121,7 @@ ExperienceRenderResult translateExperienceToFlutter({
       container: true,
       label: surface['name']?.toString(),
       liveRegion: stateKind == 'loading' || stateKind == 'error',
-      child: Card(child: Padding(padding: EdgeInsets.all(padding), child: Column(
+      child: Card(color: NoctiluxColorComponent.cardSurface, elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(NoctiluxSizingSemantic.radiusLg)), child: Padding(padding: EdgeInsets.all(padding), child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [notice, ...regions],
       ))),
@@ -153,7 +154,7 @@ Widget _renderElement(
   final itemValue = item != null && item.containsKey(id) ? item[id] : null;
   switch (kind) {
     case 'text':
-      return Text(itemValue?.toString() ?? label);
+      return Text(itemValue?.toString() ?? label, style: TextStyle(color: NoctiluxColorSemantic.text, fontFamily: NoctiluxFontSemantic.sans.first));
     case 'group':
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: (element['children'] as List? ?? const [])
           .whereType<Map>().map((child) => _renderElement(Map<String, dynamic>.from(child), diagnostics, available, transitions, currentStateId, collections, fieldValues, mediaSources, onAction, onFieldChange, item)).toList());
@@ -165,8 +166,18 @@ Widget _renderElement(
         initialValue: value,
         readOnly: onFieldChange == null,
         onChanged: onFieldChange == null ? null : (next) => onFieldChange(id, next, item),
-        decoration: InputDecoration(labelText: label, hintText: field['placeholder']?.toString(),
-          prefixIcon: purpose == 'search' ? const Icon(Icons.search) : null),
+        style: TextStyle(color: NoctiluxColorComponent.inputText, fontFamily: NoctiluxFontSemantic.sans.first),
+        decoration: InputDecoration(
+          labelText: label,
+          hintText: field['placeholder']?.toString(),
+          labelStyle: TextStyle(color: NoctiluxColorSemantic.textMuted),
+          prefixIcon: purpose == 'search' ? const Icon(Icons.search) : null,
+          filled: true,
+          fillColor: NoctiluxColorComponent.inputBg,
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(NoctiluxSizingSemantic.radius)),
+          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(NoctiluxSizingSemantic.radius), borderSide: BorderSide(color: NoctiluxColorComponent.inputBorder, width: NoctiluxSizingSemantic.borderWidthControl)),
+          focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(NoctiluxSizingSemantic.radius), borderSide: BorderSide(color: NoctiluxColorComponent.inputFocusRing, width: NoctiluxSizingSemantic.borderWidthControl)),
+        ),
       );
     case 'action':
       if (!available.contains(id)) return const SizedBox.shrink();
@@ -176,12 +187,20 @@ Widget _renderElement(
         diagnostics.add(ExperienceDiagnostic('ACTION_TRANSITION_UNRESOLVED', id, 'Action must resolve to exactly one declared transition.'));
         return const SizedBox.shrink();
       }
-      return FilledButton(onPressed: onAction == null ? null : () => onAction(ExperienceActionEvent(actionId: id, transition: matches.single, item: item)),
-        child: Text(label));
+      return FilledButton(
+        style: FilledButton.styleFrom(
+          backgroundColor: NoctiluxColorComponent.buttonPrimaryBg,
+          foregroundColor: NoctiluxColorComponent.buttonPrimaryText,
+          padding: EdgeInsets.symmetric(horizontal: NoctiluxSizingSemantic.spaceLg, vertical: NoctiluxSizingSemantic.spaceSm),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(NoctiluxSizingSemantic.radius)),
+        ),
+        onPressed: onAction == null ? null : () => onAction(ExperienceActionEvent(actionId: id, transition: matches.single, item: item)),
+        child: Text(label, style: TextStyle(fontFamily: NoctiluxFontSemantic.sans.first)),
+      );
     case 'collection':
       final values = collections[id] ?? const <ExperienceRecord>[];
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: values.map((row) =>
-        Card(child: Padding(padding: const EdgeInsets.all(8), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch,
+        Card(color: NoctiluxColorComponent.cardSurface, elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(NoctiluxSizingSemantic.radius)), child: Padding(padding: EdgeInsets.all(NoctiluxSizingSemantic.spaceSm), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch,
           children: (element['item_template'] as List? ?? const []).whereType<Map>().map((child) =>
             _renderElement(Map<String, dynamic>.from(child), diagnostics, available, transitions, currentStateId, collections, fieldValues, mediaSources, onAction, onFieldChange, row)).toList())))).toList());
     case 'media':
@@ -194,7 +213,7 @@ Widget _renderElement(
       }
       return Image.network(source, semanticLabel: alt, errorBuilder: (_, __, ___) => Semantics(image: true, label: alt, child: Text(alt)));
     case 'separator':
-      return const Divider();
+      return Divider(color: NoctiluxColorSemantic.borderDivider);
     default:
       diagnostics.add(ExperienceDiagnostic('UNSUPPORTED_ELEMENT_KIND', id, 'Unsupported Experience Artifact element kind: $kind.'));
       return const SizedBox.shrink();
