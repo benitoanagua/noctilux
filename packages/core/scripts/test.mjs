@@ -72,19 +72,21 @@ assert.ok($("#m2").classList.contains("nx-hidden"), "m2 cierra");
 w.document.body.removeChild(m2);
 w.document.body.removeChild(btn2);
 
-// ── Modal: inert en fondo y bloqueo de scroll ──
+// ── Modal: inert en fondo y bloqueo de scroll, preservando el estado anterior ──
+const nonModal = [...w.document.body.children].find((c) => c.id !== "m" && c.id !== "o");
+if (nonModal) nonModal.inert = true;
+w.document.body.style.overflow = "auto";
 $("#o").click();
 assert.ok(!$("#m").classList.contains("nx-hidden"), "modal abre para inert");
-const nonModal = [...w.document.body.children].find((c) => c.id !== "m" && c.id !== "o");
 if (nonModal) {
   assert.ok(nonModal.inert, "hermano del modal tiene inert=true");
 }
 assert.equal(w.document.body.style.overflow, "hidden", "bloqueo scroll del cuerpo");
 $("[data-nx-modal-close]").click();
 if (nonModal) {
-  assert.ok(!nonModal.inert, "hermano del modal inert=false al cerrar");
+  assert.ok(nonModal.inert, "hermano del modal recupera su inert previo");
 }
-assert.equal(w.document.body.style.overflow, "", "scroll restaurado al cerrar");
+assert.equal(w.document.body.style.overflow, "auto", "scroll recupera su valor previo");
 
 // ── Sortable por teclado (Alt+↑/↓) ──
 let gotKb; $("#s").addEventListener("nx:reorder", (e) => (gotKb = e.detail));
