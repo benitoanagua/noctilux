@@ -71,10 +71,8 @@ Generate integration scaffolding for a supported target:
 
 ```sh
 noctilux generate experience.json --target react --output generated/react
-noctilux generate experience.json --target django --output generated/django
-noctilux generate experience.json --target laravel --output generated/laravel
-noctilux generate experience.json --target rails --output generated/rails
-noctilux generate experience.json --target phoenix --output generated/phoenix
+noctilux generate experience.json --target flutter --output generated/flutter
+noctilux generate experience.json --target blazor --output generated/blazor
 ```
 
-The generator refuses to overwrite existing files unless `--force` is supplied. Generated code wires the canonical artifact to a framework renderer; the host application must still implement state lifecycle, event handling, data access, authorization, validation and persistence. See [Integration code generation](CODE_GENERATION.md).
+The generator refuses to overwrite existing files unless `--force` is supplied. React scaffolding targets the current renderer. Flutter and Blazor scaffolds are placeholders until native Experience renderers are implemented. All targets leave state lifecycle, event handling, data access, authorization, validation and persistence to the host application. See [Integration code generation](CODE_GENERATION.md).

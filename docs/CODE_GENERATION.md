@@ -1,14 +1,12 @@
 # Experience integration code generation
 
-The Core code generator creates **framework integration scaffolding** from a validated Experience Artifact. It does not generate a complete application or invent business behavior.
+The Core generator creates integration scaffolding from a validated Experience Artifact. It does not generate a complete application or invent business behavior.
 
 Supported targets:
 
-- React
-- Django
-- Laravel
-- Rails
-- Phoenix LiveView
+- React — backed by the current Experience renderer.
+- Flutter — native Dart integration scaffold; Experience renderer pending.
+- Blazor WebAssembly — Razor integration scaffold; Experience renderer pending.
 
 ## API
 
@@ -17,31 +15,23 @@ import { generateExperienceScaffold } from "noctilux/codegen";
 
 const result = generateExperienceScaffold({
   artifact,
-  target: "django",
+  target: "flutter",
   flowId: "inspect-product"
 });
-
-if (result.valid) {
-  for (const file of result.files) {
-    // Write file.path and file.content in the host tool or application.
-  }
-}
 ```
 
-Each scaffold includes the artifact JSON, a framework-specific integration entry, a generation manifest and a README describing the remaining host responsibilities. The API returns diagnostics, including `HOST_BEHAVIOR_REQUIRED`.
+Each scaffold includes the artifact JSON, a target-specific entry file, a generation manifest and a README describing remaining host responsibilities. Flutter and Blazor placeholders are intentionally incomplete and report `NATIVE_RENDERER_REQUIRED`.
 
 ## CLI
 
 ```sh
 noctilux generate experience.json --target react --output generated/react
-noctilux generate experience.json --target django --output generated/django
-noctilux generate experience.json --target laravel --output generated/laravel
-noctilux generate experience.json --target rails --output generated/rails
-noctilux generate experience.json --target phoenix --output generated/phoenix
+noctilux generate experience.json --target flutter --output generated/flutter
+noctilux generate experience.json --target blazor --output generated/blazor
 ```
 
 Existing output files are protected. Use `--force` only when intentionally replacing them.
 
 ## Deliberate boundary
 
-Generated code wires the artifact to the target materializer. The consuming application must still implement current-state lifecycle, event handling, data fetching, authorization, domain validation and persistence. The generator never creates fake handlers, mock persistence or fallback transitions. Unsupported semantics must remain diagnosable and must not be silently reinterpreted.
+React currently has a state-aware Experience renderer. Flutter and Blazor have native token outputs and integration scaffolds, not complete Experience renderers. Implement native materialization for supported artifact elements and state transitions before production use. The consuming application remains responsible for state lifecycle, event handling, data fetching, authorization, domain validation and persistence.
