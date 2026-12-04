@@ -17,6 +17,8 @@ const help = run(["--help"]);
 assert.equal(help.status, 0, help.stderr);
 assert.match(help.stdout, /noctilux init/);
 assert.match(help.stdout, /resolve-visual/);
+assert.match(help.stdout, /translate-design/);
+assert.match(help.stdout, /generate/);
 
 const validation = run(["validate", artifact, "--project-conventions", conventions]);
 assert.equal(validation.status, 0, validation.stderr);
@@ -59,6 +61,34 @@ try {
 
   const forceOverwrite = run(["init", project, "--force"]);
   assert.equal(forceOverwrite.status, 0, forceOverwrite.stderr);
+
+  const design = path.resolve(root, "../../examples/design/product-management.json");
+  const translatedPath = path.join(tempRoot, "translated-experience.json");
+  const translated = run(["translate-design", design, "--output", translatedPath]);
+  assert.equal(translated.status, 0, translated.stderr);
+  assert.ok(fs.existsSync(translatedPath));
+  const translatedArtifact = JSON.parse(fs.readFileSync(translatedPath, "utf8"));
+  assert.equal(translatedArtifact.schema_version, "0.2.0");
+  assert.equal(translatedArtifact.id, "product-management-design");
+  const refusesTranslationOverwrite = run(["translate-design", design, "--output", translatedPath]);
+  assert.equal(refusesTranslationOverwrite.status, 1);
+  assert.match(refusesTranslationOverwrite.stderr, /Refusing to overwrite/);
+  const forceTranslation = run(["translate-design", design, "--output", translatedPath, "--force"]);
+  assert.equal(forceTranslation.status, 0, forceTranslation.stderr);
+
+  for (const target of ["react", "django", "laravel", "rails", "phoenix"]) {
+    const output = path.join(tempRoot, `generated-${target}`);
+    const generated = run(["generate", translatedPath, "--target", target, "--output", output]);
+    assert.equal(generated.status, 0, generated.stderr);
+    assert.ok(fs.existsSync(path.join(output, "experience.json")));
+    assert.ok(fs.existsSync(path.join(output, "noctilux.codegen.json")));
+    assert.ok(fs.existsSync(path.join(output, "README.md")));
+    const refusesOverwrite = run(["generate", translatedPath, "--target", target, "--output", output]);
+    assert.equal(refusesOverwrite.status, 1);
+    assert.match(refusesOverwrite.stderr, /Refusing to overwrite/);
+    const force = run(["generate", translatedPath, "--target", target, "--output", output, "--force"]);
+    assert.equal(force.status, 0, force.stderr);
+  }
 
   const invalid = path.join(tempRoot, "invalid.json");
   fs.writeFileSync(invalid, "{ invalid", "utf8");

@@ -9,10 +9,13 @@ import {
   validateExperienceArtifact,
   validateProjectConventions
 } from "../src/experience/index.js";
+import { translateDesignToExperience } from "../src/design/index.js";
+import { generateExperienceScaffold } from "../src/codegen/index.js";
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const experienceSchema = JSON.parse(fs.readFileSync(path.join(packageRoot, "src/contracts/experience.schema.json"), "utf8"));
 const conventionsSchema = JSON.parse(fs.readFileSync(path.join(packageRoot, "src/contracts/project-conventions.schema.json"), "utf8"));
+const designSchema = JSON.parse(fs.readFileSync(path.join(packageRoot, "src/contracts/design-source.schema.json"), "utf8"));
 
 const usage = `Noctilux CLI
 
@@ -21,6 +24,8 @@ Usage:
   noctilux validate <experience.json> [--project-conventions <file>]
   noctilux normalize <experience.json> [--output <file>]
   noctilux resolve-visual <experience.json> [--project-conventions <file>]
+  noctilux translate-design <design-source.json> [--output <experience.json>] [--force]
+  noctilux generate <experience.json> --target <react|django|laravel|rails|phoenix> --output <directory> [--flow <id>] [--state <id>] [--force]
   noctilux --help
 
 Commands:
@@ -28,6 +33,8 @@ Commands:
   validate        Validate an Experience Artifact and optional project conventions.
   normalize       Validate and print a deterministic, non-mutating normalized artifact.
   resolve-visual  Resolve per-surface visual conventions and report their provenance.
+  translate-design Translate Design Source v1.0.0 into Experience Artifact v0.2.0.
+  generate        Generate framework integration scaffolding without business logic.
 
 Validation errors are written to stderr and return exit code 1.
 `;
@@ -44,7 +51,7 @@ function optionValue(args, name) {
 function positionalArgs(args) {
   const values = [];
   for (let index = 0; index < args.length; index += 1) {
-    if (["--project-conventions", "--output"].includes(args[index])) {
+    if (["--project-conventions", "--output", "--target", "--flow", "--state"].includes(args[index])) {
       index += 1;
       continue;
     }
@@ -90,6 +97,79 @@ function readAndValidateProjectConventions(file) {
   return conventions;
 }
 
+function translateDesignFile(file) {
+  const design = readJson(file, "Design Source");
+  const result = translateDesignToExperience(design, { designSchema, experienceSchema });
+  if (!result.valid) {
+    printErrors("Design Source / translation", result.errors);
+    for (const item of result.diagnostics) {
+      console.error(`- [${item.code}] ${item.path || "/"}: ${item.message}`);
+    }
+    return null;
+  }
+  return result.artifact;
+}
+
+function translateDesignCommand(input, args) {
+  const artifact = translateDesignFile(input);
+  if (!artifact) {
+    process.exitCode = 1;
+    return;
+  }
+  const serialized = `${JSON.stringify(artifact, null, 2)}\n`;
+  const output = optionValue(args, "--output");
+  if (output) {
+    const destination = path.resolve(process.cwd(), output);
+    if (fs.existsSync(destination) && !args.includes("--force")) {
+      throw new Error(`Refusing to overwrite existing file: ${destination}. Use --force to replace it.`);
+    }
+    fs.mkdirSync(path.dirname(destination), { recursive: true });
+    fs.writeFileSync(destination, serialized, "utf8");
+    console.log(`✔ Experience Artifact written to ${destination}`);
+  } else {
+    process.stdout.write(serialized);
+  }
+}
+
+function generateCommand(input, args) {
+  const artifact = validateArtifactFile(input);
+  if (!artifact) {
+    process.exitCode = 1;
+    return;
+  }
+  const target = optionValue(args, "--target");
+  const output = optionValue(args, "--output");
+  if (!target) throw new Error("Command generate requires --target.");
+  if (!output) throw new Error("Command generate requires --output <directory>.");
+  const result = generateExperienceScaffold({
+    artifact,
+    target,
+    flowId: optionValue(args, "--flow"),
+    currentStateId: optionValue(args, "--state")
+  });
+  if (!result.valid) {
+    printErrors("Scaffold generation", result.errors);
+    process.exitCode = 1;
+    return;
+  }
+  const destination = path.resolve(process.cwd(), output);
+  const existing = result.files
+    .map((file) => path.join(destination, file.path))
+    .filter((file) => fs.existsSync(file));
+  if (existing.length && !args.includes("--force")) {
+    throw new Error(`Refusing to overwrite existing file(s): ${existing.join(", ")}. Use --force to replace them.`);
+  }
+  fs.mkdirSync(destination, { recursive: true });
+  for (const file of result.files) {
+    const targetPath = path.join(destination, file.path);
+    fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+    fs.writeFileSync(targetPath, file.content, "utf8");
+  }
+  console.log(`✔ ${target} scaffold generated in ${destination}`);
+  for (const file of result.files) console.log(`  - ${file.path}`);
+  for (const diagnostic of result.diagnostics) console.log(`  ! ${diagnostic.code}: ${diagnostic.message}`);
+}
+
 function initProject(args) {
   const force = args.includes("--force");
   const directoryArg = args.find((item) => !item.startsWith("--"));
@@ -129,7 +209,17 @@ function main() {
   }
 
   const input = positionalArgs(args)[0];
-  if (!input) throw new Error(`Command ${command} requires an Experience Artifact path.\n\n${usage}`);
+  if (!input) throw new Error(`Command ${command} requires an input file.\n\n${usage}`);
+
+  if (command === "translate-design") {
+    translateDesignCommand(input, args);
+    return;
+  }
+
+  if (command === "generate") {
+    generateCommand(input, args);
+    return;
+  }
 
   if (command === "validate") {
     const artifact = validateArtifactFile(input);
