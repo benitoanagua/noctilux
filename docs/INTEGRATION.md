@@ -1,51 +1,43 @@
 # Integración de Noctilux
 
-Noctilux aporta una identidad visual única, comportamiento reutilizable y recipes opcionales. La aplicación consumidora conserva la composición final y toda la lógica de dominio.
+Noctilux mantiene un único Experience Artifact y una identidad visual. Los renderers nativos materializan el mismo contrato en plataformas concretas; la aplicación consumidora conserva la composición de dominio, el ciclo de vida, los datos, los permisos y la ejecución de operaciones.
 
-## Web: HTML estático, SSR y bundlers
+## Targets nativos oficiales
 
-El target web utiliza los assets compartidos del Core. Para HTML estático o SSR, carga `dist/noctilux.css`, añade `class="nx-root"` al `body` o contenedor y, cuando se necesiten comportamientos, carga `dist/noctilux.iife.js` y llama `Noctilux.observe()`. Tras un render parcial o swap de htmx, vuelve a invocar `observe()`. Ver `examples/html/index.html`.
+| Target | Tecnología | Alcance |
+|---|---|---|
+| Desktop | Flutter / Dart | Windows, macOS y Linux |
+| Android | Kotlin + Jetpack Compose | Android nativo |
+| WebAssembly | Uno Platform / .NET / C# | Browser WASM |
 
-Con Vite, esbuild o webpack:
+### Flutter Desktop
 
-```js
-import "noctilux/css";
-import Noctilux from "noctilux";
-Noctilux.observe();
+Genera los tokens Dart desde packages/core con npm run generate-tokens. Dentro de packages/tokens/targets/flutter ejecuta flutter pub get, flutter analyze y flutter test.
+
+El renderer NoctiluxExperience utiliza widgets Flutter Material y materializa texto, grupos, campos, colecciones, acciones, media y separadores. Flutter está limitado a desktop; no es target Android, iOS o web.
+
+### Jetpack Compose Android
+
+Genera los tokens Kotlin desde packages/core. El módulo packages/tokens/targets/compose contiene el renderer Composable nativo, los tokens y las pruebas de resolución de transiciones. Se compila con Gradle y Android SDK. Compose Multiplatform para desktop o iOS queda fuera del alcance.
+
+### Uno Platform WebAssembly
+
+Genera los tokens .NET desde packages/core. El proyecto packages/tokens/targets/uno usa controles Microsoft.UI.Xaml de Uno Platform y está destinado a ser consumido por una aplicación Uno con target net10.0-browserwasm. No utiliza Blazor, Razor, HTML ni un renderer DOM.
+
+El renderer materializa texto, grupos, campos, colecciones, acciones, media y separadores con controles Uno/WinUI. Las acciones declaradas se devuelven al host; Noctilux no ejecuta lógica de negocio ni cambia el estado.
+
+## Scaffolding CLI
+
+```sh
+noctilux generate experience.json --target flutter-desktop --output generated/flutter
+noctilux generate experience.json --target compose-android --output generated/android
+noctilux generate experience.json --target uno-wasm --output generated/uno
 ```
 
-## React
+Los scaffolds incluyen el artefacto canónico, un entrypoint nativo, un manifiesto y responsabilidades del host. La aplicación debe validar el artefacto con el JSON Schema canónico antes de renderizar.
 
-Instala `noctilux` y `@noctilux/react`. Los componentes `Button`, `Badge`, `Modal`, `Progress`, `Toggle` y `ExperienceRenderer` utilizan las clases y contratos canónicos. Para limitador y sortable usa los atributos `data-nx-*` y llama `useNoctilux()` una vez en el layout. La aplicación conserva datos, estado, eventos y operaciones.
+## Compatibilidad web heredada
 
-## Kotlin Jetpack Compose
+Los assets CSS, HTML, Tailwind y el paquete React se conservan temporalmente por compatibilidad y transición. No son targets runtime de primera clase y no deben recibir nuevas integraciones. Su retirada requiere inventariar exports, consumidores y requisitos de migración.
 
-Los tokens canónicos se generan como valores Kotlin nativos en `packages/tokens/targets/compose`. Desde `packages/core`, ejecuta `npm run generate-tokens`; el módulo Android se compila con Gradle y Jetpack Compose. No se envuelve el renderer HTML.
-
-## Flutter
-
-Los tokens se generan como valores Dart/Flutter nativos en `packages/tokens/targets/flutter`, incluyendo `Color`, dimensiones, `Duration` y `BoxShadow`. Ejecuta `npm run generate-tokens` desde `packages/core`, luego `flutter pub get` y `flutter analyze` dentro del target.
-
-El CLI genera un componente que usa `NoctiluxExperience`, el renderer Flutter nativo. Materializa texto, grupos, campos, colecciones, acciones, media y separadores. Valida el artefacto con el schema canónico antes de renderizar. La aplicación conserva el ciclo de vida del estado, datos, permisos y ejecución de acciones.
-
-## Blazor WebAssembly
-
-Los tokens se generan como una biblioteca .NET compatible con Blazor WebAssembly en `packages/tokens/targets/blazor`. Ejecuta `npm run generate-tokens` desde `packages/core` y luego `dotnet build` dentro del target.
-
-El scaffold Razor usa `NoctiluxExperienceRenderer`, un componente Blazor que materializa texto, grupos, campos, colecciones, acciones, media y separadores. Valida el artefacto con el schema canónico antes de renderizar. La aplicación conserva el ciclo de vida del estado, datos, permisos y ejecución de acciones.
-
-## Vue, Svelte, Solid y Angular
-
-No necesitan adaptador de framework para utilizar los assets web: las clases CSS `nx-*` y los comportamientos `data-nx-*` pueden integrarse directamente. Los componentes de `@noctilux/react` son una referencia de integración, no una plantilla obligatoria.
-
-## Tailwind
-
-`presets: [require("noctilux/tailwind")]` expone colores, radios, espaciado y sombras que apuntan a las mismas variables CSS. Se puede mezclar con clases `nx-*`; el lint de zero-utility aplica solo a proyectos que adopten el contrato completo.
-
-## UI Recipes, iconos e identidad visual
-
-Importa `dist/patterns/ui-recipes.css` además de `noctilux.css` cuando se adopten las composiciones descritas en `docs/UI_RECIPES.md`. Las recipes no forman parte del bundle base.
-
-Noctilux no impone una librería de iconos. Los componentes aceptan SVG propio o elementos de librerías como Lucide, Heroicons o Phosphor.
-
-Los tokens canónicos viven en `packages/tokens/tokens.json` y se materializan por target. No hay hojas de tema alternativas ni selector de tema.
+Phoenix LiveView, Django, Laravel, Rails y Blazor independiente están fuera de alcance.
