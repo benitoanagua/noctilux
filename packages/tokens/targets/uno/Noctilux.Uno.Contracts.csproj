@@ -4,7 +4,11 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <PackageId>Noctilux.Uno.Contracts</PackageId>
     <Description>Platform-neutral Experience Artifact contracts for Noctilux Uno renderers.</Description>
   </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="ExperienceTransitionResolver.cs" />
+  </ItemGroup>
 </Project>
