@@ -2,6 +2,7 @@ using System.Text.Json;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Imaging;
 
 namespace Noctilux.Tokens;
 
@@ -159,9 +160,16 @@ public static class NoctiluxExperienceRenderer
             case "media":
                 var media = Property(element, "media");
                 var alt = media is { } mediaJson ? String(mediaJson, "alternative_text") : label;
-                if (!mediaSources.ContainsKey(id))
+                if (!mediaSources.TryGetValue(id, out var source) || string.IsNullOrWhiteSpace(source))
+                {
                     onDiagnostic?.Invoke(new("MEDIA_SOURCE_MISSING", id, "No media source was supplied."));
-                return new TextBlock { Text = alt, TextWrapping = TextWrapping.Wrap };
+                    return new TextBlock { Text = alt, TextWrapping = TextWrapping.Wrap };
+                }
+                return new Image
+                {
+                    Source = new BitmapImage(new Uri(source, UriKind.RelativeOrAbsolute)),
+                    Stretch = Stretch.Uniform
+                };
             case "separator":
                 return new Border { Height = 1, Background = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 220, 220, 220)) };
             default:
