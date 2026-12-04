@@ -24,7 +24,7 @@
 const emit = (el, name, detail) => el.dispatchEvent(new CustomEvent(name, { bubbles: true, detail }));
 const esc = (s) => { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; };
 
-let _bodyOverflow = "";
+
 
 /* ── Modal ── */
 function openModal(modal) {
@@ -42,15 +42,19 @@ function openModal(modal) {
   modal.classList.remove("nx-hidden");
   modal.dataset.nxOpen = "true";
   modal._nxReturn = document.activeElement;
+  modal._nxBodyOverflow = document.body.style.overflow;
+  modal._nxInerted = [];
 
   // inert en el resto del contenido (hermanos del modal en su contenedor)
   const parent = modal.parentNode;
   if (parent) {
     for (const child of parent.children) {
-      if (child !== modal) child.inert = true;
+      if (child !== modal) {
+        modal._nxInerted.push([child, child.inert]);
+        child.inert = true;
+      }
     }
   }
-  _bodyOverflow = document.body.style.overflow || "";
   document.body.style.overflow = "hidden";
 
   const f = modal.querySelector("[autofocus], button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
@@ -61,14 +65,10 @@ function closeModal(modal) {
   modal.classList.add("nx-hidden");
   delete modal.dataset.nxOpen;
 
-  // Quitar inert del resto del contenido
-  const parent = modal.parentNode;
-  if (parent) {
-    for (const child of parent.children) {
-      if (child !== modal) child.inert = false;
-    }
-  }
-  document.body.style.overflow = _bodyOverflow;
+  // Restaurar el estado anterior de inert y el scroll, sin borrar estados preexistentes.
+  for (const [child, wasInert] of modal._nxInerted || []) child.inert = wasInert;
+  modal._nxInerted = [];
+  document.body.style.overflow = modal._nxBodyOverflow || "";
 
   if (modal._nxReturn && modal._nxReturn.focus) modal._nxReturn.focus();
   emit(modal, "nx:close");
