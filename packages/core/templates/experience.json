@@ -1,0 +1,48 @@
+{
+  "$schema": "./node_modules/noctilux/src/contracts/experience.schema.json",
+  "schema_version": "0.2.0",
+  "id": "starter-experience",
+  "name": "Starter experience",
+  "description": "A minimal valid Noctilux Experience Artifact.",
+  "intent": {
+    "goal": "Provide a clear starting point for a product experience."
+  },
+  "surfaces": [
+    {
+      "id": "main-workspace",
+      "name": "Main workspace",
+      "role": "workspace",
+      "regions": [
+        {
+          "id": "main-content",
+          "role": "main",
+          "elements": [
+            { "id": "welcome-title", "kind": "text", "label": "Welcome" }
+          ]
+        }
+      ],
+      "states": [
+        { "id": "ready", "kind": "ready" }
+      ],
+      "visual": { "density": "comfortable" }
+    }
+  ],
+  "flows": [
+    {
+      "id": "starter-flow",
+      "name": "Starter flow",
+      "goal": "Present the initial workspace.",
+      "initial_state_id": "start",
+      "states": [
+        {
+          "id": "start",
+          "presentation": [
+            { "surface_id": "main-workspace", "presentation_state_id": "ready" }
+          ]
+        }
+      ],
+      "signals": [],
+      "transitions": []
+    }
+  ]
+}

@@ -88,7 +88,7 @@ Application-owned data, domain rules, authorization, persistence, integrations, 
 
 Read and normalize the artifact; resolve Noctilux conventions; validate structure and references; inspect target capabilities; translate the Noctilux experience into target-native implementation; report unsupported assumptions or losses; produce inspectable output. Generated output is a materialization, not automatically a replacement for the artifact.
 
-CLI/scaffold, MCP, libraries/APIs and framework adapters are interfaces over the same core model, not separate sources of truth.
+The CLI and starter scaffold are thin interfaces over the same Core model; MCP, broader libraries/APIs and design/code translators remain future interfaces, not separate sources of truth.
 
 ## Out of scope for v0.2.0
 

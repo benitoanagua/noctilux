@@ -29,6 +29,21 @@ try {
   run("npm", ["init", "-y"], consumer);
   run("npm", ["install", "--no-audit", "--no-fund", "--ignore-scripts", archive], consumer);
 
+  const cli = path.join(consumer, "node_modules/noctilux/bin/noctilux.mjs");
+  const cliExecutable = path.join(consumer, "node_modules/.bin/noctilux");
+  assert.ok(fs.existsSync(cliExecutable), "npm registers the noctilux CLI executable");
+  run(cliExecutable, ["--help"], consumer);
+  run("node", [cli, "--help"], consumer);
+  const starter = path.join(consumer, "starter");
+  run("node", [cli, "init", starter], consumer);
+  run("node", [
+    cli,
+    "validate",
+    path.join(starter, "experience.json"),
+    "--project-conventions",
+    path.join(starter, "noctilux.conventions.json")
+  ], consumer);
+
   const smoke = String.raw`
     const assert = require("node:assert/strict");
     const cjs = require("noctilux");
@@ -50,7 +65,7 @@ try {
     });
   `;
   run("node", ["-e", smoke], consumer);
-  console.log("✔ External consumer can install Noctilux and load CommonJS, ESM, CSS, tokens, Tailwind and project conventions schema");
+  console.log("✔ External consumer can install Noctilux and load CommonJS, ESM, CSS, tokens, Tailwind, project conventions schema and CLI scaffold");
 } finally {
   fs.rmSync(tempRoot, { recursive: true, force: true });
 }
