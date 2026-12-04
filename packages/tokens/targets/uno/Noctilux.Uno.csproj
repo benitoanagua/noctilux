@@ -4,10 +4,13 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <PackageId>Noctilux.Uno</PackageId>
     <Description>Native Uno Platform materializer for Noctilux Experience Artifacts.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="NoctiluxExperienceRenderer.cs" />
+    <Compile Include="NoctiluxTokens.cs" Condition="Exists('NoctiluxTokens.cs')" />
     <PackageReference Include="Uno.WinUI" Version="7.0.29" />
     <ProjectReference Include="Noctilux.Uno.Contracts.csproj" />
   </ItemGroup>
