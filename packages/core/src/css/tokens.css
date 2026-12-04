@@ -1,103 +1,137 @@
-/* ═══════════════════════════════════════════════════════════════════
-   Noctilux — Tokens (fuente única de verdad)
-   Contrato: esta es la única fuente de identidad visual de Noctilux.
-   La línea visual de referencia es Red-Mini. No crear temas alternativos
-   ni sobrescribir estos tokens para cambiar de marca.
-   ═══════════════════════════════════════════════════════════════════ */
+/* ════════════════════════════════════════════════════════════════════
+   Noctilux — Tokens (GENERADO desde packages/tokens/tokens.json).
+   No editar a mano; regenerar con `npm run generate-tokens`.
+   Formato DTCG (W3C Design Tokens). Niveles: primitives → semantic → component.
+   ════════════════════════════════════════════════════════════════════ */
+
 :root {
-  /* ── Marca / acentos (canales RGB para poder usar alpha) ── */
-  --nx-accent-rgb: 37 211 102;
-  --nx-info-rgb: 52 183 241;
-  --nx-danger-rgb: 255 75 75;
-  --nx-warning-rgb: 245 158 11;
-  --nx-muted-rgb: 134 150 160;
-  --nx-ink-rgb: 255 255 255;
-  --nx-surface-rgb: 17 27 33;
-  --nx-bg-rgb: 11 20 26;
-  --nx-shadow-rgb: 0 0 0;
+  --nx-color-primitive-ink: rgb(255 255 255);
+  --nx-color-primitive-surface: rgb(17 27 33);
+  --nx-color-primitive-bg: rgb(11 20 26);
+  --nx-color-primitive-shadow: rgb(0 0 0);
+  --nx-color-primitive-accent: rgb(37 211 102);
+  --nx-color-primitive-accentStrong: rgb(0 168 132);
+  --nx-color-primitive-info: rgb(52 183 241);
+  --nx-color-primitive-danger: rgb(255 75 75);
+  --nx-color-primitive-warning: rgb(245 158 11);
+  --nx-color-primitive-muted: rgb(134 150 160);
+  --nx-color-primitive-data1: rgb(37 211 102);
+  --nx-color-primitive-data2: rgb(52 183 241);
+  --nx-color-primitive-data3: rgb(168 85 247);
+  --nx-color-primitive-data4: rgb(59 130 246);
+  --nx-color-primitive-data5: rgb(234 179 8);
+  --nx-color-primitive-data6: rgb(6 182 212);
+  --nx-color-primitive-data7: rgb(236 72 153);
+  --nx-color-primitive-data8: rgb(139 92 246);
+  --nx-color-semantic-text: rgb(255 255 255);
+  --nx-color-semantic-textMuted: rgb(134 150 160);
+  --nx-color-semantic-textOnAccentStrong: rgb(11 20 26);
+  --nx-color-semantic-surface: rgb(17 27 33);
+  --nx-color-semantic-surface2: [object Object];
+  --nx-color-semantic-bg: rgb(11 20 26);
+  --nx-color-semantic-accent: rgb(37 211 102);
+  --nx-color-semantic-accentStrong: rgb(0 168 132);
+  --nx-color-semantic-info: rgb(52 183 241);
+  --nx-color-semantic-danger: rgb(255 75 75);
+  --nx-color-semantic-warning: rgb(245 158 11);
+  --nx-color-semantic-borderControl: rgb(74 101 116);
+  --nx-color-semantic-borderDivider: rgb(42 57 66);
+  --nx-color-semantic-borderSubtle: rgb(255 255 255 / 0.06);
+  --nx-color-semantic-shadow: rgb(0 0 0);
+  --nx-color-component-buttonPrimaryBg: rgb(0 168 132);
+  --nx-color-component-buttonPrimaryText: rgb(11 20 26);
+  --nx-color-component-buttonSecondaryBg: [object Object];
+  --nx-color-component-buttonSecondaryBorder: rgb(74 101 116);
+  --nx-color-component-buttonSecondaryText: rgb(255 255 255);
+  --nx-color-component-buttonGhostBorder: rgb(37 211 102);
+  --nx-color-component-buttonGhostText: rgb(37 211 102);
+  --nx-color-component-buttonDangerBg: rgb(255 75 75);
+  --nx-color-component-buttonDangerText: rgb(255 255 255);
+  --nx-color-component-inputBg: [object Object];
+  --nx-color-component-inputBorder: rgb(74 101 116);
+  --nx-color-component-inputText: rgb(255 255 255);
+  --nx-color-component-inputFocusRing: rgb(37 211 102);
+  --nx-color-component-modalSurface: rgb(17 27 33);
+  --nx-color-component-modalBorder: rgb(74 101 116);
+  --nx-color-component-toastSurface: rgb(17 27 33);
+  --nx-color-component-statCardSurface: rgb(17 27 33);
+  --nx-color-component-cardSurface: rgb(17 27 33);
+  --nx-sizing-primitive-spaceXs: 8px;
+  --nx-sizing-primitive-spaceSm: 16px;
+  --nx-sizing-primitive-spaceMd: 24px;
+  --nx-sizing-primitive-spaceLg: 32px;
+  --nx-sizing-primitive-spaceXl: 48px;
+  --nx-sizing-primitive-space2Xl: 64px;
+  --nx-sizing-primitive-space3Xl: 96px;
+  --nx-sizing-primitive-radiusXs: 4px;
+  --nx-sizing-primitive-radiusSm: 8px;
+  --nx-sizing-primitive-radius: 12px;
+  --nx-sizing-primitive-radiusLg: 20px;
+  --nx-sizing-primitive-radiusPill: 100px;
+  --nx-sizing-primitive-borderWidth: 1px;
+  --nx-sizing-primitive-borderWidthControl: 1.5px;
+  --nx-sizing-primitive-textMicro: 9px;
+  --nx-sizing-primitive-textTech: 10px;
+  --nx-sizing-primitive-textLabel: 11px;
+  --nx-sizing-primitive-textSm: 12px;
+  --nx-sizing-primitive-textBody: 14px;
+  --nx-sizing-primitive-textLg: 16px;
+  --nx-sizing-semantic-spaceXs: 8px;
+  --nx-sizing-semantic-spaceSm: 16px;
+  --nx-sizing-semantic-spaceMd: 24px;
+  --nx-sizing-semantic-spaceLg: 32px;
+  --nx-sizing-semantic-spaceXl: 48px;
+  --nx-sizing-semantic-space2Xl: 64px;
+  --nx-sizing-semantic-space3Xl: 96px;
+  --nx-sizing-semantic-radiusXs: 4px;
+  --nx-sizing-semantic-radiusSm: 8px;
+  --nx-sizing-semantic-radius: 12px;
+  --nx-sizing-semantic-radiusLg: 20px;
+  --nx-sizing-semantic-radiusPill: 100px;
+  --nx-sizing-semantic-borderWidth: 1px;
+  --nx-sizing-semantic-borderWidthControl: 1.5px;
+  --nx-sizing-semantic-textMicro: 9px;
+  --nx-sizing-semantic-textTech: 10px;
+  --nx-sizing-semantic-textLabel: 11px;
+  --nx-sizing-semantic-textSm: 12px;
+  --nx-sizing-semantic-textBody: 14px;
+  --nx-sizing-semantic-textLg: 16px;
+  --nx-sizing-component-zModal: 1000px;
+  --nx-sizing-component-zBackdrop: 999px;
+  --nx-sizing-component-zToast: 10000px;
+  --nx-sizing-component-breakpointSm: 640px;
+  --nx-sizing-component-breakpointMd: 768px;
+  --nx-sizing-component-breakpointLg: 1024px;
+  --nx-motion-primitive-durationInstant: 100ms;
+  --nx-motion-primitive-durationFast: 150ms;
+  --nx-motion-primitive-durationBase: 250ms;
+  --nx-motion-primitive-durationSlow: 400ms;
+  --nx-motion-primitive-easeStd: cubic-bezier(0.4, 0, 0.2, 1);
+  --nx-motion-primitive-easeElastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --nx-motion-primitive-easeBounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --nx-motion-semantic-durationInstant: 100ms;
+  --nx-motion-semantic-durationFast: 150ms;
+  --nx-motion-semantic-durationBase: 250ms;
+  --nx-motion-semantic-durationSlow: 400ms;
+  --nx-motion-semantic-easeStd: cubic-bezier(0.4, 0, 0.2, 1);
+  --nx-motion-semantic-easeElastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --nx-motion-semantic-easeBounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --nx-shadow-component-glowSm: 0px 0px 10px 0px rgb(37 211 102 / 1);
+  --nx-shadow-component-glowMd: 0px 0px 20px 0px rgb(37 211 102 / 1);
+  --nx-shadow-component-glowLg: 0px 0px 40px 0px rgb(37 211 102 / 1);
+  --nx-shadow-component-focusRing: 0px 0px 0px 3px rgb(37 211 102 / 1);
+  --nx-shadow-component-modalShadow: 0px 20px 60px 0px rgb(0 0 0 / 1);
+  --nx-shadow-component-backdrop: 0px 0px 0px 0px rgb(0 0 0 / 1);
+  --nx-font-semantic-sans: ["Geist","ui-sans-serif","system-ui","sans-serif"];
+  --nx-font-semantic-mono: ["Geist Mono","ui-monospace","SFMono-Regular","monospace"];
+  --nx-font-semantic-display: ["Geist","ui-sans-serif","system-ui","sans-serif"];
 
-  --nx-accent: rgb(var(--nx-accent-rgb));
-  --nx-accent-strong: #00A884;
-  --nx-info: rgb(var(--nx-info-rgb));
-  --nx-danger: rgb(var(--nx-danger-rgb));
-  --nx-warning: rgb(var(--nx-warning-rgb));
-  --nx-on-accent: var(--nx-bg);
-
-  /* ── Superficies ── */
-  --nx-bg: rgb(var(--nx-bg-rgb));
-  --nx-surface: rgb(var(--nx-surface-rgb));
-  --nx-surface-2: #1A2730;
-  --nx-bubble-out: #005C4B;
-  --nx-bubble-in: #202C33;
-
-  /* ── Texto y bordes ── */
-  --nx-text: #E9EDEF;
-  --nx-muted: rgb(var(--nx-muted-rgb));
-  --nx-muted-dim: rgb(var(--nx-muted-rgb) / 0.7);
-  --nx-border: #2A3942;
-  --nx-border-subtle: rgb(var(--nx-ink-rgb) / 0.06);
-
-  /* Compatibilidad de widgets extraídos de Red-Mini: alias, no nueva fuente de verdad. */
-  --nx-divider-subtle: var(--nx-border-subtle);
-  --nx-text-dim: var(--nx-muted-dim);
-  --nx-card-surface: var(--nx-surface);
-  --nx-bento-glow: var(--nx-accent);
-
-  /* ── Paleta de datos (bento / gráficos); no semántica ── */
-  --nx-data-1: var(--nx-accent);
-  --nx-data-2: var(--nx-info);
-  --nx-data-3: #a855f7;
-  --nx-data-4: #3b82f6;
-  --nx-data-5: #eab308;
-  --nx-data-6: #06b6d4;
-  --nx-data-7: #ec4899;
-  --nx-data-8: #8b5cf6;
-
-  /* ── Glow y foco ── */
-  --nx-glow-sm: 0 0 10px rgb(var(--nx-accent-rgb) / 0.25);
-  --nx-glow-md: 0 0 20px rgb(var(--nx-accent-rgb) / 0.35);
-  --nx-glow-lg: 0 0 40px rgb(var(--nx-accent-rgb) / 0.20);
-  --nx-focus-ring: 0 0 0 3px rgb(var(--nx-accent-rgb) / 0.15);
-
-  /* ── Tipografía ── */
-  --nx-font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
-  --nx-font-display: var(--nx-font-sans);
-  --nx-font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
-
-  /* Escala tipográfica */
-  --nx-text-micro: 9px;
-  --nx-text-tech: 10px;
-  --nx-text-label: 11px;
-  --nx-text-sm: 12px;
-  --nx-text-body: 14px;
-  --nx-text-lg: 16px;
-
-  /* ── Geometría ── */
-  --nx-radius-xs: 4px;
-  --nx-radius-sm: 8px;
-  --nx-radius: 12px;
-  --nx-radius-lg: 20px;
-  --nx-radius-pill: 100px;
-
-  /* ── Movimiento ── */
-  --nx-dur-instant: 100ms;
-  --nx-dur-fast: 150ms;
-  --nx-dur-base: 250ms;
-  --nx-dur-slow: 400ms;
-  --nx-ease-std: cubic-bezier(0.4, 0, 0.2, 1);
-  --nx-ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --nx-ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
-
-  /* ── Espaciado (base 8px) ── */
-  --nx-space-xs: 8px;
-  --nx-space-sm: 16px;
-  --nx-space-md: 24px;
-  --nx-space-lg: 32px;
-  --nx-space-xl: 48px;
-  --nx-space-2xl: 64px;
-  --nx-space-3xl: 96px;
+  /* Reduced motion: colapsar duraciones y desactivar animaciones continuas */
+  @media (prefers-reduced-motion: reduce) {
+    --nx-motion-semantic-durationInstant: 1ms;
+    --nx-motion-semantic-durationFast: 1ms;
+    --nx-motion-semantic-durationBase: 1ms;
+    --nx-motion-semantic-durationSlow: 1ms;
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :root { --nx-dur-fast: 1ms; --nx-dur-base: 1ms; --nx-dur-slow: 1ms; }
-}
