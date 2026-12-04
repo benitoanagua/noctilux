@@ -11,7 +11,7 @@ import path from "node:path";
 const ROOT = path.resolve("..");
 const SRC = path.join(ROOT, "tokens", "tokens.json");
 const DIST_WEB = path.resolve("src/css");
-const DIST_COMPOSE_DIR = path.resolve("../compose/src/main/kotlin/noctilux/tokens");
+const DIST_COMPOSE_DIR = path.resolve("../tokens/targets/compose");
 const REPORT = path.resolve("GENERATION_REPORT.md");
 const DIST = path.resolve("dist");
 
@@ -193,11 +193,8 @@ module.exports = { theme: { extend: {
 }
 
 function emitCompose() {
+  fs.mkdirSync(DIST_COMPOSE_DIR, { recursive: true });
   const composePath = path.join(DIST_COMPOSE_DIR, "NoctiluxTokens.kt");
-  if (!fs.existsSync(DIST_COMPOSE_DIR)) {
-    note("compose", "all", "all", `directorio de destino no existe: ${DIST_COMPOSE_DIR} (target documentado, no implementado)`);
-    return;
-  }
   const kt = [];
   kt.push("package noctilux.tokens");
   kt.push("");
@@ -264,12 +261,27 @@ function emitCompose() {
       const v = resolveShadow(tokenValue(token));
       if (v.blur !== undefined) {
         shadowEmitted = true;
+        note("compose", "shadow", name, "No hay equivalente directo en Compose Elevation; se documenta como comentario, traducir manualmente");
         kt.push(`    // ${name}: color=${v.color}, blur=${v.blur}, spread=${v.spread}, offset=(${v.offsetX},${v.offsetY}), opacity=${v.opacity}`);
       }
     }
   }
   if (!shadowEmitted) kt.push("    // Ningún shadow definido.");
   kt.push("  }");
+
+  // Fuentes: Compose usa FontFamily, no un string CSS plano; no se emiten automáticamente.
+  for (const [name] of Object.entries(tokens.font.semantic ?? {})) {
+    note("compose", "font", name, "Compose usa androidx.compose.ui.text.FontFamily; no hay equivalente directo a font-family CSS");
+  }
+
+  // Easings: Compose usa clases como FastOutLinearInEasing, no cadenas cubic-bezier.
+  for (const [name] of Object.entries(tokens.motion.semantic ?? {})) {
+    const token = tokens.motion.semantic[name];
+    if (token && token.$type === "easing") {
+      note("compose", "motion", name, "Compose no usa cadenas cubic-bezier; traducir a easing de Compose manualmente");
+    }
+  }
+
   kt.push("}");
   kt.push("");
 

@@ -11,6 +11,12 @@ const dom = new JSDOM(`<body class="nx-root">
 const w = dom.window; w.eval(fs.readFileSync("dist/noctilux.iife.js", "utf8"));
 const N = w.Noctilux; assert.equal(typeof N.mount, "function"); N.mount();
 const $ = (s) => w.document.querySelector(s);
+
+// ── Toast: role / aria-live (comprobar antes del autocierre de 20ms) ──
+const toastEl = $("#toast");
+assert.ok(toastEl, "toast existe");
+assert.equal(toastEl.getAttribute("role"), "status", "toast role=status");
+assert.equal(toastEl.getAttribute("aria-live"), "polite", "toast aria-live=polite");
 $("#o").click(); assert.ok(!$("#m").classList.contains("nx-hidden"), "modal abre");
 $("[data-nx-modal-close]").click(); assert.ok($("#m").classList.contains("nx-hidden"), "modal cierra");
 $("#o").click(); $("#m").dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); w.document.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape" }));
@@ -24,4 +30,75 @@ await new Promise((r) => setTimeout(r, 60)); assert.equal($("#toast"), null, "to
 N.mount(); N.mount(); assert.equal(w.document.querySelectorAll(".nx-input-limiter-badge").length, 1, "mount idempotente");
 const progressCss = fs.readFileSync("src/css/components/progress.css", "utf8");
 assert.match(progressCss, /\.nx-progress-fill\s*\{[^}]*background:\s*var\(--nx-color-accent\)/s, "progress default uses accent fill");
-console.log("✔ 9 comportamientos OK");
+
+// ── Toast error: role=alert, aria-live=assertive ──
+const toastErr = w.document.createElement("div");
+toastErr.id = "toast-err"; toastErr.dataset.nxToastError = "true"; toastErr.dataset.nxToast = "99999";
+toastErr.textContent = "error de prueba";
+w.document.body.appendChild(toastErr);
+N.mount();
+assert.equal($("#toast-err").getAttribute("role"), "alert", "toast error role=alert");
+assert.equal($("#toast-err").getAttribute("aria-live"), "assertive", "toast error aria-live=assertive");
+w.document.body.removeChild(toastErr);
+
+// Toast con acción no autocierra
+const toastAct = w.document.createElement("div");
+toastAct.id = "toast-act"; toastAct.dataset.nxToast = "20";
+toastAct.innerHTML = "<button>Accionar</button>";
+w.document.body.appendChild(toastAct);
+N.mount();
+await new Promise((r) => setTimeout(r, 50));
+assert.ok(w.document.getElementById("toast-act"), "toast con acción no autocierra");
+w.document.body.removeChild(toastAct);
+
+// ── Modal: role / aria-modal / nombre ──
+assert.equal($("#m").getAttribute("role"), "dialog", "modal role=dialog");
+assert.equal($("#m").getAttribute("aria-modal"), "true", "modal aria-modal=true");
+
+// Modal sin nombre accesible: debería asignar aria-labelledby a un título interno
+const m2 = w.document.createElement("div");
+m2.id = "m2"; m2.className = "nx-modal-root nx-hidden";
+m2.innerHTML = "<h3 id='t2'>Título modal</h3><button data-nx-modal-close>x</button>";
+w.document.body.appendChild(m2);
+const btn2 = w.document.createElement("button");
+btn2.id = "o2"; btn2.dataset.nxModalOpen = "#m2"; btn2.textContent = "abrir m2";
+w.document.body.appendChild(btn2);
+N.mount();
+btn2.click();
+assert.ok($("#m2").getAttribute("aria-labelledby"), "modal sin nombre asigna aria-labelledby");
+assert.ok(!$("#m2").classList.contains("nx-hidden"), "m2 abre");
+$("#m2").querySelector("[data-nx-modal-close]").click();  // cerrar m2
+assert.ok($("#m2").classList.contains("nx-hidden"), "m2 cierra");
+w.document.body.removeChild(m2);
+w.document.body.removeChild(btn2);
+
+// ── Modal: inert en fondo y bloqueo de scroll ──
+$("#o").click();
+assert.ok(!$("#m").classList.contains("nx-hidden"), "modal abre para inert");
+const nonModal = [...w.document.body.children].find((c) => c.id !== "m" && c.id !== "o");
+if (nonModal) {
+  assert.ok(nonModal.inert, "hermano del modal tiene inert=true");
+}
+assert.equal(w.document.body.style.overflow, "hidden", "bloqueo scroll del cuerpo");
+$("[data-nx-modal-close]").click();
+if (nonModal) {
+  assert.ok(!nonModal.inert, "hermano del modal inert=false al cerrar");
+}
+assert.equal(w.document.body.style.overflow, "", "scroll restaurado al cerrar");
+
+// ── Sortable por teclado (Alt+↑/↓) ──
+let gotKb; $("#s").addEventListener("nx:reorder", (e) => (gotKb = e.detail));
+// Enfocar ítem 'a' y mover hacia abajo con Alt+↓
+const itemA = $("#a");
+itemA.focus();
+const evDown = new w.KeyboardEvent("keydown", { key: "ArrowDown", altKey: true, bubbles: true });
+itemA.dispatchEvent(evDown);
+assert.deepEqual(JSON.parse(JSON.stringify(gotKb)), { oldIndex: 0, newIndex: 1 }, "sortable teclado Alt+↓ reordena");
+
+function liveRegionText() {
+  const live = $("#s").querySelector("[aria-live]");
+  return live ? live.textContent : "";
+}
+assert.equal(liveRegionText(), "Elemento movido de la posición 1 a la 2", "sortable anuncia por aria-live");
+
+console.log("✔ 16 comportamientos OK (9 base + 7 a11y)");
