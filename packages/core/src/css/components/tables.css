@@ -14,14 +14,14 @@
 }
 
 .nx-table thead tr {
-  background: rgb(var(--nx-shadow-rgb) / 0.2);
+  background: rgb(var(--nx-color-primitive-shadow) / 0.2);
 }
 
 .nx-table th {
   padding: 14px 20px;
-  border-bottom: 1.5px solid var(--nx-border);
-  color: var(--nx-muted);
-  font-family: var(--nx-font-mono);
+  border-bottom: 1.5px solid var(--nx-color-semantic-borderDivider);
+  color: var(--nx-color-primitive-muted);
+  font-family: var(--nx-font-semantic-mono);
   font-size: 10px;
   font-weight: 850;
   text-transform: uppercase;
@@ -31,27 +31,27 @@
 
 .nx-table td {
   padding: 12px 20px;
-  color: var(--nx-text);
+  color: var(--nx-color-semantic-text);
   font-size: 14px;
-  border-bottom: 1px solid var(--nx-border);
-  transition: background var(--nx-dur-fast) var(--nx-ease-std);
+  border-bottom: 1px solid var(--nx-color-semantic-borderDivider);
+  transition: background var(--nx-motion-semantic-durationFast) var(--nx-motion-semantic-easeStd);
   vertical-align: middle;
   height: 64px;
 }
 
 /* Base row style */
 .nx-neon-row {
-  transition: all var(--nx-dur-fast) var(--nx-ease-std);
+  transition: all var(--nx-motion-semantic-durationFast) var(--nx-motion-semantic-easeStd);
 }
 
 .nx-neon-row:hover {
-  background: rgb(var(--nx-shadow-rgb) / 0.25);
+  background: rgb(var(--nx-color-primitive-shadow) / 0.25);
 }
 
 /* Use a simple left border on the first cell for the kinetic accent */
 .nx-neon-row td:first-child {
-  border-left: 0 solid var(--nx-accent);
-  transition: border-width var(--nx-dur-fast) var(--nx-ease-std);
+  border-left: 0 solid var(--nx-color-primitive-accent);
+  transition: border-width var(--nx-motion-semantic-durationFast) var(--nx-motion-semantic-easeStd);
 }
 
 .nx-neon-row:hover td:first-child {
@@ -75,10 +75,10 @@
 
 /* Table Index Styling */
 .nx-table-index-text {
-  font-family: var(--nx-font-mono);
+  font-family: var(--nx-font-semantic-mono);
   font-size: 10px;
   font-weight: 800;
-  color: var(--nx-accent);
+  color: var(--nx-color-primitive-accent);
   opacity: 0.4;
   letter-spacing: 0.05em;
 }
@@ -99,23 +99,22 @@
 /* Inputs Ghost Premium */
 .nx-edit-input-glow, .nx-edit-select-glow {
   width: 100%;
-  background: rgb(var(--nx-accent-rgb) / 0.05) !important;
-  border: 1px solid rgb(var(--nx-accent-rgb) / 0.2) !important;
+  background: rgb(var(--nx-color-primitive-accent) / 0.05) !important;
+  border: 1px solid rgb(var(--nx-color-primitive-accent) / 0.2) !important;
   border-radius: 6px;
-  color: var(--nx-accent);
-  font-family: var(--nx-font-sans);
+  color: var(--nx-color-primitive-accent);
+  font-family: var(--nx-font-semantic-sans);
   font-size: 0.85rem;
   font-weight: 500;
   height: 32px;
   padding: 0 10px;
-  outline: none;
-  transition: all 0.2s ease;
+  transition: all var(--nx-motion-semantic-durationFast) var(--nx-motion-semantic-easeStd);
 }
 
 .nx-edit-input-glow:focus, .nx-edit-select-glow:focus {
-  background: rgb(var(--nx-accent-rgb) / 0.1) !important;
-  border-color: var(--nx-accent) !important;
-  box-shadow: 0 0 10px rgb(var(--nx-accent-rgb) / 0.15);
+  background: rgb(var(--nx-color-primitive-accent) / 0.1) !important;
+  border-color: var(--nx-color-primitive-accent) !important;
+  box-shadow: 0 0 10px rgb(var(--nx-color-primitive-accent) / 0.15);
 }
 
 .nx-edit-select-glow {
@@ -130,33 +129,28 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgb(var(--nx-danger-rgb) / 0.08);
+  background: rgb(var(--nx-color-primitive-danger) / 0.08);
   padding: 4px 4px 4px 14px;
   border-radius: 10px;
-  border: 1px solid rgb(var(--nx-danger-rgb) / 0.2);
-  animation: slideInRight 0.2s ease-out;
+  border: 1px solid rgb(var(--nx-color-primitive-danger) / 0.2);
+  animation: fadeIn var(--nx-motion-semantic-durationFast) var(--nx-motion-semantic-easeStd);
 }
 
 .nx-confirm-text {
-  font-family: var(--nx-font-mono);
+  font-family: var(--nx-font-semantic-mono);
   font-size: 0.7rem;
   font-weight: 800;
-  color: var(--nx-danger);
+  color: var(--nx-color-primitive-danger);
   letter-spacing: 0.05em;
-}
-
-@keyframes slideInRight {
-  from { opacity: 0; transform: translateX(10px); }
-  to { opacity: 1; transform: translateX(0); }
 }
 
 /* Estados de Fila */
 .nx-row-editing {
-  background: rgb(var(--nx-accent-rgb) / 0.03) !important;
-  border-left: 3px solid var(--nx-accent) !important;
+  background: rgb(var(--nx-color-primitive-accent) / 0.03) !important;
+  border-left: 3px solid var(--nx-color-primitive-accent) !important;
 }
 
 .nx-row-confirming {
-  background: rgb(var(--nx-danger-rgb) / 0.03) !important;
-  border-left: 3px solid var(--nx-danger) !important;
+  background: rgb(var(--nx-color-primitive-danger) / 0.03) !important;
+  border-left: 3px solid var(--nx-color-primitive-danger) !important;
 }

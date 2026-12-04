@@ -5,15 +5,15 @@
 */
 
 .nx-form-group {
-  margin-bottom: var(--nx-space-md);
+  margin-bottom: var(--nx-sizing-semantic-spaceMd);
 }
 
 .nx-form-label {
   display: block;
-  margin-bottom: var(--nx-space-xs);
-  font-family: var(--nx-font-mono);
+  margin-bottom: var(--nx-sizing-semantic-spaceXs);
+  font-family: var(--nx-font-semantic-mono);
   font-size: 11px;
-  color: var(--nx-muted);
+  color: var(--nx-color-primitive-muted);
   text-transform: uppercase;
   letter-spacing: 0.15em;
 }
@@ -25,16 +25,15 @@
 .nx-textarea {
   display: block;
   width: 100%;
-  background: var(--nx-surface-2);
-  border: 1.5px solid var(--nx-border);
+  background: var(--nx-color-semantic-surface2);
+  border: 1.5px solid var(--nx-color-semantic-borderControl);
   border-radius: 12px;
   padding: 12px 16px;
-  color: var(--nx-text);
-  font-family: var(--nx-font-sans);
+  color: var(--nx-color-semantic-text);
+  font-family: var(--nx-font-semantic-sans);
   font-size: 14px;
   line-height: 1.2;
-  outline: none;
-  transition: all var(--nx-dur-base) var(--nx-ease-std);
+  transition: all var(--nx-motion-semantic-durationBase) var(--nx-motion-semantic-easeStd);
   box-sizing: border-box;
   /* Force unified box model */
   margin: 0;
@@ -44,23 +43,23 @@
 .nx-input:focus,
 .nx-select:focus,
 .nx-textarea:focus {
-  border-color: var(--nx-accent);
-  box-shadow: var(--nx-focus-ring);
+  border-color: var(--nx-color-primitive-accent);
+  box-shadow: var(--nx-shadow-component-focusRing);
 }
 
 .nx-form-control::placeholder {
-  color: rgb(var(--nx-muted-rgb) / 0.7);
+  color: rgb(var(--nx-color-primitive-muted) / 0.7);
   /* Increased opacity for better readability */
 }
 
 .nx-radio-group {
   display: flex;
-  background: var(--nx-surface-2);
+  background: var(--nx-color-semantic-surface2);
   padding: 4px;
   border-radius: 12px;
-  border: 1px solid var(--nx-border);
+  border: 1px solid var(--nx-color-semantic-borderDivider);
   gap: 4px;
-  margin-bottom: var(--nx-space-md);
+  margin-bottom: var(--nx-sizing-semantic-spaceMd);
 }
 
 .nx-radio-label {
@@ -69,29 +68,29 @@
   padding: 10px;
   border-radius: 8px;
   cursor: pointer;
-  font-family: var(--nx-font-sans);
+  font-family: var(--nx-font-semantic-sans);
   font-size: 13px;
   font-weight: 500;
-  color: var(--nx-muted);
-  transition: all var(--nx-dur-fast) var(--nx-ease-std);
+  color: var(--nx-color-primitive-muted);
+  transition: all var(--nx-motion-semantic-durationFast) var(--nx-motion-semantic-easeStd);
 }
 
 .nx-radio-label.nx-active {
-  background: var(--nx-accent);
-  color: var(--nx-bg);
+  background: var(--nx-color-primitive-accent);
+  color: var(--nx-color-primitive-bg);
 }
 
 /* ─── NEW SEMANTIC CORE ─── */
 .nx-fieldset-group {
-  margin-bottom: var(--nx-space-xs);
+  margin-bottom: var(--nx-sizing-semantic-spaceXs);
 }
 
 .nx-fieldset-label {
   display: block;
-  margin-bottom: var(--nx-space-xs);
-  font-family: var(--nx-font-mono);
+  margin-bottom: var(--nx-sizing-semantic-spaceXs);
+  font-family: var(--nx-font-semantic-mono);
   font-size: 11px;
-  color: var(--nx-muted);
+  color: var(--nx-color-primitive-muted);
   text-transform: uppercase;
   letter-spacing: 0.15em;
 }
@@ -102,7 +101,7 @@
   gap: 8px;
   margin-top: 6px;
   font-size: 13px;
-  color: var(--nx-danger);
+  color: var(--nx-color-primitive-danger);
 }
 
 .nx-error-icon {
@@ -118,19 +117,19 @@
   /* Firefox compatibility */
   width: 20px;
   height: 20px;
-  background: var(--nx-surface-2);
-  border: 1.5px solid var(--nx-border);
+  background: var(--nx-color-semantic-surface2);
+  border: 1.5px solid var(--nx-color-semantic-borderControl);
   border-radius: 6px;
   cursor: pointer;
   position: relative;
-  transition: all 0.2s;
+  transition: all var(--nx-motion-semantic-durationFast);
   vertical-align: middle;
 }
 
 .nx-checkbox-neon:checked {
-  background: var(--nx-accent);
-  border-color: var(--nx-accent);
-  box-shadow: 0 0 10px rgb(var(--nx-accent-rgb) / 0.3);
+  background: var(--nx-color-primitive-accent);
+  border-color: var(--nx-color-primitive-accent);
+  box-shadow: 0 0 10px rgb(var(--nx-color-primitive-accent) / 0.3);
 }
 
 .nx-checkbox-neon:checked::after {
@@ -139,7 +138,7 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  color: var(--nx-bg);
+  color: var(--nx-color-primitive-bg);
   font-size: 12px;
   font-weight: 900;
 }
@@ -147,14 +146,14 @@
 /* ─── NEON TOGGLE ROW (Standardized) ─── */
 .nx-neon-toggle-row {
   padding: 12px 16px;
-  background: rgb(var(--nx-ink-rgb) / 0.03);
+  background: rgb(var(--nx-color-primitive-ink) / 0.03);
   border-radius: 12px;
   border: none;
-  transition: background var(--nx-dur-base) var(--nx-ease-std);
+  transition: background var(--nx-motion-semantic-durationBase) var(--nx-motion-semantic-easeStd);
 }
 
 .nx-neon-toggle-row:hover {
-  background: rgb(var(--nx-ink-rgb) / 0.05);
+  background: rgb(var(--nx-color-primitive-ink) / 0.05);
 }
 
 .nx-checkbox-label {
@@ -168,7 +167,7 @@
 .nx-checkbox-label-text {
   font-size: 14px;
   font-weight: 500;
-  color: var(--nx-text);
+  color: var(--nx-color-semantic-text);
   line-height: 1.2;
 }
 
@@ -178,19 +177,19 @@
   width: 100%;
   display: flex;
   align-items: center;
-  background: var(--nx-surface);
-  border: 1.5px solid var(--nx-border);
+  background: var(--nx-color-primitive-surface);
+  border: 1.5px solid var(--nx-color-semantic-borderControl);
   border-radius: 12px;
   height: 48px;
   box-sizing: border-box;
-  transition: all var(--nx-dur-base) var(--nx-ease-std);
+  transition: all var(--nx-motion-semantic-durationBase) var(--nx-motion-semantic-easeStd);
   overflow: hidden;
 }
 
 .nx-input-icon-group:focus-within {
-  border-color: var(--nx-accent);
-  background: var(--nx-surface-2);
-  box-shadow: var(--nx-focus-ring);
+  border-color: var(--nx-color-primitive-accent);
+  background: var(--nx-color-semantic-surface2);
+  box-shadow: var(--nx-shadow-component-focusRing);
 }
 
 .nx-input-icon-group input,
@@ -203,10 +202,9 @@
   border: none !important;
   padding: 0 16px 0 48px !important;
   /* Unified left padding */
-  color: var(--nx-text) !important;
-  font-family: var(--nx-font-sans) !important;
+  color: var(--nx-color-semantic-text) !important;
+  font-family: var(--nx-font-semantic-sans) !important;
   font-size: 14px !important;
-  outline: none !important;
   appearance: none !important;
   box-shadow: none !important;
   box-sizing: border-box !important;
@@ -229,10 +227,10 @@
   align-items: center !important;
   /* Perfect vertical center */
   justify-content: center !important;
-  color: var(--nx-muted);
+  color: var(--nx-color-primitive-muted);
   pointer-events: none;
   z-index: 5;
-  transition: color var(--nx-dur-base);
+  transition: color var(--nx-motion-semantic-durationBase);
   width: 18px !important;
 }
 
@@ -249,7 +247,7 @@
 }
 
 .nx-input-icon-group:focus-within .nx-leading-icon {
-  color: var(--nx-accent);
+  color: var(--nx-color-primitive-accent);
 }
 
 .nx-input-icon-group .nx-trailing-icon {
@@ -257,7 +255,7 @@
   right: 16px;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--nx-muted);
+  color: var(--nx-color-primitive-muted);
   pointer-events: none;
   width: 16px;
   height: 16px;
@@ -266,7 +264,7 @@
 }
 
 .nx-input-icon-group:focus-within .nx-trailing-icon {
-  color: var(--nx-accent);
+  color: var(--nx-color-primitive-accent);
   opacity: 0.75;
 }
 
@@ -282,16 +280,16 @@
 .nx-form-layout-stacked {
   display: flex;
   flex-direction: column;
-  gap: var(--nx-space-md);
+  gap: var(--nx-sizing-semantic-spaceMd);
 }
 
 .nx-form-group-compact {
-  margin-bottom: var(--nx-space-xs);
+  margin-bottom: var(--nx-sizing-semantic-spaceXs);
 }
 
 .nx-form-group-compact-with-spacing {
-  margin-bottom: var(--nx-space-xs);
-  margin-top: var(--nx-space-sm);
+  margin-bottom: var(--nx-sizing-semantic-spaceXs);
+  margin-top: var(--nx-sizing-semantic-spaceSm);
 }
 
 .nx-form-footer-actions {
@@ -308,7 +306,7 @@
 /* ─── UPLOAD ZONE VIBRANT ─── */
 .nx-upload-zone {
   position: relative;
-  border: 2px dashed var(--nx-border);
+  border: 2px dashed var(--nx-color-semantic-borderDivider);
   border-radius: 16px;
   padding: 40px 24px;
   display: flex;
@@ -316,28 +314,28 @@
   align-items: center;
   justify-content: center;
   gap: 16px;
-  background: rgb(var(--nx-ink-rgb) / 0.02);
-  transition: all var(--nx-dur-base) var(--nx-ease-std);
+  background: rgb(var(--nx-color-primitive-ink) / 0.02);
+  transition: all var(--nx-motion-semantic-durationBase) var(--nx-motion-semantic-easeStd);
   cursor: pointer;
   text-align: center;
 }
 
 .nx-upload-zone:hover {
-  border-color: var(--nx-accent);
-  background: rgb(var(--nx-accent-rgb) / 0.05);
+  border-color: var(--nx-color-primitive-accent);
+  background: rgb(var(--nx-color-primitive-accent) / 0.05);
 }
 
 .nx-upload-icon-neon {
   width: 56px;
   height: 56px;
-  background: rgb(var(--nx-accent-rgb) / 0.1);
+  background: rgb(var(--nx-color-primitive-accent) / 0.1);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--nx-accent);
-  border: 1px solid rgb(var(--nx-accent-rgb) / 0.2);
-  box-shadow: 0 0 20px rgb(var(--nx-accent-rgb) / 0.1);
+  color: var(--nx-color-primitive-accent);
+  border: 1px solid rgb(var(--nx-color-primitive-accent) / 0.2);
+  box-shadow: 0 0 20px rgb(var(--nx-color-primitive-accent) / 0.1);
 }
 
 .nx-upload-icon-neon i {
@@ -354,16 +352,16 @@
 .nx-upload-title {
   font-size: 14px;
   font-weight: 600;
-  color: var(--nx-text);
+  color: var(--nx-color-semantic-text);
 }
 
 .nx-upload-hint {
   font-size: 12px;
-  color: var(--nx-muted);
+  color: var(--nx-color-primitive-muted);
 }
 
 .nx-upload-hint .nx-highlight {
-  color: var(--nx-accent);
+  color: var(--nx-color-primitive-accent);
   font-weight: 700;
 }
 
@@ -389,7 +387,7 @@
   aspect-ratio: 1;
   border-radius: 8px;
   overflow: hidden;
-  border: 1px solid var(--nx-border);
+  border: 1px solid var(--nx-color-semantic-borderDivider);
 }
 
 .nx-upload-entry img {
@@ -409,7 +407,7 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: rgb(var(--nx-shadow-rgb) / 0.7);
+  background: rgb(var(--nx-color-primitive-shadow) / 0.7);
   color: white;
   border: none;
   display: flex;
@@ -419,7 +417,7 @@
 }
 
 .nx-btn-remove-entry:hover {
-  background: var(--nx-danger);
+  background: var(--nx-color-primitive-danger);
 }
 
 .nx-btn-remove-entry i {
@@ -437,15 +435,15 @@
 .nx-radio-pill-btn {
   padding: 6px 14px;
   border-radius: 100px;
-  background: var(--nx-surface-2);
-  border: 1px solid var(--nx-border);
-  color: var(--nx-muted);
-  font-family: var(--nx-font-mono);
+  background: var(--nx-color-semantic-surface2);
+  border: 1px solid var(--nx-color-semantic-borderDivider);
+  color: var(--nx-color-primitive-muted);
+  font-family: var(--nx-font-semantic-mono);
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--nx-motion-semantic-durationFast);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -453,15 +451,15 @@
 }
 
 .nx-radio-pill-btn:hover {
-  background: var(--nx-surface);
-  border-color: rgb(var(--nx-ink-rgb) / 0.15);
+  background: var(--nx-color-primitive-surface);
+  border-color: rgb(var(--nx-color-primitive-ink) / 0.15);
 }
 
 .nx-radio-pill-btn.nx-active {
-  background: var(--nx-accent);
-  color: var(--nx-bg);
-  border-color: var(--nx-accent);
-  box-shadow: 0 0 15px rgb(var(--nx-accent-rgb) / 0.3);
+  background: var(--nx-color-primitive-accent);
+  color: var(--nx-color-primitive-bg);
+  border-color: var(--nx-color-primitive-accent);
+  box-shadow: 0 0 15px rgb(var(--nx-color-primitive-accent) / 0.3);
 }
 
 .nx-radio-pill-btn.nx-disabled {

@@ -5,17 +5,17 @@
   align-items: center;
   justify-content: space-between;
   min-height: 400px;
-  background: rgb(var(--nx-ink-rgb) / 0.02);
-  border: 1px solid rgb(var(--nx-ink-rgb) / 0.05);
+  background: rgb(var(--nx-color-primitive-ink) / 0.02);
+  border: 1px solid rgb(var(--nx-color-primitive-ink) / 0.05);
   border-radius: 16px;
-  padding: var(--nx-space-xl) var(--nx-space-2xl);
-  margin-top: var(--nx-space-sm);
-  transition: all var(--nx-dur-base) var(--nx-ease-std);
+  padding: var(--nx-sizing-semantic-spaceXl) var(--nx-sizing-semantic-space2Xl);
+  margin-top: var(--nx-sizing-semantic-spaceSm);
+  transition: all var(--nx-motion-semantic-durationBase) var(--nx-motion-semantic-easeStd);
 }
 
 .nx-empty-state:hover {
-  border-color: rgb(var(--nx-accent-rgb) / 0.1);
-  background: rgb(var(--nx-ink-rgb) / 0.03);
+  border-color: rgb(var(--nx-color-primitive-accent) / 0.1);
+  background: rgb(var(--nx-color-primitive-ink) / 0.03);
 }
 
 .nx-empty-state-content {
@@ -26,9 +26,9 @@
 
 .nx-empty-state-content h3 {
   font-size: 3rem;
-  margin-bottom: var(--nx-space-xs);
+  margin-bottom: var(--nx-sizing-semantic-spaceXs);
   font-weight: 800;
-  color: var(--nx-text);
+  color: var(--nx-color-semantic-text);
   line-height: 1;
   letter-spacing: -0.04em;
   text-transform: uppercase;
@@ -36,8 +36,8 @@
 
 .nx-empty-state-content p {
   font-size: 1.25rem;
-  color: var(--nx-muted);
-  margin-bottom: var(--nx-space-lg);
+  color: var(--nx-color-primitive-muted);
+  margin-bottom: var(--nx-sizing-semantic-spaceLg);
   max-width: 500px;
   line-height: 1.6;
 }
@@ -51,7 +51,7 @@
   opacity: 0.05;
   pointer-events: none;
   filter: blur(2px);
-  color: var(--nx-accent);
+  color: var(--nx-color-primitive-accent);
 }
 
 .nx-empty-state-icon-decorative i,
@@ -63,14 +63,14 @@
 
 .nx-empty-state-actions {
   display: flex;
-  gap: var(--nx-space-sm);
+  gap: var(--nx-sizing-semantic-spaceSm);
   flex-wrap: wrap;
 }
 
 /* 🧪 Mini Version (for small lists) */
 .nx-empty-state.nx-mini {
   min-height: 250px;
-  padding: var(--nx-space-lg);
+  padding: var(--nx-sizing-semantic-spaceLg);
 }
 
 .nx-empty-state.nx-mini h3 {
@@ -87,13 +87,13 @@
 @media (max-width: 900px) {
   .nx-empty-state {
     flex-direction: column;
-    padding: var(--nx-space-xl);
+    padding: var(--nx-sizing-semantic-spaceXl);
     text-align: center;
     justify-content: center;
   }
   .nx-empty-state-content {
     max-width: 100%;
-    margin-bottom: var(--nx-space-md);
+    margin-bottom: var(--nx-sizing-semantic-spaceMd);
   }
   .nx-empty-state-content h3 {
     font-size: 2.25rem;

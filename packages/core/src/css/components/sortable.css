@@ -1,8 +1,8 @@
 /* Soporte visual del hook SortableList (sin estilos inline desde JS). */
 [draggable="true"] { cursor: grab; }
 .nx-dragging { opacity: 0.45; cursor: grabbing; }
-.nx-drag-over { background: rgb(var(--nx-accent-rgb) / 0.05); }
-.nx-drop-before { box-shadow: inset 0 2px 0 var(--nx-accent); }
-.nx-drop-after  { box-shadow: inset 0 -2px 0 var(--nx-accent); }
-.nx-drag-handle { cursor: grab; color: var(--nx-muted); display: inline-flex; align-items: center; }
-.nx-drag-handle:hover { color: var(--nx-accent); }
+.nx-drag-over { background: rgb(var(--nx-color-primitive-accent) / 0.05); }
+.nx-drop-before { box-shadow: inset 0 2px 0 var(--nx-color-primitive-accent); }
+.nx-drop-after  { box-shadow: inset 0 -2px 0 var(--nx-color-primitive-accent); }
+.nx-drag-handle { cursor: grab; color: var(--nx-color-primitive-muted); display: inline-flex; align-items: center; }
+.nx-drag-handle:hover { color: var(--nx-color-primitive-accent); }
