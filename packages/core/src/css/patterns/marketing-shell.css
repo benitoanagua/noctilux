@@ -163,31 +163,6 @@
 
 
 
-/* ─── PHX LOADING STATES ─── */
-.phx-change-loading .phx-change-loading-hidden,
-.phx-submit-loading .phx-submit-loading-hidden {
-  display: none !important;
-}
-
-.phx-change-loading-block,
-.phx-submit-loading-block {
-  display: none !important;
-}
-
-.phx-change-loading .phx-change-loading-block,
-.phx-submit-loading .phx-submit-loading-block {
-  display: block !important;
-}
-
-.phx-change-loading .nx-leading-icon:not(.phx-change-loading-hidden) {
-  animation: rotate var(--nx-motion-duration-slow) linear infinite;
-  color: var(--nx-color-accent) !important;
-}
-
-.phx-click-loading {
-  cursor: wait;
-}
-
 .nx-btn-modal-cancel {
   background: var(--nx-color-surface2);
   border: 1px solid var(--nx-color-border-divider);

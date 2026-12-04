@@ -1,15 +1,11 @@
 node_modules/
 .DS_Store
 *.log
-_build/
-deps/
-.elixir_ls/
-
 # Generados por el build de Noctilux Core (no versionar)
 packages/core/dist/
 .tmp/
 
-# Build/generación output de adaptadores y targets (no versionar; se regeneran con npm run build / npm run generate-tokens)
+# Build output and generated platform token sources (do not version).
 packages/react/dist/
 packages/tokens/targets/compose/
 

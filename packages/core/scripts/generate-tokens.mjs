@@ -369,7 +369,7 @@ function nativeColorHex(value) {
 function emitFlutter() {
   const dir = path.resolve("../tokens/targets/flutter/lib");
   fs.mkdirSync(dir, { recursive: true });
-  const out = ["// GENERATED from packages/tokens/tokens.json (DTCG). Do not edit by hand.", "import 'dart:ui' show Color, Offset;", "import 'package:flutter/painting.dart' show BoxShadow;", ""];
+  const out = ["// GENERATED from packages/tokens/tokens.json (DTCG). Do not edit by hand.", "import 'dart:ui' show Color, Offset;", "import 'package:flutter/animation.dart' show Cubic;", "import 'package:flutter/painting.dart' show BoxShadow;", ""];
   for (const [group, levels] of Object.entries(tokens)) for (const [level, entries] of Object.entries(levels)) {
     const className = "Noctilux" + group[0].toUpperCase() + group.slice(1) + level[0].toUpperCase() + level.slice(1);
     out.push("/// Native Flutter " + group + "." + level + " token values.", "abstract final class " + className + " {");
@@ -379,6 +379,11 @@ function emitFlutter() {
       if (token.$type === "color" && value && typeof value === "object" && value.r !== undefined) expression = "Color(0x" + nativeColorHex(value) + ")";
       else if (token.$type === "dimension" && typeof value === "number") expression = String(value);
       else if (token.$type === "duration" && typeof value === "number") expression = "Duration(milliseconds: " + Math.round(token.$unit === "s" ? value * 1000 : value) + ")";
+      else if (token.$type === "easing" && typeof value === "string") {
+        const match = /^cubic-bezier\\((-?[0-9.]+),\\s*(-?[0-9.]+),\\s*(-?[0-9.]+),\\s*(-?[0-9.]+)\\)$/.exec(value);
+        if (!match) { note("flutter", group, level + "." + name, "curva easing no compatible con Cubic"); continue; }
+        expression = "Cubic(" + match.slice(1).join(", ") + ")";
+      } else if (token.$type === "fontFamily" && Array.isArray(value) && value.every((item) => typeof item === "string")) expression = "<String>[" + value.map((item) => JSON.stringify(item)).join(", ") + "]";
       else if (token.$type === "shadow") {
         const sh = resolveShadow(value);
         if (!sh?.color || sh.color.r === undefined) { note("flutter", group, level + "." + name, "sombra sin color RGBA representable"); continue; }
@@ -397,7 +402,7 @@ function emitFlutter() {
 function emitBlazor() {
   const dir = path.resolve("../tokens/targets/blazor");
   fs.mkdirSync(dir, { recursive: true });
-  const out = ["// GENERATED from packages/tokens/tokens.json (DTCG). Do not edit by hand.", "using System;", "using System.Collections.Generic;", "", "namespace Noctilux.Tokens;", "", "public readonly record struct ShadowToken(string Color, double Blur, double Spread, double OffsetX, double OffsetY, double Opacity);", "", "/// <summary>Canonical Noctilux design tokens for Blazor WebAssembly applications.</summary>", "public static class NoctiluxTokens", "{"];
+  const out = ["// GENERATED from packages/tokens/tokens.json (DTCG). Do not edit by hand.", "using System;", "using System.Collections.Generic;", "", "namespace Noctilux.Tokens;", "", "public readonly record struct ShadowToken(string Color, double Blur, double Spread, double OffsetX, double OffsetY, double Opacity);", "public readonly record struct EasingToken(double X1, double Y1, double X2, double Y2);", "", "/// <summary>Canonical Noctilux design tokens for Blazor WebAssembly applications.</summary>", "public static class NoctiluxTokens", "{"];
   for (const [group, levels] of Object.entries(tokens)) for (const [level, entries] of Object.entries(levels)) {
     const values = [];
     for (const [name, token] of Object.entries(entries)) {
@@ -406,6 +411,11 @@ function emitBlazor() {
       if (token.$type === "color" && value && typeof value === "object" && value.r !== undefined) expression = JSON.stringify("#" + nativeColorHex(value).slice(2));
       else if (token.$type === "dimension" && typeof value === "number") expression = String(value);
       else if (token.$type === "duration" && typeof value === "number") expression = "TimeSpan.FromMilliseconds(" + (token.$unit === "s" ? value * 1000 : value) + ")";
+      else if (token.$type === "easing" && typeof value === "string") {
+        const match = /^cubic-bezier\\((-?[0-9.]+),\\s*(-?[0-9.]+),\\s*(-?[0-9.]+),\\s*(-?[0-9.]+)\\)$/.exec(value);
+        if (!match) { note("blazor", group, level + "." + name, "curva easing no compatible con EasingToken"); continue; }
+        expression = "new EasingToken(" + match.slice(1).join(", ") + ")";
+      } else if (token.$type === "fontFamily" && Array.isArray(value) && value.every((item) => typeof item === "string")) expression = "new[] { " + value.map((item) => JSON.stringify(item)).join(", ") + " }";
       else if (token.$type === "shadow") {
         const s = resolveShadow(value);
         if (!s?.color || s.color.r === undefined) { note("blazor", group, level + "." + name, "sombra sin color RGBA representable"); continue; }
