@@ -418,7 +418,7 @@ function emitUno() {
       } else if (token.$type === "fontFamily" && Array.isArray(value) && value.every((item) => typeof item === "string")) expression = "new[] { " + value.map((item) => JSON.stringify(item)).join(", ") + " }";
       else if (token.$type === "shadow") {
         const s = resolveShadow(value);
-        if (!s?.color || s.color.r === undefined) { note("blazor", group, level + "." + name, "sombra sin color RGBA representable"); continue; }
+        if (!s?.color || s.color.r === undefined) { note("uno", group, level + "." + name, "sombra sin color RGBA representable"); continue; }
         expression = "new ShadowToken(" + JSON.stringify("#" + nativeColorHex(s.color).slice(2)) + ", " + s.blur + ", " + s.spread + ", " + s.offsetX + ", " + s.offsetY + ", " + s.opacity + ")";
       } else if (typeof value === "string") expression = JSON.stringify(value);
       else if (typeof value === "number") expression = String(value);
