@@ -159,6 +159,36 @@ jobs:
         run: dotnet build packages/tokens/targets/uno/Noctilux.Uno.csproj --configuration Release
       - name: Run shared Experience action contract
         run: dotnet run --project tests/uno/Noctilux.Uno.Conformance.csproj --configuration Release
+      - name: Install Uno Platform templates and WebAssembly workload
+        run: |
+          dotnet new install Uno.Templates@7.0.22
+          dotnet workload install wasm-tools
+      - name: Generate a WebAssembly-only Uno host
+        run: dotnet new unoapp --output "$RUNNER_TEMP/noctilux-uno-wasm" --name NoctiluxWasm --platforms wasm
+      - name: Reference Noctilux renderer from the Uno host
+        shell: bash
+        run: |
+          dotnet add "$RUNNER_TEMP/noctilux-uno-wasm/NoctiluxWasm.csproj" reference "$GITHUB_WORKSPACE/packages/tokens/targets/uno/Noctilux.Uno.csproj"
+          cat > "$RUNNER_TEMP/noctilux-uno-wasm/NoctiluxPreview.cs" <<'EOF'
+          using System.Text.Json;
+          using Microsoft.UI.Xaml;
+          using Noctilux.Tokens;
+
+          public static class NoctiluxPreview
+          {
+              private const string Artifact = """
+              {"schema_version":"0.2.0","id":"uno-wasm-smoke","surfaces":[{"id":"main","name":"Noctilux","role":"main","states":[{"id":"ready","kind":"ready"}],"regions":[{"id":"content","role":"content","elements":[{"id":"heading","kind":"text","label":"Noctilux Uno WASM"}]}]}],"flows":[{"id":"main","states":[{"id":"initial","presentation":[{"surface_id":"main","presentation_state_id":"ready"}]}],"transitions":[]}]}
+              """;
+
+              public static UIElement Create()
+              {
+                  using var document = JsonDocument.Parse(Artifact);
+                  return NoctiluxExperienceRenderer.Render(document.RootElement, "main", "initial");
+              }
+          }
+          EOF
+      - name: Build the Uno WebAssembly host and renderer together
+        run: dotnet build "$RUNNER_TEMP/noctilux-uno-wasm/NoctiluxWasm.csproj" --configuration Release --framework net10.0-browserwasm
 
   mcp:
     name: MCP server integration tests
