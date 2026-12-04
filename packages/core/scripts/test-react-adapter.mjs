@@ -32,6 +32,12 @@ await build({
   external: ["react", "noctilux"]
 });
 const { Button, Badge, Toggle, Progress, StatCard, EmptyState, Avatar, Modal } = await import(pathToFileURL(process.cwd() + "/" + output).href);
+const reactNodeModules = process.cwd() + "/../react/node_modules";
+let linkedReactDependencies = false;
+if (!fs.existsSync(reactNodeModules)) {
+  fs.symlinkSync(process.cwd() + "/node_modules", reactNodeModules, "junction");
+  linkedReactDependencies = true;
+}
 const reactEsmPath = process.cwd() + "/../react/dist/index.js";
 const reactCjsPath = process.cwd() + "/../react/dist/index.cjs";
 assert.ok(fs.existsSync(reactEsmPath), "React package includes a compiled ESM entrypoint");
@@ -123,4 +129,5 @@ try {
   act(() => root.unmount());
   dom.window.close();
   fs.rmSync(".tmp", { recursive: true, force: true });
+  if (linkedReactDependencies) fs.rmSync(reactNodeModules, { recursive: true, force: true });
 }
