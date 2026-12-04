@@ -69,9 +69,21 @@ function resolveShadow(shadow) {
   return { ...shadow, color };
 }
 
+const tokenNameCounts = new Map();
+for (const [group, levels] of Object.entries(tokens)) {
+  for (const ltokens of Object.values(levels)) {
+    for (const name of Object.keys(ltokens)) {
+      const key = `${group}:${toKebab(name)}`;
+      tokenNameCounts.set(key, (tokenNameCounts.get(key) ?? 0) + 1);
+    }
+  }
+}
+
 function tokenOutputName(group, level, name) {
-  const namespace = level === "semantic" ? "" : `${level}-`;
-  return `--nx-${group}-${namespace}${toKebab(name)}`;
+  const kebab = toKebab(name);
+  const collides = (tokenNameCounts.get(`${group}:${kebab}`) ?? 0) > 1;
+  const namespace = collides && level !== "semantic" ? `${level}-` : "";
+  return `--nx-${group}-${namespace}${kebab}`;
 }
 
 function cssVarFor(group, name) {
@@ -168,18 +180,18 @@ function emitTailwind() {
   for (const [group, gtokens] of Object.entries(tokens)) {
     for (const [level, ltokens] of Object.entries(gtokens)) {
       for (const [name, token] of Object.entries(ltokens)) {
-        const twKey = `nx-${group}-${level === "semantic" ? "" : `${level}-`}${toKebab(name)}`;
+        const twKey = tokenOutputName(group, level, name).replace(/^--nx-/, "nx-");
         if (token.$type === "color") {
           colors[twKey] = `var(${tokenOutputName(group, level, name)})`;
         }
         if (token.$type === "dimension" && name.startsWith("radius")) {
-          radii[`nx-${toKebab(name)}`] = `var(--nx-${group}-${toKebab(name)})`;
+          radii[tokenOutputName(group, level, name).replace(/^--nx-sizing-/, "nx-")] = `var(${tokenOutputName(group, level, name)})`;
         }
         if (token.$type === "dimension" && name.startsWith("space")) {
-          spacing[`nx-${toKebab(name).replace("space", "")}`] = `var(--nx-${group}-${toKebab(name)})`;
+          spacing[tokenOutputName(group, level, name).replace(/^--nx-sizing-/, "nx-").replace("space", "")] = `var(${tokenOutputName(group, level, name)})`;
         }
         if (token.$type === "shadow") {
-          shadows[twKey] = `var(--nx-${group}-${toKebab(name)})`;
+          shadows[twKey] = `var(${tokenOutputName(group, level, name)})`;
         }
       }
     }
