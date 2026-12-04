@@ -62,7 +62,8 @@ await build({
   external: ["react", "react-dom", "noctilux"],
   outfile: path.join(reactDist, "index.cjs"),
 });
-console.log("✔ React adapter ESM/CJS generado");
+fs.copyFileSync("../react/types/index.d.ts", path.join(reactDist, "index.d.ts"));
+console.log("✔ React adapter ESM/CJS + types generado");
 
 // tokens.json se genera desde packages/tokens/tokens.json con `npm run generate-tokens`.
 // tailwind-preset.cjs se genera desde packages/tokens/tokens.json con `npm run generate-tokens`.
