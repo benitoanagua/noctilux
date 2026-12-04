@@ -59,7 +59,7 @@ assert.ok(!kotlin.includes("android.graphics.Color"), "Compose output does not l
 assert.ok(kotlin.includes("data class ShadowSpec"), "Compose shadows have a typed representation");
 assert.ok(kotlin.includes("CubicBezierEasing("), "Compose easing tokens are translated to CubicBezierEasing");
 assert.ok(kotlin.includes("FontFamily.SansSerif") && kotlin.includes("FontFamily.Monospace"), "Compose font tokens have generic family fallbacks");
-for (const name of Object.keys(tokens.shadows.component)) {
+for (const name of Object.keys(tokens.shadow.component)) {
   assert.ok(kotlin.includes("val " + name + " = ShadowSpec("), "Compose shadow output includes " + name);
 }
 for (const name of Object.keys(tokens.font.semantic)) {
