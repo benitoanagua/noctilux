@@ -103,4 +103,31 @@ function liveRegionText() {
 }
 assert.equal(liveRegionText(), "Elemento movido de la posición 1 a la 2", "sortable anuncia por aria-live");
 
-console.log("✔ 16 comportamientos OK (9 base + 7 a11y)");
+// ── Modal anidado: el contenido exterior completo queda inert ──
+const host = w.document.createElement("div");
+host.id = "modal-host";
+const hostContent = w.document.createElement("button");
+hostContent.id = "host-content";
+host.appendChild(hostContent);
+const nested = w.document.createElement("div");
+nested.id = "nested-modal";
+nested.className = "nx-modal-root nx-hidden";
+nested.setAttribute("aria-label", "Diálogo anidado");
+nested.innerHTML = "<button>Acción</button>";
+host.appendChild(nested);
+const outside = w.document.createElement("div");
+outside.id = "outside-modal-host";
+w.document.body.append(host, outside);
+w.document.body.style.overflow = "scroll";
+N.open("#nested-modal");
+assert.ok(hostContent.inert, "contenido hermano del modal anidado queda inert");
+assert.ok(outside.inert, "contenido exterior al contenedor del modal queda inert");
+assert.equal(w.document.body.style.overflow, "hidden", "modal anidado bloquea scroll");
+N.close("#nested-modal");
+assert.equal(hostContent.inert, false, "contenido interno recupera su estado");
+assert.equal(outside.inert, false, "contenido exterior recupera su estado");
+assert.equal(w.document.body.style.overflow, "scroll", "modal anidado restaura scroll");
+w.document.body.removeChild(host);
+w.document.body.removeChild(outside);
+
+console.log("✔ 18 comportamientos OK (9 base + 9 a11y)");
