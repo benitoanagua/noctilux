@@ -8,3 +8,8 @@ Adaptador fino para componer con las clases y comportamientos de Noctilux. No ag
 - Los datos, permisos, workflows y la composición final permanecen en la aplicación consumidora.
 
 El CSS se importa desde `noctilux`; este paquete solo ofrece integración React.
+
+
+## Distribución
+
+El build de `packages/core` genera `dist/index.js` (ESM) y `dist/index.cjs` (CommonJS) para este paquete. React y `noctilux` se mantienen como peer dependencies; los tipos se resuelven desde `src/index.tsx`.
