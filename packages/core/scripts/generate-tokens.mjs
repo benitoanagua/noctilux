@@ -69,6 +69,11 @@ function resolveShadow(shadow) {
   return { ...shadow, color };
 }
 
+function tokenOutputName(group, level, name) {
+  const namespace = level === "semantic" ? "" : `${level}-`;
+  return `--nx-${group}-${namespace}${toKebab(name)}`;
+}
+
 function cssVarFor(group, name) {
   return `--nx-${group}-${name}`;
 }
@@ -119,7 +124,7 @@ function emitCss() {
           note("web", group, `${level}.${name}`, `no se pudo renderizar: ${e.message}`);
           cssValue = String(v);
         }
-        const varName = `--nx-${group}-${toKebab(name)}`;
+        const varName = tokenOutputName(group, level, name);
         out.push(`  ${varName}: ${cssValue};`);
       }
     }
@@ -146,7 +151,7 @@ function emitTokensJson() {
   for (const [group, gtokens] of Object.entries(tokens)) {
     for (const [level, ltokens] of Object.entries(gtokens)) {
       for (const [name, token] of Object.entries(ltokens)) {
-        flat[`--nx-${group}-${toKebab(name)}`] = tokenValue(token);
+        flat[tokenOutputName(group, level, name)] = tokenValue(token);
       }
     }
   }
@@ -163,9 +168,9 @@ function emitTailwind() {
   for (const [group, gtokens] of Object.entries(tokens)) {
     for (const [level, ltokens] of Object.entries(gtokens)) {
       for (const [name, token] of Object.entries(ltokens)) {
-        const twKey = `nx-${group}-${toKebab(name)}`;
+        const twKey = `nx-${group}-${level === "semantic" ? "" : `${level}-`}${toKebab(name)}`;
         if (token.$type === "color") {
-          colors[twKey] = `var(--nx-${group}-${toKebab(name)})`;
+          colors[twKey] = `var(${tokenOutputName(group, level, name)})`;
         }
         if (token.$type === "dimension" && name.startsWith("radius")) {
           radii[`nx-${toKebab(name)}`] = `var(--nx-${group}-${toKebab(name)})`;
@@ -195,98 +200,99 @@ module.exports = { theme: { extend: {
 function emitCompose() {
   fs.mkdirSync(DIST_COMPOSE_DIR, { recursive: true });
   const composePath = path.join(DIST_COMPOSE_DIR, "NoctiluxTokens.kt");
-  const kt = [];
-  kt.push("package noctilux.tokens");
-  kt.push("");
-  kt.push("// GENERADO desde packages/tokens/tokens.json (DTCG). No editar a mano.");
-  kt.push("// Regenerar con `npm run generate-tokens` en packages/core.");
-  kt.push("// Unidades: Color = android.graphics.Color, Dp/Sp = androidx.compose.ui.unit.");
-  kt.push("");
-  kt.push("import androidx.compose.ui.unit.dp");
-  kt.push("import androidx.compose.ui.unit.sp");
-  kt.push("");
-  kt.push("object NoctiluxTokens {");
-  kt.push("  /** Colores (ARGB int). */");
+  const kt = [
+    "package noctilux.tokens",
+    "",
+    "// GENERATED from packages/tokens/tokens.json (DTCG). Do not edit by hand.",
+    "// Each DTCG level has its own Kotlin object to prevent property collisions.",
+    "// Migration: NoctiluxTokens.Color.Semantic.accent (instead of Color.accent).",
+    "import androidx.compose.ui.unit.dp",
+    "import androidx.compose.ui.unit.sp",
+    "",
+    "object NoctiluxTokens {",
+  ];
+  const levelName = (level) => level[0].toUpperCase() + level.slice(1);
+
   kt.push("  object Color {");
   for (const [level, ltokens] of Object.entries(tokens.color)) {
+    kt.push(`    object ${levelName(level)} {`);
     for (const [name, token] of Object.entries(ltokens)) {
       const v = tokenValue(token);
       if (v && typeof v === "object" && v.r !== undefined) {
         const a = v.a !== undefined ? Math.round(v.a * 255) : 255;
-        kt.push(`    val ${name} = android.graphics.Color.argb(${a}, ${v.r}, ${v.g}, ${v.b})`);
+        kt.push(`      val ${name} = android.graphics.Color.argb(${a}, ${v.r}, ${v.g}, ${v.b})`);
       }
     }
+    kt.push("    }");
   }
-  kt.push("  }");
-  kt.push("");
-  kt.push("  /** Dimensiones en Dp. */");
+  kt.push("  }", "");
+
   kt.push("  object Dp {");
   for (const [level, ltokens] of Object.entries(tokens.sizing)) {
+    kt.push(`    object ${levelName(level)} {`);
     for (const [name, token] of Object.entries(ltokens)) {
       const v = tokenValue(token);
-      if (typeof v === "number") kt.push(`    val ${name} = ${v}.dp`);
+      if (token.$type === "dimension" && typeof v === "number" && !name.startsWith("text")) {
+        kt.push(`      val ${name} = ${v}.dp`);
+      }
     }
+    kt.push("    }");
   }
-  kt.push("  }");
-  kt.push("");
-  kt.push("  /** Tamaños de texto en Sp. */");
+  kt.push("  }", "");
+
   kt.push("  object Sp {");
   for (const [level, ltokens] of Object.entries(tokens.sizing)) {
+    kt.push(`    object ${levelName(level)} {`);
     for (const [name, token] of Object.entries(ltokens)) {
-      if (name.startsWith("text")) {
-        const v = tokenValue(token);
-        if (typeof v === "number") kt.push(`    val ${name} = ${v}.sp`);
+      const v = tokenValue(token);
+      if (token.$type === "dimension" && name.startsWith("text") && typeof v === "number") {
+        kt.push(`      val ${name} = ${v}.sp`);
       }
     }
+    kt.push("    }");
   }
-  kt.push("  }");
-  kt.push("");
-  kt.push("  /** Duraciones en ms (Long). */");
+  kt.push("  }", "");
+
   kt.push("  object Duration {");
   for (const [level, ltokens] of Object.entries(tokens.motion)) {
+    kt.push(`    object ${levelName(level)} {`);
     for (const [name, token] of Object.entries(ltokens)) {
-      if (token.$type === "duration") {
-        const v = tokenValue(token);
-        if (typeof v === "number") kt.push(`    val ${name} = ${v}L`);
+      const v = tokenValue(token);
+      if (token.$type === "duration" && typeof v === "number") {
+        kt.push(`      val ${name} = ${v}L`);
       }
     }
+    kt.push("    }");
   }
-  kt.push("  }");
-  kt.push("");
-  kt.push("  /** Sombras/elevación. Traducción a Compose documentada en GENERATION_REPORT.md. */");
+  kt.push("  }", "");
+
   kt.push("  object Shadow {");
-  let shadowEmitted = false;
   for (const [level, ltokens] of Object.entries(tokens.shadow)) {
+    kt.push(`    object ${levelName(level)} {`);
     for (const [name, token] of Object.entries(ltokens)) {
       const v = resolveShadow(tokenValue(token));
-      if (v.blur !== undefined) {
-        shadowEmitted = true;
-        note("compose", "shadow", name, "No hay equivalente directo en Compose Elevation; se documenta como comentario, traducir manualmente");
-        kt.push(`    // ${name}: color=${v.color}, blur=${v.blur}, spread=${v.spread}, offset=(${v.offsetX},${v.offsetY}), opacity=${v.opacity}`);
+      if (v && v.blur !== undefined) {
+        note("compose", "shadow", name, "No hay equivalente directo en Compose Elevation; la definición queda documentada para traducción manual");
+        kt.push(`      // ${name}: color=${JSON.stringify(v.color)}, blur=${v.blur}, spread=${v.spread}, offset=(${v.offsetX},${v.offsetY}), opacity=${v.opacity}`);
       }
     }
+    kt.push("    }");
   }
-  if (!shadowEmitted) kt.push("    // Ningún shadow definido.");
   kt.push("  }");
 
-  // Fuentes: Compose usa FontFamily, no un string CSS plano; no se emiten automáticamente.
-  for (const [name] of Object.entries(tokens.font.semantic ?? {})) {
-    note("compose", "font", name, "Compose usa androidx.compose.ui.text.FontFamily; no hay equivalente directo a font-family CSS");
+  // Estas conversiones requieren APIs de Compose específicas y permanecen como excepciones explícitas.
+  for (const [name] of Object.entries(tokens.font?.semantic ?? {})) {
+    note("compose", "font", name, "Compose requiere androidx.compose.ui.text.font.FontFamily; traducción manual documentada");
   }
-
-  // Easings: Compose usa clases como FastOutLinearInEasing, no cadenas cubic-bezier.
-  for (const [name] of Object.entries(tokens.motion.semantic ?? {})) {
-    const token = tokens.motion.semantic[name];
-    if (token && token.$type === "easing") {
-      note("compose", "motion", name, "Compose no usa cadenas cubic-bezier; traducir a easing de Compose manualmente");
+  for (const [name, token] of Object.entries(tokens.motion?.semantic ?? {})) {
+    if (token?.$type === "easing") {
+      note("compose", "motion", name, "Traducir cubic-bezier a una clase Easing de Compose");
     }
   }
 
-  kt.push("}");
-  kt.push("");
-
-  fs.writeFileSync(composePath, kt.join("\n") + "\n");
-  console.log("✔ NoctiluxTokens.kt generado");
+  kt.push("}", "");
+  fs.writeFileSync(composePath, kt.join("\n"));
+  console.log("✔ NoctiluxTokens.kt generado con namespaces por nivel");
 }
 
 emitCss();
