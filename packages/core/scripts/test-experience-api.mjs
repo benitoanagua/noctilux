@@ -2,16 +2,20 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
   ExperienceArtifactParseError,
+  getAvailableActions,
   normalizeExperienceArtifact,
   readExperienceArtifact,
+  resolveTransition,
   validateExperienceArtifact
 } from "../src/experience/index.js";
 
 const schema = JSON.parse(fs.readFileSync("src/contracts/experience.schema.json", "utf8"));
 const source = fs.readFileSync("../../examples/experience/product-management.json", "utf8");
 const artifact = readExperienceArtifact(source);
+const flow = artifact.flows[0];
 
 assert.equal(artifact.id, "product-management");
+assert.equal(artifact.schema_version, "0.2.0");
 assert.notEqual(artifact, JSON.parse(source), "read returns an independent object");
 assert.equal(validateExperienceArtifact(artifact, schema).valid, true);
 
@@ -24,14 +28,74 @@ const missingResult = validateExperienceArtifact(missingName, schema);
 assert.equal(missingResult.valid, false);
 assert.ok(missingResult.errors.some((error) => error.code === "REQUIRED_PROPERTY_MISSING" && error.path === "/name"));
 
-const brokenFlow = structuredClone(artifact);
-brokenFlow.flows[0].transitions[0].action_id = "missing-action";
-const brokenResult = validateExperienceArtifact(brokenFlow, schema);
-assert.ok(brokenResult.errors.some((error) => error.code === "UNKNOWN_ACTION"));
+const unknownAction = structuredClone(artifact);
+unknownAction.flows[0].transitions.find((transition) => transition.id === "open-product-detail").trigger.action_id = "missing-action";
+assert.ok(validateExperienceArtifact(unknownAction, schema).errors.some((error) => error.code === "UNKNOWN_ACTION"));
 
-const duplicate = structuredClone(artifact);
-duplicate.surfaces[1].regions[0].id = duplicate.surfaces[0].regions[0].id;
-assert.ok(validateExperienceArtifact(duplicate, schema).errors.some((error) => error.code === "DUPLICATE_ID"));
+const unknownSignal = structuredClone(artifact);
+unknownSignal.flows[0].transitions[0].trigger.signal_id = "undeclared-signal";
+assert.ok(validateExperienceArtifact(unknownSignal, schema).errors.some((error) => error.code === "UNKNOWN_SIGNAL"));
+
+const invalidPresentation = structuredClone(artifact);
+invalidPresentation.flows[0].states[0].presentation[0].presentation_state_id = "missing-presentation";
+assert.ok(validateExperienceArtifact(invalidPresentation, schema).errors.some((error) => error.code === "UNKNOWN_PRESENTATION_STATE"));
+
+const unreachable = structuredClone(artifact);
+unreachable.flows[0].states.push({
+  id: "orphaned-state",
+  presentation: [{ surface_id: "product-detail", presentation_state_id: "detail-ready" }]
+});
+assert.ok(validateExperienceArtifact(unreachable, schema).errors.some((error) => error.code === "UNREACHABLE_EXPERIENCE_STATE"));
+
+const ambiguous = structuredClone(artifact);
+ambiguous.flows[0].transitions.push({
+  id: "duplicate-open-transition",
+  from_state_id: "browsing",
+  trigger: { type: "action", action_id: "open-product" },
+  to_state_id: "products-error"
+});
+assert.ok(validateExperienceArtifact(ambiguous, schema).errors.some((error) => error.code === "AMBIGUOUS_TRANSITION"));
+assert.equal(resolveTransition({
+  flow: ambiguous.flows[0],
+  currentStateId: "browsing",
+  trigger: { type: "action", action_id: "open-product" }
+}).status, "ambiguous");
+
+assert.deepEqual(getAvailableActions(flow, "browsing"), ["open-product"]);
+assert.deepEqual(getAvailableActions(flow, "products-error"), ["retry-products"]);
+assert.deepEqual(getAvailableActions(flow, "no-products"), []);
+
+assert.deepEqual(resolveTransition({
+  flow,
+  currentStateId: "browsing",
+  trigger: { type: "action", action_id: "open-product" }
+}), {
+  status: "matched",
+  transition_id: "open-product-detail",
+  next_state_id: "viewing-product"
+});
+
+assert.deepEqual(resolveTransition({
+  flow,
+  currentStateId: "loading-products",
+  trigger: { type: "signal", signal_id: "products-loaded" }
+}), {
+  status: "matched",
+  transition_id: "products-load-success",
+  next_state_id: "browsing"
+});
+
+assert.equal(resolveTransition({
+  flow,
+  currentStateId: "browsing",
+  trigger: { type: "signal", signal_id: "products-loaded" }
+}).status, "unhandled");
+
+assert.equal(resolveTransition({
+  flow,
+  currentStateId: "missing-state",
+  trigger: { type: "action", action_id: "open-product" }
+}).status, "invalid_state");
 
 const before = JSON.stringify(artifact);
 const normalized = normalizeExperienceArtifact(artifact);
@@ -39,4 +103,4 @@ assert.equal(JSON.stringify(artifact), before, "normalization does not mutate it
 assert.deepEqual(Object.keys(normalized), [...Object.keys(normalized)].sort());
 assert.deepEqual(normalized.surfaces.map((surface) => surface.id), artifact.surfaces.map((surface) => surface.id));
 
-console.log("✔ Experience API: parsing, schema validation, reference validation and normalization");
+console.log("✔ Experience API: v0.2 parsing, schema/reference validation, reachability, transition resolution and normalization");
