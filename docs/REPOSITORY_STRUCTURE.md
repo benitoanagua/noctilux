@@ -1,34 +1,26 @@
 # Repository structure
 
-This document defines where current implementation and architectural guidance belong in Noctilux.
-
 ## Current ownership
 
-- `packages/core/`: framework-agnostic tokens, CSS, JavaScript behaviors, recipes and executable composition contracts.
-- `packages/react/`: React integration.
-- `packages/phoenix/`: Phoenix/LiveView integration.
-- `packages/django/`: Python/Django template integration.
-- `packages/rails/`: Ruby on Rails view-helper integration.
-- `packages/laravel/`: PHP/Laravel Blade integration.
-- `docs/`: principles, Experience Artifact model, architecture, contracts, integration and contribution guidance.
+- `packages/core/`: framework-agnostic contracts, CSS, JavaScript behaviors, token generation and composition rules.
+- `packages/react/`: React components and the current Experience Artifact renderer.
+- `packages/tokens/targets/compose/`: Jetpack Compose native token output and Android compilation module.
+- `packages/tokens/targets/flutter/`: Flutter/Dart native token output.
+- `packages/tokens/targets/blazor/`: .NET token library consumable by Blazor WebAssembly applications.
+- `packages/mcp/`: read-only MCP tools for Core operations.
+- `docs/`: principles, Experience Artifact model, architecture and integration guidance.
 - `examples/`: runnable/reference compositions.
 - `packages/core/dist/`: generated files only.
 
 ## Architectural direction
 
-The intended architecture introduces a technology-agnostic Experience Artifact and a Core that can be accessed through multiple interfaces:
-
-- CLI / scaffold for command-line creation, inspection, validation and generation.
-- MCP server for agent access through the Model Context Protocol.
-- Translators for design tools, languages and application frameworks.
-
-These are architectural targets, not claims that the CLI, MCP server or universal translators already exist. Their implementation locations and package boundaries will be decided when their contracts are designed.
+Noctilux has one canonical Experience Artifact and platform-specific materializers. Current renderer coverage is React; Jetpack Compose, Flutter and Blazor WebAssembly have native token targets, with Flutter and Blazor Experience materializers still to be implemented.
 
 ## Source-of-truth rules
 
 - Core source lives under `packages/core/src/`.
 - Generated distribution files are rebuilt from source; do not edit them by hand.
-- Framework adapters stay thin and delegate URL generation, rendering lifecycle and framework integration to the host framework.
+- Native targets must use platform-native primitives rather than wrapping the web renderer.
 - Experience intent belongs in the canonical artifact, not in target-specific adapters.
 - Target-specific translation belongs outside the canonical model.
 - Product workflows, domain models, validation, authorization and persistence remain in consuming applications.

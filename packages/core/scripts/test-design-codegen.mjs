@@ -43,7 +43,7 @@ const parseError = translateDesignToExperience("{invalid", { designSchema, exper
 assert.equal(parseError.valid, false);
 assert.equal(parseError.errors[0].code, "DESIGN_SOURCE_PARSE_ERROR");
 
-for (const target of ["react", "django", "laravel", "rails", "phoenix"]) {
+for (const target of ["react", "flutter", "blazor"]) {
   const result = generateExperienceScaffold({
     artifact: translated.artifact,
     target,
@@ -62,4 +62,4 @@ assert.equal(generateExperienceScaffold({ artifact: translated.artifact, target:
 assert.equal(generateExperienceScaffold({ artifact: translated.artifact, target: "react", flowId: "missing" }).errors[0].code, "FLOW_NOT_FOUND");
 assert.equal(generateExperienceScaffold({ artifact: translated.artifact, target: "react", flowId: "inspect-product", currentStateId: "missing" }).errors[0].code, "STATE_NOT_FOUND");
 
-console.log("✔ Design Source translation and React/Django/Laravel/Rails/Phoenix scaffold generation");
+console.log("✔ Design Source translation and React/Flutter/Blazor scaffold generation");

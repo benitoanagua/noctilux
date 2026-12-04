@@ -358,10 +358,80 @@ function emitCompose() {
   fs.writeFileSync(composePath, kt.join("\n") + "\n");
   console.log("✔ NoctiluxTokens.kt generado con tipos nativos de Compose");
 }
+
+function nativeColorHex(value) {
+  const alpha = Math.max(0, Math.min(255, Math.round((value.a ?? 1) * 255)));
+  const red = Math.max(0, Math.min(255, Math.round(value.r)));
+  const green = Math.max(0, Math.min(255, Math.round(value.g)));
+  const blue = Math.max(0, Math.min(255, Math.round(value.b)));
+  return [alpha, red, green, blue].map((part) => part.toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+function emitFlutter() {
+  const dir = path.resolve("../tokens/targets/flutter/lib");
+  fs.mkdirSync(dir, { recursive: true });
+  const out = ["// GENERATED from packages/tokens/tokens.json (DTCG). Do not edit by hand.", "import 'dart:ui' show Color, Offset;", "import 'package:flutter/painting.dart' show BoxShadow;", ""];
+  for (const [group, levels] of Object.entries(tokens)) for (const [level, entries] of Object.entries(levels)) {
+    const className = "Noctilux" + group[0].toUpperCase() + group.slice(1) + level[0].toUpperCase() + level.slice(1);
+    out.push("/// Native Flutter " + group + "." + level + " token values.", "abstract final class " + className + " {");
+    for (const [name, token] of Object.entries(entries)) {
+      const value = tokenValue(token);
+      let expression;
+      if (token.$type === "color" && value && typeof value === "object" && value.r !== undefined) expression = "Color(0x" + nativeColorHex(value) + ")";
+      else if (token.$type === "dimension" && typeof value === "number") expression = String(value);
+      else if (token.$type === "duration" && typeof value === "number") expression = "Duration(milliseconds: " + Math.round(token.$unit === "s" ? value * 1000 : value) + ")";
+      else if (token.$type === "shadow") {
+        const sh = resolveShadow(value);
+        if (!sh?.color || sh.color.r === undefined) { note("flutter", group, level + "." + name, "sombra sin color RGBA representable"); continue; }
+        expression = "BoxShadow(color: Color(0x" + nativeColorHex(sh.color) + "), blurRadius: " + sh.blur + ", spreadRadius: " + sh.spread + ", offset: Offset(" + sh.offsetX + ", " + sh.offsetY + "))";
+      } else if (typeof value === "string") expression = JSON.stringify(value);
+      else if (typeof value === "number") expression = String(value);
+      else { note("flutter", group, level + "." + name, "tipo DTCG no soportado: " + token.$type); continue; }
+      out.push("  static const " + name + " = " + expression + ";");
+    }
+    out.push("}", "");
+  }
+  fs.writeFileSync(path.join(dir, "noctilux_tokens.dart"), out.join("\\n") + "\\n");
+  fs.writeFileSync(path.resolve("../tokens/targets/flutter/pubspec.yaml"), "name: noctilux_tokens\\ndescription: Generated Noctilux design tokens for Flutter.\\nversion: 0.1.0\\nenvironment:\\n  sdk: '>=3.3.0 <4.0.0'\\ndependencies:\\n  flutter:\\n    sdk: flutter\\n");
+  console.log("✔ Flutter tokens generados con Color, Duration y BoxShadow nativos");
+}
+function emitBlazor() {
+  const dir = path.resolve("../tokens/targets/blazor");
+  fs.mkdirSync(dir, { recursive: true });
+  const out = ["// GENERATED from packages/tokens/tokens.json (DTCG). Do not edit by hand.", "using System;", "using System.Collections.Generic;", "", "namespace Noctilux.Tokens;", "", "public readonly record struct ShadowToken(string Color, double Blur, double Spread, double OffsetX, double OffsetY, double Opacity);", "", "/// <summary>Canonical Noctilux design tokens for Blazor WebAssembly applications.</summary>", "public static class NoctiluxTokens", "{"];
+  for (const [group, levels] of Object.entries(tokens)) for (const [level, entries] of Object.entries(levels)) {
+    const values = [];
+    for (const [name, token] of Object.entries(entries)) {
+      const value = tokenValue(token);
+      let expression;
+      if (token.$type === "color" && value && typeof value === "object" && value.r !== undefined) expression = JSON.stringify("#" + nativeColorHex(value).slice(2));
+      else if (token.$type === "dimension" && typeof value === "number") expression = String(value);
+      else if (token.$type === "duration" && typeof value === "number") expression = "TimeSpan.FromMilliseconds(" + (token.$unit === "s" ? value * 1000 : value) + ")";
+      else if (token.$type === "shadow") {
+        const s = resolveShadow(value);
+        if (!s?.color || s.color.r === undefined) { note("blazor", group, level + "." + name, "sombra sin color RGBA representable"); continue; }
+        expression = "new ShadowToken(" + JSON.stringify("#" + nativeColorHex(s.color).slice(2)) + ", " + s.blur + ", " + s.spread + ", " + s.offsetX + ", " + s.offsetY + ", " + s.opacity + ")";
+      } else if (typeof value === "string") expression = JSON.stringify(value);
+      else if (typeof value === "number") expression = String(value);
+      else { note("blazor", group, level + "." + name, "tipo DTCG no soportado: " + token.$type); continue; }
+      values.push("        [" + JSON.stringify(name) + "] = " + expression + ",");
+    }
+    if (values.length) {
+      const property = (group + "_" + level).replace(/[^a-zA-Z0-9_]/g, "_");
+      out.push("    public static readonly IReadOnlyDictionary<string, object> " + property + " = new Dictionary<string, object>", "    {", ...values, "    };", "");
+    }
+  }
+  out.push("}");
+  fs.writeFileSync(path.join(dir, "NoctiluxTokens.cs"), out.join("\n") + "\n");
+  fs.writeFileSync(path.join(dir, "Noctilux.Tokens.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <TargetFramework>net8.0</TargetFramework>\n    <Nullable>enable</Nullable>\n    <ImplicitUsings>enable</ImplicitUsings>\n  </PropertyGroup>\n</Project>\n");
+  console.log("✔ Blazor-compatible .NET tokens generados");
+}
+
 emitCss();
 emitTokensJson();
 emitTailwind();
 emitCompose();
+emitFlutter();
+emitBlazor();
 
 fs.writeFileSync(REPORT, reportLines.join("\n") + "\n");
 console.log(failures === 0 ? "✔ Sin tokens no representables" : `⚠ ${failures} token(es) no representable(s) — ver GENERATION_REPORT.md`);

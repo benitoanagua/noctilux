@@ -45,6 +45,15 @@ for (const [section, values] of Object.entries(preset.theme.extend)) {
   }
 }
 
+const flutter = fs.readFileSync("../tokens/targets/flutter/lib/noctilux_tokens.dart", "utf8");
+assert.ok(flutter.includes("Color(0x"), "Flutter colors use native Color values");
+assert.ok(flutter.includes("Duration(milliseconds:"), "Flutter durations use native Duration values");
+assert.ok(flutter.includes("BoxShadow("), "Flutter shadows use native BoxShadow values");
+const blazor = fs.readFileSync("../tokens/targets/blazor/NoctiluxTokens.cs", "utf8");
+assert.ok(blazor.includes("IReadOnlyDictionary<string, object>"), "Blazor tokens expose typed dictionaries");
+assert.ok(blazor.includes("TimeSpan.FromMilliseconds("), "Blazor durations use native TimeSpan values");
+assert.ok(blazor.includes("record struct ShadowToken"), "Blazor shadows have a typed representation");
+
 const kotlin = fs.readFileSync("../tokens/targets/compose/src/main/kotlin/noctilux/tokens/NoctiluxTokens.kt", "utf8");
 for (const level of ["Primitive", "Semantic", "Component"]) {
   assert.ok(kotlin.includes("object " + level + " {"), "Compose output has " + level + " namespace");

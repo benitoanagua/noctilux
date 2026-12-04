@@ -50,94 +50,6 @@ jobs:
       - name: Check React adapter TSX syntax
         run: node scripts/check-react-adapter.mjs
 
-  phoenix:
-    name: Phoenix adapter integration tests
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: packages/phoenix
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Elixir
-        uses: erlef/setup-beam@v1
-        with:
-          elixir-version: "1.18.4"
-          otp-version: "27.3"
-
-      - name: Fetch dependencies
-        run: mix deps.get
-
-      - name: Run Phoenix adapter tests
-        run: mix test
-
-  django:
-    name: Django adapter integration tests
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: packages/django
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install Django adapter
-        run: python -m pip install -e .
-
-      - name: Run Django adapter tests
-        run: python -m unittest discover -s tests -v
-
-  laravel:
-    name: Laravel adapter integration tests
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: packages/laravel
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: "8.2"
-          coverage: none
-
-      - name: Validate Composer manifest
-        run: composer validate --no-check-publish
-
-      - name: Install Laravel adapter dependencies
-        run: composer install --no-interaction --prefer-dist
-
-      - name: Run Laravel adapter tests
-        run: composer test
-
-  rails:
-    name: Rails adapter integration tests
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: packages/rails
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "3.3"
-      - name: Install Rails adapter dependencies
-        run: bundle install
-
-      - name: Run Rails adapter tests
-        run: bundle exec rake test
-
   compose:
     name: Jetpack Compose token compilation
     runs-on: ubuntu-latest
@@ -182,6 +94,42 @@ jobs:
       - name: Compile generated Compose tokens
         working-directory: packages/tokens/targets/compose
         run: gradle --no-daemon assembleDebug
+
+  flutter:
+    name: Flutter native token analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate Flutter token package
+        working-directory: packages/core
+        run: npm ci --no-audit --no-fund && npm run generate-tokens
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Analyze Flutter tokens
+        working-directory: packages/tokens/targets/flutter
+        run: flutter pub get && flutter analyze --fatal-infos
+
+  blazor:
+    name: Blazor WebAssembly token library build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate .NET token library
+        working-directory: packages/core
+        run: npm ci --no-audit --no-fund && npm run generate-tokens
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build Blazor-compatible token library
+        working-directory: packages/tokens/targets/blazor
+        run: dotnet build --configuration Release
 
   mcp:
     name: MCP server integration tests

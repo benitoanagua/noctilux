@@ -3,19 +3,14 @@
 `tokens.json` is the single DTCG source of truth. Each group may contain
 `primitive`, `semantic`, and `component` levels.
 
-## Generated naming
+## Generated targets
 
-- Unique token names retain the existing public `--nx-{group}-{name}` form.
-- When the same normalized name occurs in multiple DTCG levels, the semantic
-  name keeps the existing public form and other levels receive an explicit
-  level prefix, such as `--nx-color-primitive-accent`.
-- JSON and Tailwind outputs use the same collision-free names as CSS.
-- Compose output separates levels into nested objects, for example
-  `NoctiluxTokens.Color.Semantic.accent` and
-  `NoctiluxTokens.Color.Primitive.accent`.
+- CSS variables, flat JSON and Tailwind preset for web.
+- Jetpack Compose: native Kotlin `Color`, `Dp`, `TextUnit`, easing and shadow values.
+- Flutter: Dart `Color`, numeric dimensions, `Duration` and `BoxShadow`.
+- Blazor WebAssembly: .NET color strings, numeric dimensions, `TimeSpan` and typed `ShadowToken` values.
 
-This policy preserves existing names where they are unambiguous and prevents
-silent overwrites or duplicate Kotlin declarations.
+The generator preserves DTCG group and level names. It resolves token references before emitting platform values and reports values that cannot be represented.
 
 ## Regenerate and verify
 
@@ -28,12 +23,4 @@ npm run verify-exports
 npm test
 ```
 
-The Compose target emits native `Color`, `Dp`, `TextUnit`, `FontFamily`,
-`CubicBezierEasing`, and typed `ShadowSpec` values. Font families currently map
-to Compose generic sans-serif/monospace families because the repository does
-not bundle Geist font resources; applications can replace those values when
-they add the font assets.
-
-The Android library module under `targets/compose` compiles the generated file at `targets/compose/src/main/kotlin/noctilux/tokens/NoctiluxTokens.kt`
-against Jetpack Compose in CI. From that directory, run `gradle assembleDebug`
-to verify the Kotlin output locally with an Android SDK installed.
+The Compose Android library compiles in CI. The Flutter token package is analyzed with the Flutter SDK, and the .NET token library is built with the .NET SDK. These token packages are platform-native foundations; they do not imply that a complete Experience renderer exists for every target.

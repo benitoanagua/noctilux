@@ -33,9 +33,9 @@ People · AI agents · Editors · Applications
        Validation · Composition rules
                  ↓
        Target materializers and helpers
-       React renderer · Rails · Django · Phoenix · Laravel
+       React renderer · Flutter scaffold · Blazor WebAssembly scaffold
 
-     Token outputs: CSS · JSON · Tailwind · Compose
+     Token outputs: CSS · JSON · Tailwind · Compose · Flutter · Blazor
 ```
 
 The Experience Artifact describes experience intent, structure, interactions, states, flows and permitted semantic visual constraints. It is portable across implementation technologies, but it is not visually or philosophically neutral. The core package and adapters expose the same source of truth; token targets materialize the canonical visual values in platform-native formats.
@@ -64,11 +64,11 @@ Noctilux follows its engineering principles and one additional product-level con
 
 ## Current implementation
 
-The repository contains a framework-agnostic visual and behavioral core, UI Recipes, executable composition rules, framework integrations for React, Phoenix, Django, Rails and Laravel, and a React Experience Artifact renderer. The Experience Artifact v0.2.0 has a structural schema, reference artifact, reusable Core Experience API, state-machine transition resolver and cross-reference validation. Design tokens are generated for CSS, JSON, Tailwind and Jetpack Compose; the Compose target is compiled in CI.
+The repository contains a framework-agnostic visual and behavioral core, UI Recipes, executable composition rules, React integration and a React Experience Artifact renderer, plus native token targets for Jetpack Compose, Flutter and Blazor WebAssembly. The Experience Artifact v0.2.0 has a structural schema, reference artifact, reusable Core Experience API, state-machine transition resolver and cross-reference validation. Design tokens are generated for CSS, JSON, Tailwind, Jetpack Compose, Flutter and Blazor-compatible .NET; native token targets are compiled or analyzed in CI.
 
 The canonical Noctilux visual identity is defined once in `packages/core/src/css/tokens.css`. The Red-Mini visual line is the reference; alternate theme stylesheets and runtime theme switching are not part of the product.
 
-The CLI provides project scaffolding, artifact validation, deterministic normalization, visual convention resolution, normalized Design Source translation and framework integration scaffold generation. The Core translator converts a tool-agnostic Design Source v1.0.0 document into the canonical Experience Artifact v0.2.0; proprietary design-tool file importers remain separate connectors. The code generator produces React, Django, Laravel, Rails and Phoenix integration scaffolds without inventing host business logic. React, Django, Laravel, Rails and Phoenix now have state-aware Experience Artifact renderers; the MCP adapter exposes Core operations as read-only MCP tools over stdio.
+The CLI provides project scaffolding, artifact validation, deterministic normalization, visual convention resolution, normalized Design Source translation and framework integration scaffold generation. The Core translator converts a tool-agnostic Design Source v1.0.0 document into the canonical Experience Artifact v0.2.0; proprietary design-tool file importers remain separate connectors. The code generator produces React, Flutter and Blazor integration scaffolds without inventing host business logic. React currently has a state-aware Experience Artifact renderer; Flutter and Blazor are native integration scaffolds, not completed Experience renderers. the MCP adapter exposes Core operations as read-only MCP tools over stdio.
 
 ## Development
 

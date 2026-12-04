@@ -76,7 +76,7 @@ try {
   const forceTranslation = run(["translate-design", design, "--output", translatedPath, "--force"]);
   assert.equal(forceTranslation.status, 0, forceTranslation.stderr);
 
-  for (const target of ["react", "django", "laravel", "rails", "phoenix"]) {
+  for (const target of ["react", "flutter", "blazor"]) {
     const output = path.join(tempRoot, `generated-${target}`);
     const generated = run(["generate", translatedPath, "--target", target, "--output", output]);
     assert.equal(generated.status, 0, generated.stderr);
