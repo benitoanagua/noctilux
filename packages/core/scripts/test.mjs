@@ -117,6 +117,8 @@ nested.innerHTML = "<button>Acción</button>";
 host.appendChild(nested);
 const outside = w.document.createElement("div");
 outside.id = "outside-modal-host";
+hostContent.inert = false;
+outside.inert = false;
 w.document.body.append(host, outside);
 w.document.body.style.overflow = "scroll";
 N.open("#nested-modal");
