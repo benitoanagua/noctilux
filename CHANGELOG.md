@@ -9,6 +9,23 @@ Noctilux mantiene cuatro contratos versionados independientes (paquete Core, reg
 ## [Unreleased]
 
 ### Añadido
+- Renderer nativo Flutter/Dart limitado a desktop (Windows, macOS y Linux).
+- Renderer nativo Kotlin + Jetpack Compose limitado a Android.
+- Renderer nativo Uno Platform/WinUI para aplicaciones WebAssembly.
+- Generación de scaffolds para `flutter-desktop`, `compose-android` y `uno-wasm`.
+- CI para compilación desktop Flutter en tres sistemas operativos, pruebas de Compose Android y un host Uno WebAssembly.
+- Suite de conformidad compartida para los contratos de acciones y transiciones.
+
+### Eliminado
+- Renderer Blazor y sus pruebas; Uno Platform es el único target .NET/WASM.
+- Scaffolds de React, Blazor y frameworks server-side como targets de primera clase.
+
+### En migración
+- React y las salidas CSS/HTML/Tailwind permanecen temporalmente como compatibilidad heredada; su retirada requiere inventario de exports y consumidores.
+
+
+
+### Añadido
 - Generación nativa de tokens Flutter/Dart y .NET para los targets Flutter y Blazor WebAssembly.
 - Renderers nativos de Experience Artifact v0.2.0 para React, Flutter/Dart y Blazor WebAssembly.
 - Scaffolding CLI para React, Flutter y Blazor conectado a los renderers disponibles.
