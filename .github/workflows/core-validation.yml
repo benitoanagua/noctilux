@@ -130,6 +130,9 @@ jobs:
       - name: Build Blazor-compatible token library
         working-directory: packages/tokens/targets/blazor
         run: dotnet build --configuration Release
+      - name: Run shared Blazor Experience renderer conformance
+        working-directory: packages/tokens/targets/blazor
+        run: dotnet run --project ../../../../tests/blazor/Noctilux.Blazor.Conformance.csproj --configuration Release
 
   mcp:
     name: MCP server integration tests
