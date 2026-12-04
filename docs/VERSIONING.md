@@ -22,6 +22,13 @@ Noctilux maneja **tres esquemas de versión independientes**, cada uno con su pr
 - Archivo: `packages/core/src/contracts/experience.schema.json` (`$id` y `schema_version` del artefacto).
 - Versión actual del contrato: `0.2.0` (`urn:noctilux:experience:0.2.0`).
 - Versión del schema: Draft 2020-12 de JSON Schema.
+
+## 4. Contrato de convenciones de proyecto
+
+- Archivo: `packages/core/src/contracts/project-conventions.schema.json` (`$id`).
+- Versión actual: `1.0.0` (`urn:noctilux:project-conventions:1.0.0`).
+- Qué versiona: el vocabulario visual permitido para refinar convenciones Noctilux a nivel de proyecto (`density`, `emphasis`, `token_refs`) y su resolución determinista con declaraciones de cada superficie.
+- Política: cambios incompatibles en el vocabulario o en la precedencia requieren una versión mayor del contrato. El resolver no permite identidades alternativas ni overrides de destino.
 - Qué versiona: la estructura del Experience Artifact (surfaces, regiones, elementos, flujos, estados, transiciones, señales).
 - Política: no hay auto-migración implícita. Un artefacto `0.1.0` debe migrarse deliberadamente a `0.2.0`; un `0.2.0` a `0.3.0` también requiere migración explícita del autor. Véase `docs/EXPERIENCE_MODEL.md` y `docs/EXPERIENCE_ARTIFACT.md`.
 
