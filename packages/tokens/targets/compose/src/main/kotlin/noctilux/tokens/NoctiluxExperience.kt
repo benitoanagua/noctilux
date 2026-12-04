@@ -6,7 +6,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import coil.compose.AsyncImage
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedTextField
@@ -74,8 +76,8 @@ fun NoctiluxExperience(
                 onDiagnostic?.invoke(ExperienceDiagnostic("UNKNOWN_PRESENTATION_STATE", surfaceId, "Presentation state does not belong to this surface."))
                 continue
             }
-            Card(modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(NoctiluxTokens.Dp.Semantic.radiusLg), colors = CardDefaults.cardColors(containerColor = NoctiluxTokens.Color.Component.cardSurface)) {
+                Column(Modifier.padding(NoctiluxTokens.Dp.Semantic.spaceMd), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     val surfaceRole = surface.optString("role")
                     if (surfaceRole == "dialog" || surfaceRole == "overlay") onDiagnostic?.invoke(
                         ExperienceDiagnostic("SURFACE_INTERACTION_UNSUPPORTED", surfaceId, "Dialog and overlay roles require host-managed focus and route behavior.")
@@ -178,7 +180,7 @@ private fun RenderElement(
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 rows.forEach { row ->
                     Card(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Column(Modifier.padding(NoctiluxTokens.Dp.Semantic.spaceSm), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             val template = element.optJSONArray("item_template") ?: JSONArray()
                             for (i in 0 until template.length()) {
                                 val child = template.optJSONObject(i) ?: continue
