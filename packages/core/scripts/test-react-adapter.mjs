@@ -66,6 +66,12 @@ if (!fs.existsSync(reactNodeModules)) {
   fs.symlinkSync(process.cwd() + "/node_modules", reactNodeModules, "junction");
   linkedReactDependencies = true;
 }
+const noctiluxPackageLink = process.cwd() + "/node_modules/noctilux";
+let linkedNoctiluxPackage = false;
+if (!fs.existsSync(noctiluxPackageLink)) {
+  fs.symlinkSync(process.cwd(), noctiluxPackageLink, "junction");
+  linkedNoctiluxPackage = true;
+}
 const packagedEsm = await import(pathToFileURL(reactEsmPath).href);
 assert.equal(typeof packagedEsm.Modal, "function", "React ESM package exports Modal");
 const require = createRequire(import.meta.url);
@@ -259,4 +265,5 @@ try {
   dom.window.close();
   fs.rmSync(".tmp", { recursive: true, force: true });
   if (linkedReactDependencies) fs.rmSync(reactNodeModules, { recursive: true, force: true });
+  if (linkedNoctiluxPackage) fs.rmSync(noctiluxPackageLink, { recursive: true, force: true });
 }
