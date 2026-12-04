@@ -1,47 +1,66 @@
 # Experience translation and target support
 
-Noctilux separates the portable Experience Artifact from target-specific materialization. A translator must preserve the artifact's intent and state-machine contract, declare its supported mappings, and report unsupported semantics rather than silently inventing behavior.
+Noctilux separates the portable Experience Artifact v0.2.0 from target-specific materialization. Translators preserve the artifact's intent and state-machine contract; renderers materialize one selected flow state. Neither layer executes application business logic.
 
-## React target v0.1
+## Implemented translation pipeline
 
-The first runtime materializer is `@noctilux/react`:
+### Design Source → Experience Artifact
 
-- API: `translateExperienceToReact(options)` and `ExperienceRenderer(options)`.
-- Inputs: a valid Experience Artifact, an explicit flow and current state, optional project conventions, application-owned collection/field/media data and event callbacks.
-- Surfaces: only those mapped by the selected experience state's `presentation` are rendered.
-- Actions: only action IDs with an outgoing transition from the current state are rendered. The callback receives the resolved transition; the application remains responsible for executing the operation and updating current state.
-- Visual values: resolved through the Core project → experience precedence and exposed as `data-nx-*` attributes.
-- Collections: application records are keyed by collection element ID; row values are keyed by item-template element IDs.
-- Fields and media: application supplies values, changes and media sources explicitly.
+The Core package accepts normalized Design Source v1.0.0 and translates it into the canonical Experience Artifact v0.2.0:
 
-## React element mapping
+- API: `translateDesignToExperience(options)`
+- Contract: `packages/core/src/contracts/design-source.schema.json`
+- Reference input: `examples/design/product-management.json`
+- Guide: [Design Source → Experience Artifact](DESIGN_TO_ARTIFACT.md)
 
-| Artifact element | React materialization |
-|---|---|
-| `group` | `div.nx-experience-group` |
-| `text` | `span` |
-| `field` | labelled `input` |
-| `collection` | `ul/li` using application-provided records |
-| `action` | `button.nx-btn`, only when a current-state transition exists |
-| `media` | `img` when a source is supplied; otherwise an accessible unresolved placeholder and diagnostic |
-| `separator` | `hr` |
+This is a normalized, tool-agnostic interchange contract, not a native Figma, Sketch or Penpot importer. Unsupported design elements produce diagnostics; the translator does not infer missing journeys, operations, permissions or data bindings.
 
-Region layout modes `stack`, `split`, `grid` and `flow` have CSS mappings. Responsive modes `reflow`, `stack` and `scroll` have CSS mappings. `overlay` layout, `collapse-secondary`, and surface roles `dialog`/ `overlay` require additional host-specific behavior and are reported as diagnostics.
+### Experience → framework scaffold
 
-## Explicit boundaries
+The Core package also provides `generateExperienceScaffold({ artifact, target, flowId, currentStateId })` for `react`, `django`, `laravel`, `phoenix` and `rails`. It emits integration scaffolding, not generated business logic or a complete application. The selected artifact, flow and state remain the source of truth.
 
-The React renderer does not fetch data, infer data bindings, execute actions, authorize operations, navigate routes, persist state, or infer missing transitions. It does not automatically migrate older artifact versions. Missing media sources and unsupported target semantics remain visible through diagnostics.
+## Implemented renderers
 
-The Django, Laravel, Phoenix and Rails packages currently provide framework integration primitives and asset/component helpers; they are not yet full Experience Artifact materializers. Design-to-artifact translators and code generators for those targets remain future work.
+All five targets have an Experience Artifact v0.2.0 materializer and target-specific tests.
 
-## Conformance expectations for future targets
+| Target | Public API | Tests |
+|---|---|---|
+| React | `translateExperienceToReact(options)`, `ExperienceRenderer(options)` | `packages/react` |
+| Django | `noctilux_django.render_experience(...)`, `{% noctilux_experience ... %}` | `packages/django/tests/test_experience.py` |
+| Laravel | `ExperienceRenderer::render(...)`, `ExperienceRenderer::toHtml(...)`, Blade directive | `packages/laravel/tests/ExperienceRendererTest.php` |
+| Phoenix LiveView | `Noctilux.Experience.render/4`, `Noctilux.Experience.to_html/4` | `packages/phoenix/test/noctilux/experience_test.exs` |
+| Rails | `Noctilux::Rails::ExperienceRenderer.render(...)`, view helper | `packages/rails/test/experience_renderer_test.rb` |
 
-Every target translator should:
+## Shared materialization contract
 
-1. Validate the canonical artifact before materialization.
-2. Declare a capability map for every element, layout, responsive rule and surface role.
-3. Preserve state presentation mappings and render only the selected state's surfaces.
-4. Expose only actions with declared outgoing transitions.
-5. Delegate data, permissions, action execution and state lifecycle to the host application.
-6. Return diagnostics for unsupported or partially supported semantics.
-7. Reuse the Core conformance suite and add target-specific rendering tests.
+The renderers implement these common behaviors:
+
+- Validate the v0.2.0 artifact and cross-references before rendering.
+- Render only surfaces declared by the selected experience state's `presentation`.
+- Render only actions with a declared outgoing transition from the selected state.
+- Preserve transition IDs and target state IDs as data attributes; the host handles the event and state update.
+- Receive collection records, field values and media sources from the host application.
+- Escape rendered content and host-provided values.
+- Apply Noctilux defaults → project conventions → surface-level visual precedence.
+- Return validation errors separately from non-fatal diagnostics.
+- Report missing media, invalid collection rows and unsupported host-specific behavior instead of inventing fallbacks.
+
+The element mapping is consistent across targets: `group` → group container, `text` → text span, `field` → labelled input, `collection` → list, `action` → state-aware button, `media` → image or unresolved placeholder, and `separator` → horizontal rule.
+
+## Known capability boundaries
+
+The current shared materialization contract does not make every host-specific interaction portable. Dialog/overlay focus management, overlay positioning and `collapse-secondary` responsive behavior require framework-owned behavior and are reported as diagnostics by the renderers. Region layout modes and responsive modes must be checked against each target's current mapping before relying on identical pixel-level output.
+
+The framework renderers currently maintain target-local validation/materialization code. They have matching behavioral tests, but are not yet generated from one shared cross-language implementation. Future parity work should promote shared fixtures and assertions into a language-neutral conformance suite and prevent semantic drift between adapters.
+
+## Application boundaries
+
+Every target leaves these responsibilities to the consuming application:
+
+- Loading and binding application data.
+- Validating user input and enforcing authorization.
+- Executing action operations and signals.
+- Owning current state and transition timing.
+- Routing, persistence, network access and domain behavior.
+
+No renderer may invent a fallback transition, infer business rules or silently discard unsupported semantics.
