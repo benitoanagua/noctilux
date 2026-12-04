@@ -1,49 +1,49 @@
 /* Noctilux UI Recipes — patrones de uso compartidos, no componentes rígidos. */
 
 /* Data table: filtros, tabla, metadata y footer. */
-.nx-recipe-data-table { display:flex; flex-direction:column; gap:var(--nx-space-sm); min-width:0; }
-.nx-recipe-data-table__toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--nx-space-sm); }
-.nx-recipe-data-table__filters { display:flex; flex:1 1 18rem; flex-wrap:wrap; align-items:center; gap:var(--nx-space-xs); }
-.nx-recipe-data-table__meta { display:flex; align-items:center; gap:var(--nx-space-xs); color:var(--nx-muted); font:var(--nx-text-tech) var(--nx-font-mono); }
-.nx-recipe-data-table__surface { min-width:0; overflow:hidden; border:1px solid var(--nx-border); border-radius:var(--nx-radius); background:var(--nx-surface); }
-.nx-recipe-data-table__footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--nx-space-sm); color:var(--nx-muted); font-size:var(--nx-text-sm); }
+.nx-recipe-data-table { display:flex; flex-direction:column; gap:var(--nx-sizing-space-sm); min-width:0; }
+.nx-recipe-data-table__toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--nx-sizing-space-sm); }
+.nx-recipe-data-table__filters { display:flex; flex:1 1 18rem; flex-wrap:wrap; align-items:center; gap:var(--nx-sizing-space-xs); }
+.nx-recipe-data-table__meta { display:flex; align-items:center; gap:var(--nx-sizing-space-xs); color:var(--nx-color-muted); font:var(--nx-sizing-text-tech) var(--nx-font-mono); }
+.nx-recipe-data-table__surface { min-width:0; overflow:hidden; border:1px solid var(--nx-color-border-divider); border-radius:var(--nx-sizing-radius); background:var(--nx-color-surface); }
+.nx-recipe-data-table__footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--nx-sizing-space-sm); color:var(--nx-color-muted); font-size:var(--nx-sizing-text-sm); }
 
 /* Form flow: secciones, validación y acciones. */
-.nx-recipe-form { display:flex; flex-direction:column; gap:var(--nx-space-md); min-width:0; }
-.nx-recipe-form__section { display:flex; flex-direction:column; gap:var(--nx-space-sm); padding:var(--nx-space-md); border:1px solid var(--nx-border); border-radius:var(--nx-radius); background:var(--nx-surface); }
+.nx-recipe-form { display:flex; flex-direction:column; gap:var(--nx-sizing-space-md); min-width:0; }
+.nx-recipe-form__section { display:flex; flex-direction:column; gap:var(--nx-sizing-space-sm); padding:var(--nx-sizing-space-md); border:1px solid var(--nx-color-border-divider); border-radius:var(--nx-sizing-radius); background:var(--nx-color-surface); }
 .nx-recipe-form__section-header { display:flex; flex-direction:column; gap:4px; }
-.nx-recipe-form__section-title { color:var(--nx-text); font-size:var(--nx-text-lg); font-weight:700; }
-.nx-recipe-form__section-description { color:var(--nx-muted); font-size:var(--nx-text-sm); }
-.nx-recipe-form__fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--nx-space-sm); }
+.nx-recipe-form__section-title { color:var(--nx-color-text); font-size:var(--nx-sizing-text-lg); font-weight:700; }
+.nx-recipe-form__section-description { color:var(--nx-color-muted); font-size:var(--nx-sizing-text-sm); }
+.nx-recipe-form__fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--nx-sizing-space-sm); }
 .nx-recipe-form__field--full { grid-column:1 / -1; }
-.nx-recipe-form__error { color:var(--nx-danger); font-size:var(--nx-text-sm); }
-.nx-recipe-form__actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:var(--nx-space-xs); }
+.nx-recipe-form__error { color:var(--nx-color-danger); font-size:var(--nx-sizing-text-sm); }
+.nx-recipe-form__actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:var(--nx-sizing-space-xs); }
 
 /* Confirmation: impacto claro, decisión explícita. */
-.nx-recipe-confirm { display:flex; flex-direction:column; gap:var(--nx-space-md); }
-.nx-recipe-confirm__context { display:flex; align-items:flex-start; gap:var(--nx-space-sm); padding:var(--nx-space-sm); border:1px solid var(--nx-border); border-radius:var(--nx-radius-sm); background:var(--nx-surface-2); }
-.nx-recipe-confirm__icon { display:grid; flex:0 0 40px; width:40px; height:40px; place-items:center; border-radius:var(--nx-radius-sm); color:var(--nx-warning); background:rgb(var(--nx-warning-rgb) / 0.1); }
+.nx-recipe-confirm { display:flex; flex-direction:column; gap:var(--nx-sizing-space-md); }
+.nx-recipe-confirm__context { display:flex; align-items:flex-start; gap:var(--nx-sizing-space-sm); padding:var(--nx-sizing-space-sm); border:1px solid var(--nx-color-border-divider); border-radius:var(--nx-sizing-radius-sm); background:var(--nx-color-surface2); }
+.nx-recipe-confirm__icon { display:grid; flex:0 0 40px; width:40px; height:40px; place-items:center; border-radius:var(--nx-sizing-radius-sm); color:var(--nx-color-warning); background:rgb(var(--nx-color-warning) / 0.1); }
 .nx-recipe-confirm__copy { display:flex; flex-direction:column; gap:4px; min-width:0; }
-.nx-recipe-confirm__title { color:var(--nx-text); font-weight:700; }
-.nx-recipe-confirm__description { color:var(--nx-muted); font-size:var(--nx-text-sm); }
-.nx-recipe-confirm__actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:var(--nx-space-xs); }
+.nx-recipe-confirm__title { color:var(--nx-color-text); font-weight:700; }
+.nx-recipe-confirm__description { color:var(--nx-color-muted); font-size:var(--nx-sizing-text-sm); }
+.nx-recipe-confirm__actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:var(--nx-sizing-space-xs); }
 
 /* Dashboard overview: metrics + panels. */
-.nx-recipe-dashboard { display:flex; flex-direction:column; gap:var(--nx-space-md); min-width:0; }
-.nx-recipe-dashboard__metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--nx-space-sm); }
-.nx-recipe-dashboard__main { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(16rem,1fr); gap:var(--nx-space-sm); align-items:start; }
-.nx-recipe-dashboard__panel { min-width:0; overflow:hidden; border:1px solid var(--nx-border); border-radius:var(--nx-radius); background:var(--nx-surface); }
-.nx-recipe-dashboard__panel-header { display:flex; align-items:center; justify-content:space-between; gap:var(--nx-space-sm); padding:var(--nx-space-sm) var(--nx-space-md); border-bottom:1px solid var(--nx-border); }
-.nx-recipe-dashboard__panel-body { padding:var(--nx-space-md); }
+.nx-recipe-dashboard { display:flex; flex-direction:column; gap:var(--nx-sizing-space-md); min-width:0; }
+.nx-recipe-dashboard__metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--nx-sizing-space-sm); }
+.nx-recipe-dashboard__main { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(16rem,1fr); gap:var(--nx-sizing-space-sm); align-items:start; }
+.nx-recipe-dashboard__panel { min-width:0; overflow:hidden; border:1px solid var(--nx-color-border-divider); border-radius:var(--nx-sizing-radius); background:var(--nx-color-surface); }
+.nx-recipe-dashboard__panel-header { display:flex; align-items:center; justify-content:space-between; gap:var(--nx-sizing-space-sm); padding:var(--nx-sizing-space-sm) var(--nx-sizing-space-md); border-bottom:1px solid var(--nx-color-border-divider); }
+.nx-recipe-dashboard__panel-body { padding:var(--nx-sizing-space-md); }
 
 /* Resource picker: reusable resource selection. */
-.nx-recipe-picker { display:flex; flex-direction:column; gap:var(--nx-space-sm); min-width:0; }
-.nx-recipe-picker__grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(9rem,1fr)); gap:var(--nx-space-sm); max-height:24rem; overflow:auto; }
-.nx-recipe-picker__item { display:flex; flex-direction:column; gap:6px; padding:8px; min-width:0; border:1px solid var(--nx-border); border-radius:var(--nx-radius-sm); background:var(--nx-surface); color:var(--nx-text); text-align:left; cursor:pointer; transition:border-color var(--nx-dur-fast) var(--nx-ease-std),background var(--nx-dur-fast) var(--nx-ease-std); }
-.nx-recipe-picker__item:hover,.nx-recipe-picker__item[aria-pressed="true"] { border-color:var(--nx-accent); background:var(--nx-surface-2); }
-.nx-recipe-picker__preview { width:100%; aspect-ratio:16 / 9; overflow:hidden; border-radius:6px; background:var(--nx-bg); }
+.nx-recipe-picker { display:flex; flex-direction:column; gap:var(--nx-sizing-space-sm); min-width:0; }
+.nx-recipe-picker__grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(9rem,1fr)); gap:var(--nx-sizing-space-sm); max-height:24rem; overflow:auto; }
+.nx-recipe-picker__item { display:flex; flex-direction:column; gap:6px; padding:8px; min-width:0; border:1px solid var(--nx-color-border-divider); border-radius:var(--nx-sizing-radius-sm); background:var(--nx-color-surface); color:var(--nx-color-text); text-align:left; cursor:pointer; transition:border-color var(--nx-motion-duration-fast) var(--nx-motion-ease-std),background var(--nx-motion-duration-fast) var(--nx-motion-ease-std); }
+.nx-recipe-picker__item:hover,.nx-recipe-picker__item[aria-pressed="true"] { border-color:var(--nx-color-accent); background:var(--nx-color-surface2); }
+.nx-recipe-picker__preview { width:100%; aspect-ratio:16 / 9; overflow:hidden; border-radius:6px; background:var(--nx-color-bg); }
 .nx-recipe-picker__preview img,.nx-recipe-picker__preview video { width:100%; height:100%; object-fit:cover; }
-.nx-recipe-picker__label { overflow:hidden; color:var(--nx-text); font-size:var(--nx-text-sm); text-overflow:ellipsis; white-space:nowrap; }
+.nx-recipe-picker__label { overflow:hidden; color:var(--nx-color-text); font-size:var(--nx-sizing-text-sm); text-overflow:ellipsis; white-space:nowrap; }
 
 @media (max-width:800px) {
  .nx-recipe-dashboard__metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -51,6 +51,6 @@
 }
 @media (max-width:600px) {
  .nx-recipe-form__fields { grid-template-columns:minmax(0,1fr); }
- .nx-recipe-form__section { padding:var(--nx-space-sm); }
+ .nx-recipe-form__section { padding:var(--nx-sizing-space-sm); }
  .nx-recipe-data-table__toolbar { align-items:stretch; }
 }

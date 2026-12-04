@@ -6,8 +6,8 @@
 .nx-root, .nx-root *, .nx-root *::before, .nx-root *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 .nx-root {
-  background: var(--nx-bg);
-  color: var(--nx-text);
+  background: var(--nx-color-bg);
+  color: var(--nx-color-text);
   font-family: var(--nx-font-sans);
   font-weight: 300;
   font-size: 16px;
@@ -15,6 +15,18 @@
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.nx-root :focus-visible {
+  outline: 3px solid var(--nx-color-accent);
+  outline-offset: 2px;
+  box-shadow: var(--nx-shadow-focus-ring);
+  border-radius: var(--nx-sizing-radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-rotating, .nx-icon-spin { animation: none !important; }
+  .nx-root *, .nx-root *::before, .nx-root *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
 
 /* ─── NOISE TEXTURE OVERLAY (desactivable: data-nx-noise="off" en .nx-root) ─── */
@@ -34,7 +46,7 @@
 
 /* Hero Title Gradient */
 .nx-hero-title-gradient {
-  background: linear-gradient(135deg, var(--nx-accent), var(--nx-accent-strong));
+  background: linear-gradient(135deg, var(--nx-color-accent), var(--nx-color-accent-strong));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -55,23 +67,23 @@
 }
 
 /* ─── GENERIC ─── */
-.nx-rotating { animation: rotate 2s linear infinite; display: inline-block; }
-.nx-icon-spin { animation: rotate 1s linear infinite !important; }
-.nx-icon-inline { display: inline-block; vertical-align: middle; margin-left: var(--nx-space-xs); }
+.nx-rotating { animation: rotate var(--nx-motion-duration-slow) linear infinite; display: inline-block; }
+.nx-icon-spin { animation: rotate var(--nx-motion-duration-slow) linear infinite !important; }
+.nx-icon-inline { display: inline-block; vertical-align: middle; margin-left: var(--nx-sizing-space-xs); }
 .nx-icon-xs { width: 0.75rem; height: 0.75rem; }
 .nx-icon-sm { width: 0.875rem; height: 0.875rem; }
 .nx-icon-standard { width: 1.125rem; height: 1.125rem; }
 .nx-icon-md { width: 1.5rem; height: 1.5rem; }
 .nx-icon-lg { width: 2rem; height: 2rem; }
-.nx-list-item-title { font-weight: 700; color: var(--nx-text); }
-.nx-list-item-content { color: var(--nx-muted); }
-.nx-section-footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--nx-border); }
+.nx-list-item-title { font-weight: 700; color: var(--nx-color-text); }
+.nx-list-item-content { color: var(--nx-color-muted); }
+.nx-section-footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--nx-color-border-divider); }
 .nx-back-link-wrapper { margin: 2rem 0; width: 100%; display: flex; justify-content: center; }
-.nx-back-link { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--nx-muted); text-decoration: none; font-size: 11px; font-family: var(--nx-font-mono); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 500; transition: all var(--nx-dur-fast); }
-.nx-back-link:hover { color: var(--nx-accent); filter: drop-shadow(0 0 5px rgb(var(--nx-accent-rgb) / 0.4)); }
+.nx-back-link { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--nx-color-muted); text-decoration: none; font-size: 11px; font-family: var(--nx-font-mono); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 500; transition: all var(--nx-motion-duration-fast); }
+.nx-back-link:hover { color: var(--nx-color-accent); filter: drop-shadow(0 0 5px rgb(var(--nx-color-accent) / 0.4)); }
 .nx-back-link i { width: 14px; height: 14px; margin-right: 2px; }
-.nx-text-accent { color: var(--nx-accent); }
-.nx-text-danger { color: var(--nx-danger); }
+.nx-text-accent { color: var(--nx-color-accent); }
+.nx-text-danger { color: var(--nx-color-danger); }
 .nx-screen-reader-only {
   position: absolute;
   width: 1px;
@@ -83,12 +95,12 @@
   white-space: nowrap;
   border-width: 0;
 }
-.nx-text-muted { color: var(--nx-muted); }
+.nx-text-muted { color: var(--nx-color-muted); }
 .nx-hidden { display: none !important; }
 
 .nx-text-accent-neon {
-  color: var(--nx-accent) !important;
-  text-shadow: 0 0 10px rgb(var(--nx-accent-rgb) / 0.4) !important;
+  color: var(--nx-color-accent) !important;
+  text-shadow: 0 0 10px rgb(var(--nx-color-accent) / 0.4) !important;
   background: none !important; border: none !important; padding: 0 !important; cursor: pointer; font: inherit; 
 }
 
@@ -99,7 +111,7 @@
   text-transform: uppercase;
   letter-spacing: 0.1em;
   background: none !important; border: none !important; padding: 0 !important; cursor: pointer;
-  transition: all var(--nx-dur-fast);
+  transition: all var(--nx-motion-duration-fast);
   font-weight: 500;
 }
 
@@ -109,8 +121,8 @@
   text-transform: uppercase;
   letter-spacing: 0.1em;
   background: none !important; border: none !important; padding: 0 !important; cursor: pointer;
-  color: var(--nx-info) !important;
-  text-shadow: 0 0 8px rgb(var(--nx-info-rgb) / 0.3) !important;
+  color: var(--nx-color-info) !important;
+  text-shadow: 0 0 8px rgb(var(--nx-color-info) / 0.3) !important;
 }
 
 .nx-text-accent-mini {
@@ -119,7 +131,7 @@
   text-transform: uppercase;
   letter-spacing: 0.1em;
   background: none !important; border: none !important; padding: 0 !important; cursor: pointer;
-  color: var(--nx-accent-strong) !important;
+  color: var(--nx-color-accent-strong) !important;
 }
 
 .nx-text-info-neon:hover, .nx-text-accent-mini:hover {
@@ -139,8 +151,8 @@
   margin-top: 2.5rem;
 }
 
-.nx-text-info { color: var(--nx-info); }
-.nx-text-default { color: var(--nx-text); }
+.nx-text-info { color: var(--nx-color-info); }
+.nx-text-default { color: var(--nx-color-text); }
 
 @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
@@ -171,9 +183,9 @@
 }
 
 .nx-root a {
-  color: var(--nx-accent);
+  color: var(--nx-color-accent);
   text-decoration: none !important;
-  transition: all var(--nx-dur-base) var(--nx-ease-std);
+  transition: all var(--nx-motion-duration-base) var(--nx-motion-ease-std);
 }
 
 .nx-root a:hover {

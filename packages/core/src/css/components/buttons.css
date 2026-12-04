@@ -8,7 +8,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--nx-space-xs);
+  gap: var(--nx-sizing-space-xs);
   padding: 12px 28px;
   border-radius: 12px;
   font-family: var(--nx-font-sans);
@@ -17,7 +17,7 @@
   letter-spacing: 0.03em;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: all var(--nx-dur-base) var(--nx-ease-std);
+  transition: all var(--nx-motion-duration-base) var(--nx-motion-ease-std);
   position: relative;
   overflow: hidden;
   user-select: none;
@@ -31,42 +31,42 @@
 
 .nx-btn:active {
   transform: scale(0.97);
-  transition-duration: var(--nx-dur-instant);
+  transition-duration: var(--nx-motion-duration-instant);
 }
 
 /* Primary: acento sólido */
 .nx-btn-primary {
-  background: var(--nx-accent);
-  color: var(--nx-on-accent);
+  background: var(--nx-color-accent);
+  color: var(--nx-color-text-on-accent-strong);
   border: none;
 }
 
 .nx-btn-primary:hover {
   filter: brightness(1.1);
-  box-shadow: var(--nx-glow-md);
+  box-shadow: var(--nx-shadow-glow-md);
 }
 
 /* Ghost: transparente con borde de acento */
 .nx-btn-ghost {
   background: transparent;
-  border: 1px solid rgb(var(--nx-accent-rgb) / 0.4);
-  color: var(--nx-accent);
+  border: 1px solid rgb(var(--nx-color-accent) / 0.4);
+  color: var(--nx-color-accent);
 }
 
 .nx-btn-ghost:hover {
-  background: rgb(var(--nx-accent-rgb) / 0.08);
-  border-color: var(--nx-accent);
+  background: rgb(var(--nx-color-accent) / 0.08);
+  border-color: var(--nx-color-accent);
 }
 
 /* Secondary: superficie-2 con borde */
 .nx-btn-secondary {
-  background: var(--nx-surface-2);
-  border: 1px solid var(--nx-border);
-  color: var(--nx-text);
+  background: var(--nx-color-surface2);
+  border: 1px solid var(--nx-color-border-divider);
+  color: var(--nx-color-text);
 }
 
 .nx-btn-secondary:hover {
-  border-color: rgb(var(--nx-muted-rgb) / 0.5);
+  border-color: rgb(var(--nx-color-muted) / 0.5);
 }
 
 .nx-btn-sm {
@@ -97,7 +97,7 @@
 /* Danger Button: Red Accent for Destructive Actions */
 .nx-btn-danger,
 .nx-btn-primary.nx-danger {
-  background: var(--nx-danger);
+  background: var(--nx-color-danger);
   color: white;
   border: none;
 }
@@ -105,41 +105,41 @@
 .nx-btn-danger:hover,
 .nx-btn-primary.nx-danger:hover {
   filter: brightness(1.1);
-  box-shadow: 0 0 20px rgb(var(--nx-danger-rgb) / 0.3);
+  box-shadow: 0 0 20px rgb(var(--nx-color-danger) / 0.3);
 }
 
 .nx-btn-success {
-  background: rgb(var(--nx-accent-rgb) / 0.15);
-  border: 1px solid var(--nx-accent);
-  color: var(--nx-accent);
+  background: rgb(var(--nx-color-accent) / 0.15);
+  border: 1px solid var(--nx-color-accent);
+  color: var(--nx-color-accent);
 }
 
 .nx-btn-success:hover {
-  background: var(--nx-accent);
-  color: var(--nx-on-accent);
-  box-shadow: var(--nx-glow-md);
+  background: var(--nx-color-accent);
+  color: var(--nx-color-text-on-accent-strong);
+  box-shadow: var(--nx-shadow-glow-md);
 }
 
 .nx-btn-warning {
-  background: rgb(var(--nx-warning-rgb) / 0.15);
-  border: 1px solid var(--nx-warning);
-  color: var(--nx-warning);
+  background: rgb(var(--nx-color-warning) / 0.15);
+  border: 1px solid var(--nx-color-warning);
+  color: var(--nx-color-warning);
 }
 
 .nx-btn-warning:hover {
-  background: var(--nx-warning);
-  color: var(--nx-bg);
-  box-shadow: 0 0 15px rgb(var(--nx-warning-rgb) / 0.3);
+  background: var(--nx-color-warning);
+  color: var(--nx-color-bg);
+  box-shadow: 0 0 15px rgb(var(--nx-color-warning) / 0.3);
 }
 
 .nx-btn-ghost.nx-danger {
-  border-color: rgb(var(--nx-danger-rgb) / 0.3);
-  color: var(--nx-danger);
+  border-color: rgb(var(--nx-color-danger) / 0.3);
+  color: var(--nx-color-danger);
 }
 
 .nx-btn-ghost.nx-danger:hover {
-  background: rgb(var(--nx-danger-rgb) / 0.08);
-  border-color: var(--nx-danger);
+  background: rgb(var(--nx-color-danger) / 0.08);
+  border-color: var(--nx-color-danger);
 }
 
 
@@ -153,10 +153,10 @@
   justify-content: center;
   border-radius: 8px;
   background: transparent !important;
-  border: 1.5px solid rgb(var(--nx-ink-rgb) / 0.15);
+  border: 1.5px solid rgb(var(--nx-color-ink) / 0.15);
   color: #fff !important; /* fijo: sobre fondo semántico saturado */
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all var(--nx-motion-duration-fast) var(--nx-motion-ease-std);
   padding: 0;
   opacity: 0.7;
 }
@@ -165,9 +165,9 @@
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  background: var(--nx-surface-2) !important;
-  border: 1px solid var(--nx-border);
-  color: var(--nx-muted) !important;
+  background: var(--nx-color-surface2) !important;
+  border: 1px solid var(--nx-color-border-divider);
+  color: var(--nx-color-muted) !important;
   opacity: 1;
 }
 
@@ -180,20 +180,20 @@
   border-radius: 8px;
   background: transparent;
   border: 1px solid transparent;
-  color: var(--nx-muted);
+  color: var(--nx-color-muted);
   cursor: pointer;
-  transition: all var(--nx-dur-fast) var(--nx-ease-std);
+  transition: all var(--nx-motion-duration-fast) var(--nx-motion-ease-std);
   padding: 0;
 }
 
 .nx-btn-icon-ghost:hover {
-  background: rgb(var(--nx-ink-rgb) / 0.08);
-  color: var(--nx-text);
+  background: rgb(var(--nx-color-ink) / 0.08);
+  color: var(--nx-color-text);
 }
 
 .nx-btn-icon-ghost.nx-danger:hover {
-  background: rgb(var(--nx-danger-rgb) / 0.08);
-  color: var(--nx-danger);
+  background: rgb(var(--nx-color-danger) / 0.08);
+  color: var(--nx-color-danger);
 }
 
 .nx-btn-icon-ghost i,
@@ -207,21 +207,21 @@
 .nx-btn-neon-mini:hover {
   transform: translateY(-2px);
   opacity: 1 !important;
-  background: rgb(var(--nx-ink-rgb) / 0.05) !important;
+  background: rgb(var(--nx-color-ink) / 0.05) !important;
 }
 
 .nx-btn-neon-mini:hover {
-  background: var(--nx-bg) !important;
-  color: var(--nx-accent) !important;
-  border-color: var(--nx-accent);
-  box-shadow: 0 0 15px rgb(var(--nx-accent-rgb) / 0.2);
+  background: var(--nx-color-bg) !important;
+  color: var(--nx-color-accent) !important;
+  border-color: var(--nx-color-accent);
+  box-shadow: 0 0 15px rgb(var(--nx-color-accent) / 0.2);
 }
 
 .nx-btn-neon-mini.nx-active {
-  background: var(--nx-accent) !important;
-  color: var(--nx-bg) !important;
-  border-color: var(--nx-accent);
-  box-shadow: 0 0 20px rgb(var(--nx-accent-rgb) / 0.3);
+  background: var(--nx-color-accent) !important;
+  color: var(--nx-color-bg) !important;
+  border-color: var(--nx-color-accent);
+  box-shadow: 0 0 20px rgb(var(--nx-color-accent) / 0.3);
 }
 
 .nx-btn-action-float i,
@@ -247,22 +247,22 @@
 .nx-btn-action-float:hover,
 .nx-btn-action-float.nx-edit:hover,
 .nx-btn-action-float.nx-success:hover {
-  color: var(--nx-accent) !important;
-  border-color: var(--nx-accent) !important;
-  box-shadow: 0 0 10px rgb(var(--nx-accent-rgb) / 0.2);
+  color: var(--nx-color-accent) !important;
+  border-color: var(--nx-color-accent) !important;
+  box-shadow: 0 0 10px rgb(var(--nx-color-accent) / 0.2);
 }
 
 /* DANGER -> RED */
 .nx-btn-action-float.nx-danger:hover,
 .nx-btn-neon-mini.nx-danger:hover {
-  color: var(--nx-danger) !important;
-  border-color: var(--nx-danger) !important;
-  box-shadow: 0 0 10px rgb(var(--nx-danger-rgb) / 0.2);
+  color: var(--nx-color-danger) !important;
+  border-color: var(--nx-color-danger) !important;
+  box-shadow: 0 0 10px rgb(var(--nx-color-danger) / 0.2);
 }
 
 /* WARNING -> AMBER */
 .nx-btn-action-float.nx-warning:hover {
-  color: var(--nx-warning) !important;
-  border-color: var(--nx-warning) !important;
-  box-shadow: 0 0 10px rgb(var(--nx-warning-rgb) / 0.2);
+  color: var(--nx-color-warning) !important;
+  border-color: var(--nx-color-warning) !important;
+  box-shadow: 0 0 10px rgb(var(--nx-color-warning) / 0.2);
 }

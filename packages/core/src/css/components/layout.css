@@ -2,12 +2,12 @@
 
 
 .nx-content-area {
-  padding: var(--nx-space-md);
+  padding: var(--nx-sizing-space-md);
   flex: 1;
 }
 
 @media (min-width: 768px) {
-  .nx-content-area { padding: var(--nx-space-lg); }}
+  .nx-content-area { padding: var(--nx-sizing-space-lg); }}
 
 .nx-header-actions {
   display: flex;
@@ -30,17 +30,17 @@
 .nx-section-container {
    display: flex;
    flex-direction: column;
-   gap: var(--nx-space-lg);
-   animation: fadeSlideUp var(--nx-dur-slow) var(--nx-ease-std);
+   gap: var(--nx-sizing-space-lg);
+   animation: fadeSlideUp var(--nx-motion-duration-slow) var(--nx-motion-ease-std);
 }
 
 .nx-section-header {
    display: flex;
    flex-direction: column;
-   gap: var(--nx-space-md);
-   border-bottom: 2px solid var(--nx-border);
-   padding-bottom: var(--nx-space-md);
-   margin-bottom: var(--nx-space-md);
+   gap: var(--nx-sizing-space-md);
+   border-bottom: 2px solid var(--nx-color-border-divider);
+   padding-bottom: var(--nx-sizing-space-md);
+   margin-bottom: var(--nx-sizing-space-md);
 }
 
 @media (min-width: 640px) {
@@ -75,7 +75,7 @@
    font-family: var(--nx-font-sans);
    font-size: 1.75rem;
    font-weight: 850;
-   color: var(--nx-text);
+   color: var(--nx-color-text);
    letter-spacing: -0.02em;
    text-transform: uppercase;
 }
@@ -84,7 +84,7 @@
    font-family: var(--nx-font-mono);
    font-size: 10px;
    font-weight: 800;
-   color: var(--nx-accent);
+   color: var(--nx-color-accent);
    letter-spacing: 0.15em;
    text-transform: uppercase;
 }

@@ -17,52 +17,52 @@
   gap: 6px;
   border: 1px solid transparent;
   white-space: nowrap;
-  transition: all var(--nx-dur-base) var(--nx-ease-std);
+  transition: all var(--nx-motion-duration-base) var(--nx-motion-ease-std);
 }
 
 /* ─── VARIANTS ─── */
 
 /* Success / Ready / Online */
 .nx-badge-success, .nx-badge-ready, .nx-badge-online {
-  background: rgb(var(--nx-accent-rgb) / 0.08);
-  border-color: rgb(var(--nx-accent-rgb) / 0.3);
-  color: var(--nx-accent);
-  box-shadow: 0 0 10px rgb(var(--nx-accent-rgb) / 0.05);
+  background: rgb(var(--nx-color-accent) / 0.08);
+  border-color: rgb(var(--nx-color-accent) / 0.3);
+  color: var(--nx-color-accent);
+  box-shadow: 0 0 10px rgb(var(--nx-color-accent) / 0.05);
 }
 
 /* Info / Pending / Blue */
 .nx-badge-info, .nx-badge-pending {
-  background: rgb(var(--nx-info-rgb) / 0.1);
-  border-color: rgb(var(--nx-info-rgb) / 0.3);
-  color: var(--nx-info);
+  background: rgb(var(--nx-color-info) / 0.1);
+  border-color: rgb(var(--nx-color-info) / 0.3);
+  color: var(--nx-color-info);
 }
 
 /* Error / Danger / Critical */
 .nx-badge-error, .nx-badge-danger {
-  background: rgb(var(--nx-danger-rgb) / 0.08);
-  border-color: rgb(var(--nx-danger-rgb) / 0.3);
-  color: var(--nx-danger);
+  background: rgb(var(--nx-color-danger) / 0.08);
+  border-color: rgb(var(--nx-color-danger) / 0.3);
+  color: var(--nx-color-danger);
 }
 
 /* Warning / Alert */
 .nx-badge-warning {
-  background: rgb(var(--nx-warning-rgb) / 0.08);
-  border-color: rgb(var(--nx-warning-rgb) / 0.3);
-  color: var(--nx-warning);
+  background: rgb(var(--nx-color-warning) / 0.08);
+  border-color: rgb(var(--nx-color-warning) / 0.3);
+  color: var(--nx-color-warning);
 }
 
 /* Muted / Offline / Neutral */
 .nx-badge-muted, .nx-badge-offline {
-  background: rgb(var(--nx-muted-rgb) / 0.08);
-  border-color: rgb(var(--nx-muted-rgb) / 0.25);
-  color: var(--nx-muted);
+  background: rgb(var(--nx-color-muted) / 0.08);
+  border-color: rgb(var(--nx-color-muted) / 0.25);
+  color: var(--nx-color-muted);
 }
 
 /* Primary / Highlight */
 .nx-badge-primary {
-  background: rgb(var(--nx-ink-rgb) / 0.05);
-  border-color: rgb(var(--nx-ink-rgb) / 0.15);
-  color: var(--nx-text);
+  background: rgb(var(--nx-color-ink) / 0.05);
+  border-color: rgb(var(--nx-color-ink) / 0.15);
+  color: var(--nx-color-text);
 }
 
 
@@ -96,14 +96,14 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgb(var(--nx-surface-rgb) / 0.4);
-  border: 1px solid var(--nx-border);
+  background: rgb(var(--nx-color-surface) / 0.4);
+  border: 1px solid var(--nx-color-border-divider);
   padding: 0 14px;
   border-radius: 100px;
   font-family: var(--nx-font-mono);
   font-size: 11px;
   font-weight: 500;
-  color: var(--nx-text);
+  color: var(--nx-color-text);
   letter-spacing: 0.02em;
   height: 32px;
   line-height: 1;

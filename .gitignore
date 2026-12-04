@@ -4,3 +4,7 @@ node_modules/
 _build/
 deps/
 .elixir_ls/
+
+# Generados por el build de Noctilux Core (no versionar)
+packages/core/dist/
+.tmp/
