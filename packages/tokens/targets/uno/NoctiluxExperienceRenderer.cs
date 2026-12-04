@@ -60,7 +60,7 @@ public static class NoctiluxExperienceRenderer
                 onDiagnostic?.Invoke(new("SURFACE_INTERACTION_UNSUPPORTED", surfaceId, "Dialog and overlay roles require host-managed focus and route behavior."));
             var surfaceName = String(surface.Value, "name");
             if (!string.IsNullOrWhiteSpace(surfaceName))
-                content.Children.Add(new TextBlock { Text = surfaceName, FontSize = 20, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold });
+                content.Children.Add(new TextBlock { Text = surfaceName, FontSize = 20 });
             var kind = String(presentationState.Value, "kind");
             var description = String(presentationState.Value, "description");
             if (kind != "ready" && !string.IsNullOrWhiteSpace(description))
