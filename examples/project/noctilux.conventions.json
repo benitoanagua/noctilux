@@ -1,0 +1,9 @@
+{
+  "$schema": "../../packages/core/src/contracts/project-conventions.schema.json",
+  "schema_version": "1.0.0",
+  "visual": {
+    "density": "comfortable",
+    "emphasis": "secondary",
+    "token_refs": ["color.accent"]
+  }
+}
