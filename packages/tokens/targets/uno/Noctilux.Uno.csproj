@@ -8,6 +8,7 @@
     <Description>Native Uno Platform materializer for Noctilux Experience Artifacts.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Uno.WinUI" Version="7.0.22" />
+    <PackageReference Include="Uno.WinUI" Version="7.0.29" />
+    <ProjectReference Include="Noctilux.Uno.Contracts.csproj" />
   </ItemGroup>
 </Project>
