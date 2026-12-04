@@ -136,10 +136,6 @@ function validateReferences(artifact, errors) {
     surfaces.set(surface.id, stateIds);
   });
 
-  for (const [actionId, entry] of actions) {
-    if (!entry.action || typeof entry.action !== "object") continue;
-  }
-
   if (Array.isArray(artifact.flows)) artifact.flows.forEach((flow, flowIndex) => {
     const flowPath = `/flows/${flowIndex}`;
     if (!flow || typeof flow !== "object" || Array.isArray(flow)) return;
