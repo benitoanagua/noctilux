@@ -1,21 +1,18 @@
 # Noctilux Design Tokens
 
-`tokens.json` is the single DTCG source of truth. Each group may contain
-`primitive`, `semantic`, and `component` levels.
+`tokens.json` is the single DTCG source of truth. Each group may contain `primitive`, `semantic` and `component` levels.
 
-## Generated naming
+## Accepted native targets
 
-- Unique token names retain the existing public `--nx-{group}-{name}` form.
-- When the same normalized name occurs in multiple DTCG levels, the semantic
-  name keeps the existing public form and other levels receive an explicit
-  level prefix, such as `--nx-color-primitive-accent`.
-- JSON and Tailwind outputs use the same collision-free names as CSS.
-- Compose output separates levels into nested objects, for example
-  `NoctiluxTokens.Color.Semantic.accent` and
-  `NoctiluxTokens.Color.Primitive.accent`.
+- **Flutter Desktop:** Dart token values for Flutter widgets and desktop layouts.
+- **Jetpack Compose Android:** Kotlin values for Compose, compiled against the Android target.
+- **Uno Platform WASM:** .NET token values consumed by Uno controls and XAML resources.
 
-This policy preserves existing names where they are unambiguous and prevents
-silent overwrites or duplicate Kotlin declarations.
+The same semantic token values are shared across targets. Each generator maps them to native types; a target must not create an independent visual identity.
+
+## Legacy compatibility outputs
+
+CSS variables, flat JSON for web, Tailwind and React outputs are legacy compatibility surfaces during migration. They are not first-class runtime targets and must not dictate the native renderer design. Removal requires a separate dependency/export inventory and migration plan.
 
 ## Regenerate and verify
 
@@ -28,12 +25,4 @@ npm run verify-exports
 npm test
 ```
 
-The Compose target emits native `Color`, `Dp`, `TextUnit`, `FontFamily`,
-`CubicBezierEasing`, and typed `ShadowSpec` values. Font families currently map
-to Compose generic sans-serif/monospace families because the repository does
-not bundle Geist font resources; applications can replace those values when
-they add the font assets.
-
-The Android library module under `targets/compose` compiles the generated file at `targets/compose/src/main/kotlin/noctilux/tokens/NoctiluxTokens.kt`
-against Jetpack Compose in CI. From that directory, run `gradle assembleDebug`
-to verify the Kotlin output locally with an Android SDK installed.
+Generated platform files are outputs and must not be edited by hand. The consuming application retains state lifecycle, data loading, authorization, business validation, action execution and persistence.
