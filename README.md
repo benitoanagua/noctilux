@@ -26,18 +26,17 @@ This is a product constraint, not a limitation to be bypassed with configuration
 ```text
 People · AI agents · Editors · Applications
                  ↓
-       CLI / Scaffold · MCP · APIs
-                 ↓
-             Noctilux Core
+           Noctilux Core
    Experience Artifact · Identity contract
        Validation · Composition rules
                  ↓
        Technology-specific adapters
-          ↙       ↓       ↘
-       Rails    Django   Phoenix   Laravel
+       React · Rails · Django · Phoenix · Laravel
+
+     Token outputs: CSS · JSON · Tailwind · Compose
 ```
 
-The Experience Artifact describes experience intent, structure, interactions, states, flows and permitted semantic visual constraints. It is portable across implementation technologies, but it is not visually or philosophically neutral. The CLI, MCP and APIs are interfaces to the same Core, not separate sources of truth. Adapters translate the same Noctilux experience into target-native implementations.
+The Experience Artifact describes experience intent, structure, interactions, states, flows and permitted semantic visual constraints. It is portable across implementation technologies, but it is not visually or philosophically neutral. The core package and adapters expose the same source of truth; token targets materialize the canonical visual values in platform-native formats.
 
 ## Experience Artifact v0.2.0
 
@@ -55,7 +54,7 @@ Noctilux follows its engineering principles and one additional product-level con
 
 ## Current implementation
 
-The repository contains a framework-agnostic visual and behavioral core, UI Recipes, executable composition rules, and integrations for React, Phoenix, Django, Rails and Laravel. The Experience Artifact v0.2.0 has a structural schema, reference artifact, reusable Core Experience API, state-machine transition resolver and cross-reference validation.
+The repository contains a framework-agnostic visual and behavioral core, UI Recipes, executable composition rules, and integrations for React, Phoenix, Django, Rails and Laravel. The Experience Artifact v0.2.0 has a structural schema, reference artifact, reusable Core Experience API, state-machine transition resolver and cross-reference validation. Design tokens are generated for CSS, JSON, Tailwind and Jetpack Compose; the Compose target is compiled in CI.
 
 The canonical Noctilux visual identity is defined once in `packages/core/src/css/tokens.css`. The Red-Mini visual line is the reference; alternate theme stylesheets and runtime theme switching are not part of the product.
 

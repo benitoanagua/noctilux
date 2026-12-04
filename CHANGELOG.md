@@ -8,12 +8,21 @@ Noctilux maneja tres esquemas de versión independientes (paquete, contrato de r
 
 ## [Unreleased]
 
+### Añadido
+- Suite común de conformidad para validar el contrato compartido por los adaptadores.
+- Target de tokens Jetpack Compose con tipos nativos y compilación Android verificada en CI.
+- Prueba de instalación desde un proyecto npm externo que valida CommonJS, ESM, CSS, tokens JSON y el preset de Tailwind.
+
+### Corregido
+- La entrada CommonJS del paquete ahora se genera como `dist/noctilux.cjs`, extensión compatible con `"type": "module"`; se actualizaron `main` y los exports `require`/ `default`.
+- Se corrigió la documentación del nombre real del artefacto CommonJS para evitar referencias obsoletas a `noctilux.cjs.js`.
+
 ### Higiene (FASE 1)
 - Añadir `LICENSE` (MIT, titular "Noctilux contributors", año 2026) en la raíz y en `packages/rails/` (el gemspec lo referencia en `spec.files`).
 - Añadir `LICENSE` a `files` de `packages/core/package.json`.
 - Dejar de versionar `dist/`: añadido `packages/core/dist/` y `.tmp/` a `.gitignore` y `git rm -r --cached packages/core/dist`.
 - CI: `npm install` → `npm ci`; generado `package-lock.json`; añadido job que verifica que los `exports` de `package.json` existen tras el build.
-- Corregir `exports["."]`: `import` → `dist/noctilux.esm.js`, `require`/`default` → `dist/noctilux.cjs.js` (build CJS real añadido a `scripts/build.mjs`). Anteriormente `default` apuntaba al IIFE, inútil con `require`.
+- Corregir `exports["."]`: `import` → `dist/noctilux.esm.js`, `require`/`default` → `dist/noctilux.cjs`. Anteriormente `default` apuntaba al IIFE, inútil con `require`.
 - Unificar versionado: añadir `docs/VERSIONING.md` (qué versiona cada esquema: paquete 0.1.0, reglas 1.0.0, artefacto 0.2.0) y este `CHANGELOG.md`.
 
 ## [0.1.0] — Línea base

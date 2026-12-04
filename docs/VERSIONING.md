@@ -6,7 +6,7 @@ Noctilux maneja **tres esquemas de versión independientes**, cada uno con su pr
 
 - Archivo: `packages/core/package.json` (`version`).
 - Versión actual: `0.1.0`.
-- Qué versiona: la API de JavaScript del core, los estilos CSS generados (`noctilux.css`), el bundle de comportamientos (`noctilux.iife.js`/`.esm.js`/`.cjs.js`), los tokens (`dist/tokens.json`), el preset de Tailwind y los puntos de entrada de `exports`.
+- Qué versiona: la API de JavaScript del core, los estilos CSS generados (`noctilux.css`), los bundles de comportamientos (`noctilux.iife.js`, `noctilux.esm.js` y `noctilux.cjs`), los tokens (`dist/tokens.json`), el preset de Tailwind y los puntos de entrada de `exports`.
 - Política: [SemVer](https://semver.org/). Un cambio que elimine o renomee exports, clases `nx-*`, tokens `--nx-*` o comportamientos del bundle es al menos `minor` (o `major` si rompe consumidores existentes).
 - Los paquetes adaptadores (`@noctilux/react`, gem `noctilux-rails`, etc.) llevan su propia versión independiente.
 
