@@ -8,7 +8,8 @@
   "types": "./dist/index.d.ts",
   "peerDependencies": {
     "react": ">=18",
-    "noctilux": "^0.1.0"
+    "noctilux": "^0.1.0",
+    "@types/react": ">=18"
   },
   "files": [
     "dist",
@@ -25,5 +26,10 @@
   },
   "scripts": {
     "prepack": "npm run build --prefix ../core"
+  },
+  "peerDependenciesMeta": {
+    "@types/react": {
+      "optional": true
+    }
   }
 }
