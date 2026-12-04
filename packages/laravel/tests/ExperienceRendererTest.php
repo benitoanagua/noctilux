@@ -96,6 +96,12 @@ final class ExperienceRendererTest extends TestCase
         self::assertSame('STATE_NOT_FOUND', $result['errors'][0]['code']);
     }
 
+    public function test_blade_html_helper_accepts_empty_optional_maps(): void
+    {
+        $html = ExperienceRenderer::toHtml($this->artifact(), 'inspect-product', 'browsing');
+        self::assertStringContainsString('data-nx-state="browsing"', (string) $html);
+    }
+
     public function test_unsupported_schema_version_is_rejected(): void
     {
         $artifact = $this->artifact();
