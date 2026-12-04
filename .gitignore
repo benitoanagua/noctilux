@@ -12,3 +12,18 @@ packages/core/dist/
 # Build/generación output de adaptadores y targets (no versionar; se regeneran con npm run build / npm run generate-tokens)
 packages/react/dist/
 packages/tokens/targets/compose/
+
+# Native token outputs generated from packages/tokens/tokens.json
+packages/tokens/targets/flutter/lib/noctilux_tokens.dart
+packages/tokens/targets/flutter/pubspec.yaml
+packages/tokens/targets/blazor/NoctiluxTokens.cs
+packages/tokens/targets/blazor/Noctilux.Tokens.csproj
+
+# Toolchain outputs
+**/bin/
+**/obj/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/build/
+packages/core/GENERATION_REPORT.md

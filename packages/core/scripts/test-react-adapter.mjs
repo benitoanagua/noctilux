@@ -7,7 +7,7 @@ import { build } from "esbuild";
 import { JSDOM } from "jsdom";
 import React, { act } from "react";
 
-const conformance = JSON.parse(fs.readFileSync("../../tests/conformance/adapter-contract.json", "utf8"));
+const conformance = JSON.parse(fs.readFileSync("../../tests/conformance/renderer-contract.json", "utf8"));
 
 const dom = new JSDOM("<!doctype html><html><body></body></html>", {
   url: "http://localhost",

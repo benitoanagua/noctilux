@@ -1,11 +1,5 @@
 # Changelog de Noctilux
 
-## Unreleased
-
-- Remove Django, Laravel, Phoenix LiveView and Rails HTML/CSS adapters and their dedicated CI jobs.
-- Keep Jetpack Compose and add native Flutter token generation plus a Blazor-compatible .NET token library.
-- Limit Experience scaffolding targets to React, Flutter and Blazor; explicitly mark Flutter and Blazor renderers as pending.
-
 Todos los cambios notables de este proyecto se documentan en este archivo.
 
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/), y este proyecto adhiere a [Versionado Semántico](https://semver.org/es/spec/v2.0.0.html) para el paquete core.
@@ -15,6 +9,8 @@ Noctilux mantiene cuatro contratos versionados independientes (paquete Core, reg
 ## [Unreleased]
 
 ### Añadido
+- Generación nativa de tokens Flutter/Dart y biblioteca .NET compatible con Blazor WebAssembly.
+- Scaffolding de Experience para Flutter y Blazor, con sus límites de materialización documentados.
 - React Experience Artifact renderer para v0.2.0: materializa superficies por estado, colecciones/datos externos, campos, acciones con transiciones declaradas, medios y diagnósticos de capacidades no soportadas.
 - Primitivas CSS para layout y estructura de Experience Artifact en React.
 - Adaptador MCP `@noctilux/mcp` con servidor stdio y herramientas para validar, normalizar y resolver convenciones usando directamente el Core Experience API.
@@ -23,6 +19,9 @@ Noctilux mantiene cuatro contratos versionados independientes (paquete Core, reg
 - Suite común de conformidad para validar el contrato compartido por los adaptadores.
 - Target de tokens Jetpack Compose con tipos nativos y compilación Android verificada en CI.
 - Prueba de instalación desde un proyecto npm externo que valida CommonJS, ESM, CSS, tokens JSON y el preset de Tailwind.
+
+### Eliminado
+- Adaptadores HTML/CSS redundantes de Django, Laravel, Phoenix LiveView y Rails; sus paquetes, pruebas y workflows dedicados.
 
 ### Corregido
 - La entrada CommonJS del paquete ahora se genera como `dist/noctilux.cjs`, extensión compatible con `"type": "module"`; se actualizaron `main` y los exports `require`/ `default`.

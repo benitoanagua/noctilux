@@ -2,9 +2,9 @@
 // Generador de tokens Noctilux por target.
 // Lee packages/tokens/tokens.json (DTCG, única fuente de verdad) y emite:
 //   - Web: tokens.css (variables --nx-*), dist/tokens.json plano, dist/tailwind-preset.cjs
-//   - Compose: NoctiluxTokens.kt (si existe el directorio de destino)
-// Reporta en consola y GENERATION_REPORT.md los tokens que no pueda representar
-// en cada target, sin degradar en silencio.
+//   - Native: Kotlin Jetpack Compose, Dart/Flutter y .NET para Blazor WebAssembly.
+// Los archivos de destino son generados y no deben editarse manualmente.
+// Reporta tokens no representables en consola y en un informe local efímero.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -434,4 +434,4 @@ emitFlutter();
 emitBlazor();
 
 fs.writeFileSync(REPORT, reportLines.join("\n") + "\n");
-console.log(failures === 0 ? "✔ Sin tokens no representables" : `⚠ ${failures} token(es) no representable(s) — ver GENERATION_REPORT.md`);
+console.log(failures === 0 ? "✔ Sin tokens no representables" : `⚠ ${failures} token(es) no representable(s) — revisar packages/core/GENERATION_REPORT.md`);

@@ -1,6 +1,6 @@
 # Versionado de Noctilux
 
-Noctilux mantiene **cuatro líneas de versión independientes**: el paquete Core, el contrato de reglas de composición, el Experience Artifact y las convenciones de proyecto. Cada una tiene su propio alcance y ciclo. Las integraciones publicadas también versionan sus paquetes de forma independiente. No se migra automáticamente entre versiones; cada cambio incompatible del Experience Artifact requiere una migración deliberada y documentada.
+Noctilux mantiene **cuatro contratos/líneas de versión independientes**: el paquete Core, el contrato de reglas de composición, el Experience Artifact y las convenciones de proyecto. React y MCP, como paquetes publicados, mantienen sus propias versiones independientes. No se migra automáticamente entre versiones; cada cambio incompatible del Experience Artifact requiere una migración deliberada y documentada.
 
 ## 1. Paquete npm Core (`noctilux`)
 
