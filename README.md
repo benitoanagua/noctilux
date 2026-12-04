@@ -48,6 +48,7 @@ The canonical interchange contract is JSON with JSON Schema Draft 2020-12. Exper
 - [Core Experience API](packages/core/src/experience/README.md)
 - [Project conventions schema](packages/core/src/contracts/project-conventions.schema.json)
 - [Project conventions example](examples/project/noctilux.conventions.json)
+- [CLI guide](docs/CLI.md)
 - [Reference artifact](examples/experience/product-management.json)
 
 ## Principles
@@ -60,7 +61,7 @@ The repository contains a framework-agnostic visual and behavioral core, UI Reci
 
 The canonical Noctilux visual identity is defined once in `packages/core/src/css/tokens.css`. The Red-Mini visual line is the reference; alternate theme stylesheets and runtime theme switching are not part of the product.
 
-The CLI/scaffold, MCP server and design/code translators remain future capabilities; they are not represented as implemented.
+The CLI provides project scaffolding, artifact validation, deterministic normalization and visual convention resolution. The MCP server and design/code translators remain future capabilities; they are not represented as implemented.
 
 ## Development
 
