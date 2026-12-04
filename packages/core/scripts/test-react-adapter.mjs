@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
+import { createRequire } from "node:module";
 import { build } from "esbuild";
 import { JSDOM } from "jsdom";
 import React, { act } from "react";
@@ -31,6 +32,15 @@ await build({
   external: ["react", "noctilux"]
 });
 const { Button, Badge, Toggle, Progress, StatCard, EmptyState, Avatar, Modal } = await import(pathToFileURL(process.cwd() + "/" + output).href);
+const reactEsmPath = process.cwd() + "/../react/dist/index.js";
+const reactCjsPath = process.cwd() + "/../react/dist/index.cjs";
+assert.ok(fs.existsSync(reactEsmPath), "React package includes a compiled ESM entrypoint");
+assert.ok(fs.existsSync(reactCjsPath), "React package includes a compiled CommonJS entrypoint");
+const packagedEsm = await import(pathToFileURL(reactEsmPath).href);
+assert.equal(typeof packagedEsm.Modal, "function", "React ESM package exports Modal");
+const require = createRequire(import.meta.url);
+const packagedCjs = require(reactCjsPath);
+assert.equal(typeof packagedCjs.Modal, "function", "React CommonJS package exports Modal");
 const mount = document.createElement("div");
 document.body.append(mount);
 const root = createRoot(mount);
