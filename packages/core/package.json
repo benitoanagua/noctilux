@@ -30,13 +30,14 @@
     "./composition-rules": "./dist/contracts/composition-rules.json",
     "./composition-rules.schema": "./dist/contracts/composition-rules.schema.json",
     "./experience.schema": "./dist/contracts/experience.schema.json",
+    "./project-conventions.schema": "./dist/contracts/project-conventions.schema.json",
     "./experience": "./dist/experience/index.js"
   },
   "scripts": {
     "build": "node scripts/generate-tokens.mjs && node scripts/build.mjs",
     "generate-tokens": "node scripts/generate-tokens.mjs",
     "example": "npm run build && echo 'Ejemplo listo: abre examples/html/index.html en el navegador (requiere dist/ generado por npm run build)'",
-    "lint": "node scripts/generate-tokens.mjs && node scripts/lint.mjs && node scripts/check-contrast.mjs && node scripts/validate-composition-contract.mjs && node scripts/validate-experience-artifact.mjs",
+    "lint": "node scripts/generate-tokens.mjs && node scripts/lint.mjs && node scripts/check-contrast.mjs && node scripts/validate-composition-contract.mjs && node scripts/validate-experience-artifact.mjs && node scripts/validate-project-conventions.mjs",
     "test": "node scripts/test.mjs && node scripts/test-playground.mjs && node scripts/test-react-adapter.mjs && node scripts/test-experience-api.mjs && node scripts/test-token-generator.mjs && node scripts/verify-exports.mjs && node scripts/verify-lockfile-registry.mjs && node scripts/test-package-install.mjs",
     "verify-exports": "node scripts/verify-exports.mjs",
     "verify-lockfile-registry": "node scripts/verify-lockfile-registry.mjs",

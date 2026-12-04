@@ -46,6 +46,8 @@ The canonical interchange contract is JSON with JSON Schema Draft 2020-12. Exper
 - [Experience Model decisions](docs/EXPERIENCE_MODEL.md)
 - [JSON Schema](packages/core/src/contracts/experience.schema.json)
 - [Core Experience API](packages/core/src/experience/README.md)
+- [Project conventions schema](packages/core/src/contracts/project-conventions.schema.json)
+- [Project conventions example](examples/project/noctilux.conventions.json)
 - [Reference artifact](examples/experience/product-management.json)
 
 ## Principles

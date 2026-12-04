@@ -318,3 +318,76 @@ function sortKeys(value) {
 export function normalizeExperienceArtifact(artifact) {
   return sortKeys(readExperienceArtifact(artifact));
 }
+
+
+const VISUAL_CONVENTION_KEYS = new Set(["density", "emphasis", "token_refs"]);
+
+/** Validate an optional project-level conventions document against its versioned schema. */
+export function validateProjectConventions(conventions, schema) {
+  const errors = [];
+  if (!schema || typeof schema !== "object") {
+    addError(errors, "SCHEMA_REQUIRED", "", "A JSON Schema must be supplied to validate project conventions.");
+    return { valid: false, errors };
+  }
+  validateSchema(conventions, schema, schema, "", errors);
+  return { valid: errors.length === 0, errors };
+}
+
+function applyVisualLayer(result, sources, visual, source) {
+  if (visual === undefined) return;
+  if (!visual || typeof visual !== "object" || Array.isArray(visual)) {
+    throw new TypeError(`${source} visual conventions must be an object.`);
+  }
+  for (const key of Object.keys(visual)) {
+    if (!VISUAL_CONVENTION_KEYS.has(key)) {
+      throw new TypeError(`Unsupported visual convention: ${key}.`);
+    }
+    const value = visual[key];
+    if (key === "density" && !["comfortable", "compact", "spacious"].includes(value)) {
+      throw new TypeError(`${source} density must be comfortable, compact or spacious.`);
+    }
+    if (key === "emphasis" && !["primary", "secondary", "subtle"].includes(value)) {
+      throw new TypeError(`${source} emphasis must be primary, secondary or subtle.`);
+    }
+    if (key === "token_refs" && (!Array.isArray(value)
+      || value.some((item) => typeof item !== "string" || item.length === 0)
+      || new Set(value).size !== value.length)) {
+      throw new TypeError(`${source} token_refs must be an array of unique non-empty strings.`);
+    }
+    result[key] = Array.isArray(value) ? [...value] : value;
+    sources[key] = source;
+  }
+}
+
+/**
+ * Resolve the supported visual conventions for one surface.
+ * Precedence is fixed: Noctilux defaults < project conventions < experience surface.
+ * Arrays replace rather than concatenate. Target-specific styling is intentionally
+ * excluded because a target may materialize, but must not redefine, Noctilux identity.
+ */
+export function resolveSurfaceVisual({ surface, projectConventions } = {}) {
+  if (!surface || typeof surface !== "object" || Array.isArray(surface)) {
+    throw new TypeError("A surface object is required to resolve visual conventions.");
+  }
+  if (projectConventions !== undefined
+    && (!projectConventions || typeof projectConventions !== "object"
+      || Array.isArray(projectConventions) || projectConventions.schema_version !== "1.0.0")) {
+    throw new TypeError("Project conventions must be a validated v1.0.0 document.");
+  }
+  const visual = { density: "comfortable" };
+  const sources = { density: "noctilux" };
+  applyVisualLayer(visual, sources, projectConventions?.visual, "project");
+  applyVisualLayer(visual, sources, surface.visual, "experience");
+  return { visual, sources };
+}
+
+/** Resolve visual conventions for every surface in an Experience Artifact. */
+export function resolveExperienceVisuals({ artifact, projectConventions } = {}) {
+  if (!artifact || typeof artifact !== "object" || !Array.isArray(artifact.surfaces)) {
+    throw new TypeError("An Experience Artifact with a surfaces array is required.");
+  }
+  return Object.fromEntries(artifact.surfaces.map((surface) => [
+    surface.id,
+    resolveSurfaceVisual({ surface, projectConventions })
+  ]));
+}

@@ -15,7 +15,7 @@ for (const f of ["noctilux.css", "noctilux.min.css", "noctilux.esm.js", "noctilu
 fs.mkdirSync(`${dist}/contracts`, { recursive: true });
 fs.mkdirSync(`${dist}/experience`, { recursive: true });
 fs.copyFileSync("src/experience/index.js", `${dist}/experience/index.js`);
-for (const file of ["composition-rules.json", "composition-rules.schema.json", "experience.schema.json"]) {
+for (const file of ["composition-rules.json", "composition-rules.schema.json", "experience.schema.json", "project-conventions.schema.json"]) {
   fs.copyFileSync(`src/contracts/${file}`, `${dist}/contracts/${file}`);
 }
 const external = ["https://*"];

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:noctilux:project-conventions:1.0.0",
+  "title": "Noctilux Project Conventions",
+  "description": "Optional project-level refinements to Noctilux visual conventions. This contract cannot replace the Noctilux identity.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "const": "1.0.0" },
+    "visual": { "$ref": "#/$defs/visual" }
+  },
+  "$defs": {
+    "visual": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "density": { "enum": ["comfortable", "compact", "spacious"] },
+        "emphasis": { "enum": ["primary", "secondary", "subtle"] },
+        "token_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}
