@@ -6,6 +6,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../packages/tokens/targets/uno/Noctilux.Uno.csproj" />
+    <ProjectReference Include="../../packages/tokens/targets/uno/Noctilux.Uno.Contracts.csproj" />
   </ItemGroup>
 </Project>
