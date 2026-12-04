@@ -193,7 +193,7 @@ private fun availableActions(flow: JSONObject, stateId: String): Set<String> {
     }.mapNotNull { it.optJSONObject("trigger")?.optString("action_id") }.toSet()
 }
 
-private fun resolveAction(flow: JSONObject, stateId: String, actionId: String): Pair<String, String>? {
+internal fun resolveAction(flow: JSONObject, stateId: String, actionId: String): Pair<String, String>? {
     val transitions = flow.optJSONArray("transitions") ?: JSONArray()
     val matches = (0 until transitions.length()).mapNotNull { transitions.optJSONObject(it) }.filter {
         it.optString("from_state_id") == stateId &&
