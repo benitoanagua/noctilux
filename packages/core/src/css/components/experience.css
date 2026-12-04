@@ -90,8 +90,7 @@
 
 .nx-experience-error {
   padding: var(--nx-sizing-space-md);
-  border: 1px solid var(--nx-color-border-error);
-  border-radius: var(--nx-radius-md);
+  border: 1px solid var(--nx-color-border-divider);
   color: var(--nx-color-text);
 }
 
