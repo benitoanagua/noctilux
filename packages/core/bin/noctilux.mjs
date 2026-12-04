@@ -80,7 +80,7 @@ function readAndValidateProjectConventions(file) {
 
 function initProject(args) {
   const force = args.includes("--force");
-  const directoryArg = args.find((item, index) => index > 0 && !item.startsWith("--") && item !== "--force");
+  const directoryArg = args.find((item) => !item.startsWith("--"));
   const destination = path.resolve(process.cwd(), directoryArg ?? ".");
   const files = [
     ["experience.json", "experience.json"],
