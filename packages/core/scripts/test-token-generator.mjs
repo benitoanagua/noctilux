@@ -11,11 +11,11 @@ assert.equal(new Set(cssNames).size, cssNames.length, "CSS token variables must 
 const counts = new Map();
 let total = 0;
 for (const [group, levels] of Object.entries(tokens)) {
-  for (const [level, entries] of Object.entries(levels)) {
+  for (const entries of Object.values(levels)) {
     for (const name of Object.keys(entries)) {
       total += 1;
       const kebab = name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
-      const key = `${group}:${kebab}`;
+      const key = group + ":" + kebab;
       counts.set(key, (counts.get(key) ?? 0) + 1);
     }
   }
@@ -24,9 +24,9 @@ for (const [group, levels] of Object.entries(tokens)) {
   for (const [level, entries] of Object.entries(levels)) {
     for (const name of Object.keys(entries)) {
       const kebab = name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
-      const collision = counts.get(`${group}:${kebab}`) > 1;
-      const namespace = collision && level !== "semantic" ? `${level}-` : "";
-      assert.ok(cssNames.includes(`--nx-${group}-${namespace}${kebab}`), `CSS output contains ${group}.${level}.${name}`);
+      const collision = counts.get(group + ":" + kebab) > 1;
+      const namespace = collision && level !== "semantic" ? level + "-" : "";
+      assert.ok(cssNames.includes("--nx-" + group + "-" + namespace + kebab), "CSS output contains " + group + "." + level + "." + name);
     }
   }
 }
@@ -34,14 +34,14 @@ for (const [group, levels] of Object.entries(tokens)) {
 const flat = JSON.parse(fs.readFileSync("dist/tokens.json", "utf8"));
 assert.equal(Object.keys(flat).length, total, "JSON output preserves every DTCG token");
 assert.equal(new Set(Object.keys(flat)).size, total, "JSON token names are unique");
+
+const kotlin = fs.readFileSync("../tokens/targets/compose/NoctiluxTokens.kt", "utf8");
+for (const level of ["Primitive", "Semantic", "Component"]) {
+  assert.ok(kotlin.includes("object " + level + " {"), "Compose output has " + level + " namespace");
+}
 for (const match of kotlin.matchAll(/object (Primitive|Semantic|Component) \{([\s\S]*?)\n    \}/g)) {
   const names = [...match[2].matchAll(/^\s*val ([A-Za-z_][A-Za-z0-9_]*)/gm)].map((item) => item[1]);
-for (const level of ["Primitive", "Semantic", "Component"]) {
-  assert.ok(kotlin.includes(`object ${level} {`), `Compose output has ${level} namespace`);
-}
-for (const match of kotlin.matchAll(/object (Primitive|Semantic|Component) \\{([\\s\\S]*?)\\n    \\}/g)) {
-  const names = [...match[2].matchAll(/^\\s*val ([A-Za-z_][A-Za-z0-9_]*)/gm)].map((item) => item[1]);
-  assert.equal(new Set(names).size, names.length, `Compose ${match[1]} namespace has unique properties`);
+  assert.equal(new Set(names).size, names.length, "Compose " + match[1] + " namespace has unique properties");
 }
 
-console.log(`✔ Token generation: ${total} tokens preserved with collision-free names`);
+console.log("✔ Token generation: " + total + " tokens preserved with collision-free names");
