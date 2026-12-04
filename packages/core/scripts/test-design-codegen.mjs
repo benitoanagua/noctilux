@@ -55,7 +55,7 @@ for (const target of ["react", "flutter", "blazor"]) {
   assert.ok(result.files.some((file) => file.path === "experience.json"));
   assert.ok(result.files.some((file) => file.path === "noctilux.codegen.json"));
   assert.ok(result.files.some((file) => file.content.includes("state lifecycle")));
-  assert.ok(result.diagnostics.some((item) => item.code === "HOST_BEHAVIOR_REQUIRED"));
+  assert.ok(result.diagnostics.some((item) => item.code === (target === "react" ? "HOST_BEHAVIOR_REQUIRED" : "NATIVE_RENDERER_REQUIRED")));
 }
 
 assert.equal(generateExperienceScaffold({ artifact: translated.artifact, target: "unknown" }).errors[0].code, "TARGET_UNSUPPORTED");
