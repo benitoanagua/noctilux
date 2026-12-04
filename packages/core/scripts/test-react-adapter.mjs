@@ -49,6 +49,7 @@ const reactManifest = JSON.parse(fs.readFileSync("../react/package.json", "utf8"
 assert.equal(reactManifest.main, "./dist/index.cjs", "React package main points to CommonJS output");
 assert.equal(reactManifest.module, "./dist/index.js", "React package module points to ESM output");
 assert.equal(reactManifest.types, "./dist/index.d.ts", "React package types point to declarations");
+assert.equal(reactManifest.scripts.prepack, "npm run build --prefix ../core", "React package builds before packing");
 const packed = spawnSync("npm", ["pack", "--dry-run", "--json"], {
   cwd: process.cwd() + "/../react",
   encoding: "utf8"
