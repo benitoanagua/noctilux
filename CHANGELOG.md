@@ -4,19 +4,20 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/), y este proyecto adhiere a [Versionado Semántico](https://semver.org/es/spec/v2.0.0.html) para el paquete core.
 
-Noctilux mantiene cuatro contratos versionados independientes (paquete Core, reglas de composición, Experience Artifact y convenciones de proyecto), además de versiones propias por adaptador. Véase `docs/VERSIONING.md`.
+Noctilux mantiene cuatro contratos versionados independientes (paquete Core, reglas de composición, Experience Artifact y convenciones de proyecto); React y MCP versionan sus paquetes publicados de forma independiente. Véase `docs/VERSIONING.md`.
 
 ## [Unreleased]
 
 ### Añadido
-- Generación nativa de tokens Flutter/Dart y biblioteca .NET compatible con Blazor WebAssembly.
-- Scaffolding de Experience para Flutter y Blazor, con sus límites de materialización documentados.
+- Generación nativa de tokens Flutter/Dart (`Color`, `Cubic`, `Duration`, `BoxShadow`, familias tipográficas) y .NET (`TimeSpan`, `EasingToken`, `ShadowToken`, familias tipográficas).
+- Renderers nativos de Experience Artifact v0.2.0 para Flutter/Dart y Blazor WebAssembly, con callbacks host-owned y diagnósticos explícitos.
+- Scaffolding CLI para React, Flutter y Blazor conectado a los renderers disponibles.
 - React Experience Artifact renderer para v0.2.0: materializa superficies por estado, colecciones/datos externos, campos, acciones con transiciones declaradas, medios y diagnósticos de capacidades no soportadas.
 - Primitivas CSS para layout y estructura de Experience Artifact en React.
 - Adaptador MCP `@noctilux/mcp` con servidor stdio y herramientas para validar, normalizar y resolver convenciones usando directamente el Core Experience API.
 - CLI `noctilux` con `init`, `validate`, `normalize` y `resolve-visual`; incluye scaffold de Experience Artifact y convenciones de proyecto, protección contra sobrescritura y pruebas de instalación externa.
 - Contrato versionado de convenciones de proyecto v1.0.0 y resolución visual determinista con precedencia Noctilux → proyecto → superficie, incluyendo procedencia de valores.
-- Suite común de conformidad para validar el contrato compartido por los adaptadores.
+- Suite común de conformidad para validar el contrato compartido por el renderer React.
 - Target de tokens Jetpack Compose con tipos nativos y compilación Android verificada en CI.
 - Prueba de instalación desde un proyecto npm externo que valida CommonJS, ESM, CSS, tokens JSON y el preset de Tailwind.
 
