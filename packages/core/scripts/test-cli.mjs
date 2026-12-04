@@ -22,6 +22,8 @@ const validation = run(["validate", artifact, "--project-conventions", conventio
 assert.equal(validation.status, 0, validation.stderr);
 assert.match(validation.stdout, /Experience Artifact valid/);
 assert.match(validation.stdout, /Project conventions valid/);
+const reorderedOptions = run(["validate", "--project-conventions", conventions, artifact]);
+assert.equal(reorderedOptions.status, 0, reorderedOptions.stderr);
 
 const normalized = run(["normalize", artifact]);
 assert.equal(normalized.status, 0, normalized.stderr);
