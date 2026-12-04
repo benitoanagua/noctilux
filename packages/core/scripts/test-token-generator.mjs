@@ -45,7 +45,7 @@ for (const [section, values] of Object.entries(preset.theme.extend)) {
   }
 }
 
-const kotlin = fs.readFileSync("../tokens/targets/compose/NoctiluxTokens.kt", "utf8");
+const kotlin = fs.readFileSync("../tokens/targets/compose/src/main/kotlin/noctilux/tokens/NoctiluxTokens.kt", "utf8");
 for (const level of ["Primitive", "Semantic", "Component"]) {
   assert.ok(kotlin.includes("object " + level + " {"), "Compose output has " + level + " namespace");
 }
