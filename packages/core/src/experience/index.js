@@ -8,7 +8,7 @@ export class ExperienceArtifactParseError extends Error {
   }
 }
 
-const escapePointer = (value) => String(value).replace(/~/g, "~0").replace(/\//g, "~1");
+const escapePointer = (value) => String(value).replace(/~/g, "~0").replace(/\\//g, "~1");
 const addError = (errors, code, path, message) => errors.push({ code, path, message });
 
 function resolveReference(root, reference) {
@@ -125,7 +125,7 @@ function validateReferences(artifact, errors) {
     registerId(surface.id, `${surfacePath}/id`, "Surface");
     const stateIds = new Set();
     if (Array.isArray(surface.states)) surface.states.forEach((state, stateIndex) => {
-      registerId(state?.id, `${surfacePath}/states/${stateIndex}/id`, "State");
+      registerId(state?.id, `${surfacePath}/states/${stateIndex}/id`, "Presentation state");
       if (typeof state?.id === "string") stateIds.add(state.id);
     });
     if (Array.isArray(surface.regions)) surface.regions.forEach((region, regionIndex) => {
@@ -137,40 +137,110 @@ function validateReferences(artifact, errors) {
   });
 
   for (const [actionId, entry] of actions) {
-    const target = entry.action?.target_surface_id;
-    if (target && !surfaces.has(target)) {
-      addError(errors, "UNKNOWN_ACTION_TARGET", `/actions/${escapePointer(actionId)}/target_surface_id`, `Action targets an unknown surface: ${target}.`);
-    }
+    if (!entry.action || typeof entry.action !== "object") continue;
   }
 
   if (Array.isArray(artifact.flows)) artifact.flows.forEach((flow, flowIndex) => {
     const flowPath = `/flows/${flowIndex}`;
     if (!flow || typeof flow !== "object" || Array.isArray(flow)) return;
     registerId(flow.id, `${flowPath}/id`, "Flow");
-    if (!surfaces.has(flow.initial_surface_id)) {
-      addError(errors, "UNKNOWN_INITIAL_SURFACE", `${flowPath}/initial_surface_id`, `Flow references an unknown initial surface: ${flow.initial_surface_id}.`);
+
+    const states = new Map();
+    const stateSurfaces = new Map();
+    if (Array.isArray(flow.states)) flow.states.forEach((state, stateIndex) => {
+      const statePath = `${flowPath}/states/${stateIndex}`;
+      if (!state || typeof state !== "object" || Array.isArray(state)) return;
+      registerId(state.id, `${statePath}/id`, "Experience state");
+      states.set(state.id, state);
+      const presentedSurfaces = new Set();
+      if (Array.isArray(state.presentation)) state.presentation.forEach((presentation, presentationIndex) => {
+        const presentationPath = `${statePath}/presentation/${presentationIndex}`;
+        const surfaceStates = surfaces.get(presentation?.surface_id);
+        if (!surfaceStates) {
+          addError(errors, "UNKNOWN_PRESENTATION_SURFACE", `${presentationPath}/surface_id`, `Presentation references an unknown surface: ${presentation?.surface_id}.`);
+        } else if (!surfaceStates.has(presentation.presentation_state_id)) {
+          addError(errors, "UNKNOWN_PRESENTATION_STATE", `${presentationPath}/presentation_state_id`, `Presentation state does not belong to surface ${presentation.surface_id}: ${presentation.presentation_state_id}.`);
+        }
+        if (typeof presentation?.surface_id === "string") presentedSurfaces.add(presentation.surface_id);
+      });
+      stateSurfaces.set(state.id, presentedSurfaces);
+    });
+
+    if (!states.has(flow.initial_state_id)) {
+      addError(errors, "UNKNOWN_INITIAL_EXPERIENCE_STATE", `${flowPath}/initial_state_id`, `Flow references an unknown initial experience state: ${flow.initial_state_id}.`);
     }
+
+    const signals = new Set();
+    if (Array.isArray(flow.signals)) flow.signals.forEach((signal, signalIndex) => {
+      registerId(signal?.id, `${flowPath}/signals/${signalIndex}/id`, "Signal");
+      if (typeof signal?.id === "string") signals.add(signal.id);
+    });
+
+    const adjacency = new Map([...states.keys()].map((stateId) => [stateId, []]));
+    const transitionKeys = new Set();
     if (Array.isArray(flow.transitions)) flow.transitions.forEach((transition, transitionIndex) => {
       const path = `${flowPath}/transitions/${transitionIndex}`;
       if (!transition || typeof transition !== "object" || Array.isArray(transition)) return;
       registerId(transition.id, `${path}/id`, "Transition");
-      const source = surfaces.has(transition.from_surface_id);
-      if (!source) addError(errors, "UNKNOWN_SOURCE_SURFACE", `${path}/from_surface_id`, `Transition references an unknown source surface: ${transition.from_surface_id}.`);
-      const action = actions.get(transition.action_id);
-      if (!action) addError(errors, "UNKNOWN_ACTION", `${path}/action_id`, `Transition references an unknown action: ${transition.action_id}.`);
-      else if (action.surfaceId !== transition.from_surface_id) {
-        addError(errors, "ACTION_SOURCE_MISMATCH", `${path}/action_id`, "Transition action must belong to its source surface.");
-      }
-      if (transition.to_surface_id && !surfaces.has(transition.to_surface_id)) {
-        addError(errors, "UNKNOWN_TARGET_SURFACE", `${path}/to_surface_id`, `Transition references an unknown target surface: ${transition.to_surface_id}.`);
-      }
-      if (transition.result_state_id) {
-        const targetSurface = transition.to_surface_id ?? transition.from_surface_id;
-        if (!surfaces.get(targetSurface)?.has(transition.result_state_id)) {
-          addError(errors, "STATE_SURFACE_MISMATCH", `${path}/result_state_id`, "Transition result state must belong to its target surface.");
+
+      const sourceExists = states.has(transition.from_state_id);
+      const targetExists = states.has(transition.to_state_id);
+      if (!sourceExists) addError(errors, "UNKNOWN_SOURCE_EXPERIENCE_STATE", `${path}/from_state_id`, `Transition references an unknown source state: ${transition.from_state_id}.`);
+      if (!targetExists) addError(errors, "UNKNOWN_TARGET_EXPERIENCE_STATE", `${path}/to_state_id`, `Transition references an unknown target state: ${transition.to_state_id}.`);
+      if (sourceExists && targetExists) adjacency.get(transition.from_state_id).push(transition.to_state_id);
+
+      const trigger = transition.trigger;
+      if (!trigger || typeof trigger !== "object" || Array.isArray(trigger)) return;
+      let referenceId;
+      if (trigger.type === "action") {
+        referenceId = trigger.action_id;
+        if (Object.hasOwn(trigger, "signal_id")) {
+          addError(errors, "INVALID_TRIGGER_REFERENCE", `${path}/trigger/signal_id`, "An action trigger cannot declare signal_id.");
+        }
+        const action = actions.get(trigger.action_id);
+        if (!action) {
+          addError(errors, "UNKNOWN_ACTION", `${path}/trigger/action_id`, `Transition references an unknown action: ${trigger.action_id}.`);
+        } else if (sourceExists && !stateSurfaces.get(transition.from_state_id)?.has(action.surfaceId)) {
+          addError(errors, "ACTION_NOT_PRESENTED_IN_SOURCE_STATE", `${path}/trigger/action_id`, "Transition action must belong to a surface presented by its source experience state.");
+        }
+      } else if (trigger.type === "signal") {
+        referenceId = trigger.signal_id;
+        if (Object.hasOwn(trigger, "action_id")) {
+          addError(errors, "INVALID_TRIGGER_REFERENCE", `${path}/trigger/action_id`, "A signal trigger cannot declare action_id.");
+        }
+        if (!signals.has(trigger.signal_id)) {
+          addError(errors, "UNKNOWN_SIGNAL", `${path}/trigger/signal_id`, `Transition references an undeclared signal: ${trigger.signal_id}.`);
         }
       }
+
+      if (trigger.type === "action" || trigger.type === "signal") {
+        const key = `${transition.from_state_id}\\u0000${trigger.type}\\u0000${referenceId}`;
+        if (transitionKeys.has(key)) {
+          addError(errors, "AMBIGUOUS_TRANSITION", `${path}/trigger`, "Only one transition may exist for the same source state and trigger.");
+        }
+        transitionKeys.add(key);
+      }
     });
+
+    if (states.has(flow.initial_state_id)) {
+      const reachable = new Set([flow.initial_state_id]);
+      const pending = [flow.initial_state_id];
+      while (pending.length) {
+        const current = pending.shift();
+        for (const target of adjacency.get(current) ?? []) {
+          if (!reachable.has(target)) {
+            reachable.add(target);
+            pending.push(target);
+          }
+        }
+      }
+      for (const stateId of states.keys()) {
+        if (!reachable.has(stateId)) {
+          const stateIndex = flow.states.findIndex((state) => state?.id === stateId);
+          addError(errors, "UNREACHABLE_EXPERIENCE_STATE", `${flowPath}/states/${stateIndex}/id`, `Experience state is not reachable from the initial state: ${stateId}.`);
+        }
+      }
+    }
   });
 }
 
@@ -188,7 +258,7 @@ export function readExperienceArtifact(source) {
   return value;
 }
 
-/** Validate the artifact against the supplied v0.1.0 JSON Schema and its cross-references. */
+/** Validate an Experience Artifact against its JSON Schema and cross-reference rules. */
 export function validateExperienceArtifact(artifact, schema) {
   const errors = [];
   if (!schema || typeof schema !== "object") {
@@ -198,6 +268,48 @@ export function validateExperienceArtifact(artifact, schema) {
   validateSchema(artifact, schema, schema, "", errors);
   validateReferences(artifact, errors);
   return { valid: errors.length === 0, errors };
+}
+
+/**
+ * Resolve one declared transition without executing actions or changing application state.
+ * A missing transition is explicitly reported as unhandled; ambiguous input is never guessed.
+ */
+export function resolveTransition({ flow, currentStateId, trigger } = {}) {
+  if (!flow || !Array.isArray(flow.states) || !flow.states.some((state) => state?.id === currentStateId)) {
+    return { status: "invalid_state", current_state_id: currentStateId };
+  }
+  if (!trigger || !["action", "signal"].includes(trigger.type)) {
+    return { status: "unhandled", current_state_id: currentStateId, trigger };
+  }
+  const referenceId = trigger.type === "action" ? trigger.action_id : trigger.signal_id;
+  if (typeof referenceId !== "string" || !referenceId) {
+    return { status: "unhandled", current_state_id: currentStateId, trigger };
+  }
+  const matches = (flow.transitions ?? []).filter((transition) =>
+    transition?.from_state_id === currentStateId
+    && transition.trigger?.type === trigger.type
+    && (trigger.type === "action"
+      ? transition.trigger.action_id === referenceId
+      : transition.trigger.signal_id === referenceId)
+  );
+  if (matches.length === 0) return { status: "unhandled", current_state_id: currentStateId, trigger };
+  if (matches.length > 1) {
+    return { status: "ambiguous", current_state_id: currentStateId, transition_ids: matches.map((item) => item.id) };
+  }
+  return {
+    status: "matched",
+    transition_id: matches[0].id,
+    next_state_id: matches[0].to_state_id
+  };
+}
+
+/** Return the action IDs that have an outgoing transition from the given experience state. */
+export function getAvailableActions(flow, currentStateId) {
+  if (!flow || !Array.isArray(flow.states) || !flow.states.some((state) => state?.id === currentStateId)) return [];
+  return [...new Set((flow.transitions ?? [])
+    .filter((transition) => transition?.from_state_id === currentStateId && transition.trigger?.type === "action")
+    .map((transition) => transition.trigger.action_id)
+    .filter((actionId) => typeof actionId === "string"))].sort();
 }
 
 function sortKeys(value) {
