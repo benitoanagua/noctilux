@@ -220,14 +220,14 @@ function emitCompose() {
     "// GENERATED from packages/tokens/tokens.json (DTCG). Do not edit by hand.",
     "// FontFamily values use Compose generic families; provide bundled font resources to use Geist.",
     "import androidx.compose.animation.core.CubicBezierEasing",
-    "import androidx.compose.ui.graphics.Color",
+    "import androidx.compose.ui.graphics.Color as ComposeColor",
     "import androidx.compose.ui.text.font.FontFamily",
     "import androidx.compose.ui.unit.dp",
     "import androidx.compose.ui.unit.sp",
     "",
     "object NoctiluxTokens {",
     "  data class ShadowSpec(",
-    "    val color: Color,",
+    "    val color: ComposeColor,",
     "    val blur: androidx.compose.ui.unit.Dp,",
     "    val spread: androidx.compose.ui.unit.Dp,",
     "    val offsetX: androidx.compose.ui.unit.Dp,",
@@ -248,7 +248,7 @@ function emitCompose() {
     const green = Math.max(0, Math.min(255, Math.round(value.g)));
     const blue = Math.max(0, Math.min(255, Math.round(value.b)));
     const hex = [alpha, red, green, blue].map((part) => part.toString(16).padStart(2, "0")).join("");
-    return "Color(0x" + hex.toUpperCase() + ")";
+    return "ComposeColor(0x" + hex.toUpperCase() + ")";
   };
 
   kt.push("  object Color {");
