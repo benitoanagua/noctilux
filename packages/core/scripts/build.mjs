@@ -41,6 +41,29 @@ await build({ entryPoints: ["src/js/noctilux.js"], bundle: true, format: "iife",
   footer: { js: "Noctilux=Noctilux.default?Object.assign(Noctilux.default,Noctilux):Noctilux;" } });
 fs.copyFileSync("src/js/noctilux.d.ts", `${dist}/noctilux.d.ts`);
 
+// Build React adapter distributables; React and Noctilux remain peer dependencies.
+const reactDist = path.resolve("../react/dist");
+fs.mkdirSync(reactDist, { recursive: true });
+await build({
+  entryPoints: ["../react/src/index.tsx"],
+  bundle: true,
+  format: "esm",
+  platform: "neutral",
+  jsx: "automatic",
+  external: ["react", "react-dom", "noctilux"],
+  outfile: path.join(reactDist, "index.js"),
+});
+await build({
+  entryPoints: ["../react/src/index.tsx"],
+  bundle: true,
+  format: "cjs",
+  platform: "node",
+  jsx: "automatic",
+  external: ["react", "react-dom", "noctilux"],
+  outfile: path.join(reactDist, "index.cjs"),
+});
+console.log("✔ React adapter ESM/CJS generado");
+
 // tokens.json se genera desde packages/tokens/tokens.json con `npm run generate-tokens`.
 // tailwind-preset.cjs se genera desde packages/tokens/tokens.json con `npm run generate-tokens`.
 
