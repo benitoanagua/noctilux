@@ -31,8 +31,6 @@ try {
 
   const smoke = String.raw`
     const assert = require("node:assert/strict");
-    const path = require("node:path");
-    const packageRoot = path.dirname(require.resolve("noctilux/package.json", { paths: [process.cwd()] }));
     const cjs = require("noctilux");
     assert.ok(cjs && typeof cjs === "object", "CommonJS package entry loads");
     const tokens = require("noctilux/tokens.json");
