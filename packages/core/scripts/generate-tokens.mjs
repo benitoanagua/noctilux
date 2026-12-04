@@ -11,7 +11,7 @@ import path from "node:path";
 const ROOT = path.resolve("..");
 const SRC = path.join(ROOT, "tokens", "tokens.json");
 const DIST_WEB = path.resolve("src/css");
-const DIST_COMPOSE_DIR = path.resolve("../tokens/targets/compose");
+const DIST_COMPOSE_DIR = path.resolve("../tokens/targets/compose/src/main/kotlin/noctilux/tokens");
 const REPORT = path.resolve("GENERATION_REPORT.md");
 const DIST = path.resolve("dist");
 
