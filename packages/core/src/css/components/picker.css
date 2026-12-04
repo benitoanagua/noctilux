@@ -12,12 +12,12 @@
     gap: 12px;
     max-height: 280px;
     overflow-y: auto;
-    background: rgb(var(--nx-color-primitive-shadow) / 0.3);
+    background: rgb(var(--nx-color-shadow) / 0.3);
     padding: 16px;
     border-radius: 12px;
-    border: 1px solid var(--nx-color-semantic-borderDivider);
+    border: 1px solid var(--nx-color-border-divider);
     scrollbar-width: thin;
-    scrollbar-color: var(--nx-color-primitive-accent) rgb(var(--nx-color-primitive-ink) / 0.05);
+    scrollbar-color: var(--nx-color-accent) rgb(var(--nx-color-ink) / 0.05);
 }
 
 .nx-video-picker-grid {
@@ -32,7 +32,7 @@
 .nx-media-picker-grid::-webkit-scrollbar-thumb,
 .nx-image-picker-grid::-webkit-scrollbar-thumb, 
 .nx-video-picker-grid::-webkit-scrollbar-thumb {
-    background-color: var(--nx-color-primitive-accent);
+    background-color: var(--nx-color-accent);
     border-radius: 10px;
 }
 
@@ -40,22 +40,22 @@
 .nx-picker-item {
   position: relative;
   aspect-ratio: 16/9;
-  background: var(--nx-color-semantic-surface2);
-  border: 1px solid var(--nx-color-semantic-borderDivider);
+  background: var(--nx-color-surface2);
+  border: 1px solid var(--nx-color-border-divider);
   border-radius: 8px;
   overflow: hidden;
   cursor: pointer;
-  transition: all var(--nx-motion-semantic-durationFast);
+  transition: all var(--nx-motion-duration-fast);
 }
 
 .nx-picker-item:hover {
-  border-color: var(--nx-color-primitive-accent);
+  border-color: var(--nx-color-accent);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgb(var(--nx-color-primitive-shadow) / 0.5);
+  box-shadow: 0 4px 12px rgb(var(--nx-color-shadow) / 0.5);
 }
 
 .nx-picker-item.nx-active {
-  border-color: var(--nx-color-primitive-accent);
+  border-color: var(--nx-color-accent);
   border-width: 2px;
 }
 
@@ -65,7 +65,7 @@
   height: 100%;
   object-fit: cover;
   opacity: 0.7;
-  transition: opacity var(--nx-motion-semantic-durationFast);
+  transition: opacity var(--nx-motion-duration-fast);
 }
 
 .nx-picker-item:hover img,
@@ -82,9 +82,9 @@
   left: 0;
   right: 0;
   padding: 6px 8px;
-  background: linear-gradient(transparent, rgb(var(--nx-color-primitive-shadow) / 0.8));
-  color: var(--nx-color-semantic-text);
-  font-family: var(--nx-font-semantic-mono);
+  background: linear-gradient(transparent, rgb(var(--nx-color-shadow) / 0.8));
+  color: var(--nx-color-text);
+  font-family: var(--nx-font-mono);
   font-size: 10px;
   font-weight: 600;
   white-space: nowrap;
@@ -95,17 +95,17 @@
 .nx-picker-active-overlay {
   position: absolute;
   inset: 0;
-  background: rgb(var(--nx-color-primitive-accent) / 0.2);
+  background: rgb(var(--nx-color-accent) / 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--nx-color-primitive-accent);
+  color: var(--nx-color-accent);
 }
 
 .nx-picker-active-overlay i {
   width: 32px;
   height: 32px;
-  filter: drop-shadow(0 0 10px rgb(var(--nx-color-primitive-shadow) / 0.5));
+  filter: drop-shadow(0 0 10px rgb(var(--nx-color-shadow) / 0.5));
 }
 
 .nx-video-overlay {
@@ -115,7 +115,7 @@
   align-items: center;
   justify-content: center;
   color: white;
-  background: rgb(var(--nx-color-primitive-shadow) / 0.2);
+  background: rgb(var(--nx-color-shadow) / 0.2);
   pointer-events: none;
 }
 
@@ -128,8 +128,8 @@
 
 /* Support for hidden radio pattern (used in overview) */
 .nx-picker-item-label .nx-hidden-radio:checked + .nx-picker-item.nx-active {
-  border-color: var(--nx-color-primitive-accent);
-  box-shadow: 0 0 20px rgb(var(--nx-color-primitive-accent) / 0.4);
+  border-color: var(--nx-color-accent);
+  box-shadow: 0 0 20px rgb(var(--nx-color-accent) / 0.4);
 }
 
 .nx-picker-item.nx-disabled {
@@ -140,9 +140,9 @@
 }
 
 .nx-picker-item-label .nx-hidden-radio:checked + .nx-picker-item {
-   border-color: var(--nx-color-primitive-accent);
-   background: rgb(var(--nx-color-primitive-accent) / 0.05);
-   box-shadow: 0 0 15px -2px rgb(var(--nx-color-primitive-accent) / 0.4);
+   border-color: var(--nx-color-accent);
+   background: rgb(var(--nx-color-accent) / 0.05);
+   box-shadow: 0 0 15px -2px rgb(var(--nx-color-accent) / 0.4);
    transform: scale(0.98);
 }
 
@@ -158,18 +158,18 @@
   position: relative;
   aspect-ratio: 1;
   width: 100%;
-  background: var(--nx-color-primitive-bg);
+  background: var(--nx-color-bg);
 }
 
 .nx-picker-footer {
   padding: 10px 12px;
-  background: rgb(var(--nx-color-primitive-shadow) / 0.2);
+  background: rgb(var(--nx-color-shadow) / 0.2);
   flex-grow: 1;
 }
 
 .nx-picker-caption {
   font-size: 11px;
-  color: var(--nx-color-semantic-text);
+  color: var(--nx-color-text);
   font-weight: 600;
   line-height: 1.2;
 }
@@ -177,7 +177,7 @@
 .nx-picker-empty {
   padding: 60px 20px;
   text-align: center;
-  color: var(--nx-color-primitive-muted);
+  color: var(--nx-color-muted);
 }
 
 .nx-picker-empty i {
@@ -194,10 +194,10 @@
 }
 
 .nx-cms-status-expired {
-  font-family: var(--nx-font-semantic-mono);
+  font-family: var(--nx-font-mono);
   font-size: 8px;
   font-weight: 850;
-  color: var(--nx-color-primitive-danger);
+  color: var(--nx-color-danger);
   text-transform: uppercase;
   margin-top: 4px;
   display: block;
@@ -217,11 +217,11 @@
   align-items: center;
   gap: 8px;
   padding: 10px 14px;
-  background: rgb(var(--nx-color-primitive-warning) / 0.08);
-  border: 1px solid rgb(var(--nx-color-primitive-warning) / 0.35);
+  background: rgb(var(--nx-color-warning) / 0.08);
+  border: 1px solid rgb(var(--nx-color-warning) / 0.35);
   border-radius: 8px;
-  color: var(--nx-color-primitive-warning);
-  font-family: var(--nx-font-semantic-mono);
+  color: var(--nx-color-warning);
+  font-family: var(--nx-font-mono);
   font-size: 11px;
   font-weight: 600;
   line-height: 1.4;
@@ -239,13 +239,13 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: var(--nx-color-primitive-surface);
-  border: 1px solid var(--nx-color-semantic-borderDivider);
+  background: var(--nx-color-surface);
+  border: 1px solid var(--nx-color-border-divider);
   padding: 12px 8px;
 }
 
 .nx-doc-picker-item .nx-doc-icon {
-  color: var(--nx-color-primitive-accent);
+  color: var(--nx-color-accent);
   margin-bottom: 6px;
 }
 
@@ -255,11 +255,11 @@
 }
 
 .nx-doc-picker-item .nx-doc-name {
-  font-family: var(--nx-font-semantic-mono);
+  font-family: var(--nx-font-mono);
   font-size: 9px;
   text-align: center;
   word-break: break-all;
   max-width: 100%;
-  color: var(--nx-color-primitive-muted);
+  color: var(--nx-color-muted);
   line-height: 1.2;
 }

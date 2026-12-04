@@ -6,16 +6,16 @@
   justify-content: center;
   flex-shrink: 0;
   border-radius: 50%;
-  border: 2px solid var(--nx-color-primitive-accent);
-  background: var(--nx-color-semantic-surface2);
-  color: var(--nx-color-primitive-accent);
-  box-shadow: 0 0 12px rgb(var(--nx-color-primitive-accent) / 0.3);
+  border: 2px solid var(--nx-color-accent);
+  background: var(--nx-color-surface2);
+  color: var(--nx-color-accent);
+  box-shadow: 0 0 12px rgb(var(--nx-color-accent) / 0.3);
   object-fit: cover;
-  font-family: var(--nx-font-semantic-mono);
+  font-family: var(--nx-font-mono);
   font-weight: 700;
 }
 .nx-avatar { width: 48px; height: 48px; }
-.nx-avatar-sm { width: 32px; height: 32px; font-size: var(--nx-sizing-semantic-textTech); box-shadow: 0 0 8px rgb(var(--nx-color-primitive-accent) / 0.3); }
+.nx-avatar-sm { width: 32px; height: 32px; font-size: var(--nx-sizing-text-tech); box-shadow: 0 0 8px rgb(var(--nx-color-accent) / 0.3); }
 .nx-avatar svg, .nx-avatar i { width: 50%; height: 50%; }
 .nx-avatar-sm svg, .nx-avatar-sm i { width: 55%; height: 55%; }
 
@@ -24,9 +24,9 @@
   top: -2px; right: -2px;
   width: 10px; height: 10px;
   border-radius: 50%;
-  border: 2px solid var(--nx-color-primitive-surface);
-  background: var(--nx-color-primitive-muted);
+  border: 2px solid var(--nx-color-surface);
+  background: var(--nx-color-muted);
 }
-.nx-status-glow.nx-online  { background: var(--nx-color-primitive-accent);  box-shadow: 0 0 10px var(--nx-color-primitive-accent); }
-.nx-status-glow.nx-busy    { background: var(--nx-color-primitive-danger);  box-shadow: 0 0 10px var(--nx-color-primitive-danger); }
-.nx-status-glow.nx-away    { background: var(--nx-color-primitive-warning); box-shadow: 0 0 10px var(--nx-color-primitive-warning); }
+.nx-status-glow.nx-online  { background: var(--nx-color-accent);  box-shadow: 0 0 10px var(--nx-color-accent); }
+.nx-status-glow.nx-busy    { background: var(--nx-color-danger);  box-shadow: 0 0 10px var(--nx-color-danger); }
+.nx-status-glow.nx-away    { background: var(--nx-color-warning); box-shadow: 0 0 10px var(--nx-color-warning); }

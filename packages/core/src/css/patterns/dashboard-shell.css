@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: var(--nx-color-primitive-bg);
+  background: var(--nx-color-bg);
   padding-top: 50px;    /* Height of top-brand-bar */
   padding-left: 64px;   /* Width of side-nav-rail */
 }
@@ -22,10 +22,10 @@
   min-width: 0;
 }
 .nx-card {
-   background: var(--nx-color-primitive-surface);
-   border: 1px solid var(--nx-color-semantic-borderDivider);
+   background: var(--nx-color-surface);
+   border: 1px solid var(--nx-color-border-divider);
    border-radius: 20px;
-   transition: all var(--nx-motion-semantic-durationBase) var(--nx-motion-semantic-easeStd);
+   transition: all var(--nx-motion-duration-base) var(--nx-motion-ease-std);
    position: relative;
    display: flex;
    flex-direction: column;
@@ -36,7 +36,7 @@
 }
 
 .nx-card:hover {
-   border-color: rgb(var(--nx-color-primitive-accent) / 0.3);
+   border-color: rgb(var(--nx-color-accent) / 0.3);
 }
 
 .nx-card.nx-overflow-hidden {
@@ -45,7 +45,7 @@
 
 .nx-card-header-neon {
    padding: 14px 24px;
-   border-bottom: 1px solid var(--nx-color-semantic-borderDivider);
+   border-bottom: 1px solid var(--nx-color-border-divider);
    display: flex;
    justify-content: space-between;
    align-items: center;
@@ -54,7 +54,7 @@
 .nx-card-header-neon h3 {
    font-size: 1rem;
    font-weight: 850;
-   color: var(--nx-color-semantic-text);
+   color: var(--nx-color-text);
    letter-spacing: -0.01em;
    text-transform: uppercase;
 }
@@ -80,13 +80,13 @@
 }
 
 ::-webkit-scrollbar-thumb {
-   background: rgb(var(--nx-color-primitive-muted) / 0.2); /* var(--nx-color-primitive-muted) with opacity */
+   background: rgb(var(--nx-color-muted) / 0.2); /* var(--nx-color-muted) with opacity */
    border-radius: 10px;
-   transition: background var(--nx-motion-semantic-durationBase);
+   transition: background var(--nx-motion-duration-base);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-   background: rgb(var(--nx-color-primitive-accent) / 0.4); /* var(--nx-color-primitive-accent) with opacity */
+   background: rgb(var(--nx-color-accent) / 0.4); /* var(--nx-color-accent) with opacity */
 }
 
 .nx-table-responsive {
@@ -101,55 +101,55 @@
 }
 
 .nx-table th {
-   padding: var(--nx-sizing-semantic-spaceSm) var(--nx-sizing-semantic-spaceMd);
-   background: rgb(var(--nx-color-primitive-shadow) / 0.2);
-   border-bottom: 1.5px solid var(--nx-color-semantic-borderDivider);
-   font-family: var(--nx-font-semantic-mono);
+   padding: var(--nx-sizing-space-sm) var(--nx-sizing-space-md);
+   background: rgb(var(--nx-color-shadow) / 0.2);
+   border-bottom: 1.5px solid var(--nx-color-border-divider);
+   font-family: var(--nx-font-mono);
    font-size: 11px;
    font-weight: 800;
-   color: var(--nx-color-primitive-muted);
+   color: var(--nx-color-muted);
    text-transform: uppercase;
    letter-spacing: 0.15em;
    text-align: left;
 }
 
 .nx-table td {
-   padding: var(--nx-sizing-semantic-spaceSm) var(--nx-sizing-semantic-spaceMd);
+   padding: var(--nx-sizing-space-sm) var(--nx-sizing-space-md);
    vertical-align: middle;
 }
 
 .nx-neon-row {
-   border-bottom: 1px solid var(--nx-color-semantic-borderDivider);
-   transition: all var(--nx-motion-semantic-durationBase) var(--nx-motion-semantic-easeStd);
+   border-bottom: 1px solid var(--nx-color-border-divider);
+   transition: all var(--nx-motion-duration-base) var(--nx-motion-ease-std);
 }
 
 .nx-neon-row:hover {
-   background: rgb(var(--nx-color-primitive-shadow) / 0.25);
+   background: rgb(var(--nx-color-shadow) / 0.25);
 }
 
 .nx-neon-row:last-child {
    border-bottom: none;
 }
 
-.nx-cell-padded-left { padding-left: var(--nx-sizing-semantic-spaceLg) !important; }
-.nx-cell-padded-right { padding-right: var(--nx-sizing-semantic-spaceLg) !important; }
+.nx-cell-padded-left { padding-left: var(--nx-sizing-space-lg) !important; }
+.nx-cell-padded-right { padding-right: var(--nx-sizing-space-lg) !important; }
 .nx-status-indicator {
    display: flex;
    align-items: center;
    gap: 10px;
    padding: 0 16px;
    height: 36px;
-   background: var(--nx-color-semantic-surface2);
+   background: var(--nx-color-surface2);
    border-radius: 100px;
-   border: 1px solid var(--nx-color-semantic-borderDivider);
-   font-family: var(--nx-font-semantic-mono);
+   border: 1px solid var(--nx-color-border-divider);
+   font-family: var(--nx-font-mono);
    font-size: 11px;
    font-weight: 800;
-   color: var(--nx-color-primitive-muted);
+   color: var(--nx-color-muted);
 }
 
 .nx-status-indicator.nx-online {
-   color: var(--nx-color-primitive-accent);
+   color: var(--nx-color-accent);
 }
 .nx-sr-only {
   position: absolute;
@@ -184,8 +184,8 @@
   left: 64px;
   right: 0;
   height: 50px;
-  background: var(--nx-color-primitive-surface);
-  border-bottom: 1px solid var(--nx-color-semantic-borderDivider);
+  background: var(--nx-color-surface);
+  border-bottom: 1px solid var(--nx-color-border-divider);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -203,7 +203,7 @@
 .nx-sidebar-toggle {
   background: transparent;
   border: none;
-  color: var(--nx-color-primitive-muted);
+  color: var(--nx-color-muted);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -216,7 +216,7 @@
 }
 
 .nx-sidebar-toggle:hover {
-  color: var(--nx-color-primitive-accent);
+  color: var(--nx-color-accent);
 }
 
 @media (min-width: 1024px) {
@@ -229,7 +229,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--nx-color-primitive-accent);
+  color: var(--nx-color-accent);
 }
 
 .nx-brand-logo i {
@@ -238,14 +238,14 @@
 }
 
 .nx-brand-name {
-  font-family: var(--nx-font-semantic-display);
+  font-family: var(--nx-font-display);
   font-weight: 800;
   font-size: 0.9rem;
-  color: var(--nx-color-semantic-text);
+  color: var(--nx-color-text);
 }
 
 .nx-logout-minimal {
-  color: var(--nx-color-primitive-muted);
+  color: var(--nx-color-muted);
   display: flex;
   align-items: center;
 }
@@ -260,15 +260,15 @@
   top: 0;
   bottom: 0;
   width: 64px;
-  background: var(--nx-color-primitive-surface);
-  border-right: 1px solid var(--nx-color-semantic-borderDivider);
+  background: var(--nx-color-surface);
+  border-right: 1px solid var(--nx-color-border-divider);
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 60px 0 20px;
   /* Space for top bar on mobile */
   z-index: 450;
-  transition: all var(--nx-motion-semantic-durationBase) var(--nx-motion-semantic-easeStd);
+  transition: all var(--nx-motion-duration-base) var(--nx-motion-ease-std);
 }
 
 @media (min-width: 1024px) {
@@ -292,9 +292,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--nx-color-primitive-muted);
+  color: var(--nx-color-muted);
   border-radius: 12px;
-  transition: all var(--nx-motion-semantic-durationFast);
+  transition: all var(--nx-motion-duration-fast);
   text-decoration: none !important;
   position: relative;
 }
@@ -302,12 +302,12 @@
 .nx-rail-item i {
   width: 20px;
   height: 20px;
-  transition: transform var(--nx-motion-semantic-durationFast);
+  transition: transform var(--nx-motion-duration-fast);
 }
 
 .nx-rail-item:hover {
-  color: var(--nx-color-semantic-text);
-  background: rgb(var(--nx-color-primitive-ink) / 0.05);
+  color: var(--nx-color-text);
+  background: rgb(var(--nx-color-ink) / 0.05);
 }
 
 .nx-rail-item:hover i {
@@ -315,9 +315,9 @@
 }
 
 .nx-rail-item.nx-active {
-  color: var(--nx-color-primitive-accent);
-  background: rgb(var(--nx-color-primitive-accent) / 0.1);
-  border: 1px solid rgb(var(--nx-color-primitive-accent) / 0.2);
+  color: var(--nx-color-accent);
+  background: rgb(var(--nx-color-accent) / 0.1);
+  border: 1px solid rgb(var(--nx-color-accent) / 0.2);
 }
 
 .nx-rail-item.nx-active::after {
@@ -327,9 +327,9 @@
   top: 12px;
   bottom: 12px;
   width: 3px;
-  background: var(--nx-color-primitive-accent);
+  background: var(--nx-color-accent);
   border-radius: 0 4px 4px 0;
-  box-shadow: 0 0 10px var(--nx-color-primitive-accent);
+  box-shadow: 0 0 10px var(--nx-color-accent);
 }
 
 .nx-rail-spacer {
@@ -345,8 +345,8 @@
   left: calc(100% + 12px);
   top: 50%;
   transform: translateY(-50%) translateX(-8px);
-  background: var(--nx-color-semantic-surface);
-  color: var(--nx-color-semantic-text);
+  background: var(--nx-color-surface);
+  color: var(--nx-color-text);
   padding: 6px 12px;
   border-radius: 8px;
   font-size: 11px;
@@ -354,10 +354,10 @@
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
-  transition: all var(--nx-motion-semantic-durationFast) var(--nx-motion-semantic-easeStd);
-  box-shadow: 0 10px 30px rgb(var(--nx-color-primitive-shadow) / 0.5);
+  transition: all var(--nx-motion-duration-fast) var(--nx-motion-ease-std);
+  box-shadow: 0 10px 30px rgb(var(--nx-color-shadow) / 0.5);
   z-index: 1000;
-  border: 1px solid var(--nx-color-semantic-borderDivider);
+  border: 1px solid var(--nx-color-border-divider);
 }
 .nx-rail-item[data-tooltip]::after {
   content: '';
@@ -366,10 +366,10 @@
   top: 50%;
   transform: translateY(-50%) translateX(-8px);
   border: 5px solid transparent;
-  border-right-color: var(--nx-color-semantic-borderDivider);
+  border-right-color: var(--nx-color-border-divider);
   opacity: 0;
   pointer-events: none;
-  transition: all var(--nx-motion-semantic-durationFast) var(--nx-motion-semantic-easeStd);
+  transition: all var(--nx-motion-duration-fast) var(--nx-motion-ease-std);
   z-index: 1000;
 }
 
@@ -389,7 +389,7 @@
 
 
 .nx-rail-secondary {
-  color: var(--nx-color-primitive-muted);
+  color: var(--nx-color-muted);
   opacity: 0.8;
 }
 
@@ -401,18 +401,18 @@
 }
 
 .nx-rail-item.nx-rail-logout:hover {
-  color: var(--nx-color-primitive-danger);
-  background: rgb(var(--nx-color-primitive-danger) / 0.1);
+  color: var(--nx-color-danger);
+  background: rgb(var(--nx-color-danger) / 0.1);
 }
 .nx-sidebar-overlay {
   position: fixed;
   inset: 0;
-  background: rgb(var(--nx-color-primitive-shadow) / 0.6);
+  background: rgb(var(--nx-color-shadow) / 0.6);
   backdrop-filter: blur(4px);
   z-index: 340;
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--nx-motion-semantic-durationFast) var(--nx-motion-semantic-easeStd);
+  transition: opacity var(--nx-motion-duration-fast) var(--nx-motion-ease-std);
 }
 
 .nx-sidebar-overlay.nx-show {
@@ -440,8 +440,8 @@
     left: 400px;
     right: 400px;
     bottom: auto;
-    background: rgb(var(--nx-color-primitive-bg) / 0.6);
-    border: 1px solid var(--nx-color-semantic-borderDivider);
+    background: rgb(var(--nx-color-bg) / 0.6);
+    border: 1px solid var(--nx-color-border-divider);
     border-radius: 100px;
     height: 48px;
     padding: 0 12px;
@@ -465,8 +465,8 @@
   }
 
   .nx-nav-tab:hover {
-    background: rgb(var(--nx-color-primitive-ink) / 0.05);
-    color: var(--nx-color-semantic-text);
+    background: rgb(var(--nx-color-ink) / 0.05);
+    color: var(--nx-color-text);
   }
 }
 

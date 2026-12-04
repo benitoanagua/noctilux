@@ -42,14 +42,14 @@ function get(name) {
 // Pares declarados que deben cumplir WCAG 2.2 AA.
 // (foreground token, background token, minimo, donde se usa)
 const CHECKS = [
-  ["--nx-color-semantic-borderControl", "--nx-color-primitive-bg", 3.0, "borde de controles de formulario sobre fondo (componente UI ≥3:1)"],
+  ["--nx-color-border-control", "--nx-color-bg", 3.0, "borde de controles de formulario sobre fondo (componente UI ≥3:1)"],
   // borderDivider es divisor decorativo: exento del mínimo de componente UI (se deja para divisores decorativos).
-  ["--nx-color-semantic-textMuted", "--nx-color-primitive-bg", 4.5, "texto atenuado sobre fondo"],
-  ["--nx-color-semantic-text", "--nx-color-primitive-bg", 4.5, "texto principal sobre fondo"],
-  ["--nx-color-semantic-textOnAccentStrong", "--nx-color-primitive-accentStrong", 4.5, "texto sobre acento fuerte (reemplaza texto blanco directo)"],
-  ["--nx-color-primitive-danger", "--nx-color-primitive-bg", 3.0, "texto peligro sobre fondo"],
-  ["--nx-color-primitive-warning", "--nx-color-primitive-bg", 3.0, "texto advertencia sobre fondo"],
-  ["--nx-color-primitive-info", "--nx-color-primitive-bg", 3.0, "texto informativo sobre fondo"],
+  ["--nx-color-text-muted", "--nx-color-bg", 4.5, "texto atenuado sobre fondo"],
+  ["--nx-color-text", "--nx-color-bg", 4.5, "texto principal sobre fondo"],
+  ["--nx-color-text-on-accent-strong", "--nx-color-accent-strong", 4.5, "texto sobre acento fuerte (reemplaza texto blanco directo)"],
+  ["--nx-color-danger", "--nx-color-bg", 3.0, "texto peligro sobre fondo"],
+  ["--nx-color-warning", "--nx-color-bg", 3.0, "texto advertencia sobre fondo"],
+  ["--nx-color-info", "--nx-color-bg", 3.0, "texto informativo sobre fondo"],
 ];
 
 let fail = 0;

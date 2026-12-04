@@ -1,6 +1,6 @@
 # Informe de generación de tokens
 
-Generado: 2026-12-04T04:51:18.615Z
+Generado: 2026-12-04T06:13:19.259Z
 
 ## Tokens no representables por target
 

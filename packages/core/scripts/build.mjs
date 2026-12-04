@@ -3,7 +3,15 @@ import fs from "node:fs";
 import path from "node:path";
 
 const dist = "dist";
-fs.rmSync(dist, { recursive: true, force: true });
+fs.mkdirSync(dist, { recursive: true });
+// Limpiar solo lo que build regenera; dist/tokens.json y dist/tailwind-preset.cjs
+// son generados por scripts/generate-tokens.mjs y no deben borrarse aquí.
+for (const d of ["contracts", "experience", "patterns"]) {
+  fs.rmSync(path.join(dist, d), { recursive: true, force: true });
+}
+for (const f of ["noctilux.css", "noctilux.min.css", "noctilux.esm.js", "noctilux.cjs.js", "noctilux.iife.js", "noctilux.d.ts"]) {
+  fs.rmSync(path.join(dist, f), { force: true });
+}
 fs.mkdirSync(`${dist}/contracts`, { recursive: true });
 fs.mkdirSync(`${dist}/experience`, { recursive: true });
 fs.copyFileSync("src/experience/index.js", `${dist}/experience/index.js`);

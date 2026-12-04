@@ -7,7 +7,7 @@
 .nx-badge {
   padding: 4px 12px;
   border-radius: 12px;
-  font-family: var(--nx-font-semantic-mono);
+  font-family: var(--nx-font-mono);
   font-size: 9px;
   font-weight: 850;
   letter-spacing: 0.08em;
@@ -17,52 +17,52 @@
   gap: 6px;
   border: 1px solid transparent;
   white-space: nowrap;
-  transition: all var(--nx-motion-semantic-durationBase) var(--nx-motion-semantic-easeStd);
+  transition: all var(--nx-motion-duration-base) var(--nx-motion-ease-std);
 }
 
 /* ─── VARIANTS ─── */
 
 /* Success / Ready / Online */
 .nx-badge-success, .nx-badge-ready, .nx-badge-online {
-  background: rgb(var(--nx-color-primitive-accent) / 0.08);
-  border-color: rgb(var(--nx-color-primitive-accent) / 0.3);
-  color: var(--nx-color-primitive-accent);
-  box-shadow: 0 0 10px rgb(var(--nx-color-primitive-accent) / 0.05);
+  background: rgb(var(--nx-color-accent) / 0.08);
+  border-color: rgb(var(--nx-color-accent) / 0.3);
+  color: var(--nx-color-accent);
+  box-shadow: 0 0 10px rgb(var(--nx-color-accent) / 0.05);
 }
 
 /* Info / Pending / Blue */
 .nx-badge-info, .nx-badge-pending {
-  background: rgb(var(--nx-color-primitive-info) / 0.1);
-  border-color: rgb(var(--nx-color-primitive-info) / 0.3);
-  color: var(--nx-color-primitive-info);
+  background: rgb(var(--nx-color-info) / 0.1);
+  border-color: rgb(var(--nx-color-info) / 0.3);
+  color: var(--nx-color-info);
 }
 
 /* Error / Danger / Critical */
 .nx-badge-error, .nx-badge-danger {
-  background: rgb(var(--nx-color-primitive-danger) / 0.08);
-  border-color: rgb(var(--nx-color-primitive-danger) / 0.3);
-  color: var(--nx-color-primitive-danger);
+  background: rgb(var(--nx-color-danger) / 0.08);
+  border-color: rgb(var(--nx-color-danger) / 0.3);
+  color: var(--nx-color-danger);
 }
 
 /* Warning / Alert */
 .nx-badge-warning {
-  background: rgb(var(--nx-color-primitive-warning) / 0.08);
-  border-color: rgb(var(--nx-color-primitive-warning) / 0.3);
-  color: var(--nx-color-primitive-warning);
+  background: rgb(var(--nx-color-warning) / 0.08);
+  border-color: rgb(var(--nx-color-warning) / 0.3);
+  color: var(--nx-color-warning);
 }
 
 /* Muted / Offline / Neutral */
 .nx-badge-muted, .nx-badge-offline {
-  background: rgb(var(--nx-color-primitive-muted) / 0.08);
-  border-color: rgb(var(--nx-color-primitive-muted) / 0.25);
-  color: var(--nx-color-primitive-muted);
+  background: rgb(var(--nx-color-muted) / 0.08);
+  border-color: rgb(var(--nx-color-muted) / 0.25);
+  color: var(--nx-color-muted);
 }
 
 /* Primary / Highlight */
 .nx-badge-primary {
-  background: rgb(var(--nx-color-primitive-ink) / 0.05);
-  border-color: rgb(var(--nx-color-primitive-ink) / 0.15);
-  color: var(--nx-color-semantic-text);
+  background: rgb(var(--nx-color-ink) / 0.05);
+  border-color: rgb(var(--nx-color-ink) / 0.15);
+  color: var(--nx-color-text);
 }
 
 
@@ -80,7 +80,7 @@
 
 .nx-badge-micro {
   font-size: 9px;
-  font-family: var(--nx-font-semantic-mono);
+  font-family: var(--nx-font-mono);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -96,14 +96,14 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgb(var(--nx-color-primitive-surface) / 0.4);
-  border: 1px solid var(--nx-color-semantic-borderDivider);
+  background: rgb(var(--nx-color-surface) / 0.4);
+  border: 1px solid var(--nx-color-border-divider);
   padding: 0 14px;
   border-radius: 100px;
-  font-family: var(--nx-font-semantic-mono);
+  font-family: var(--nx-font-mono);
   font-size: 11px;
   font-weight: 500;
-  color: var(--nx-color-semantic-text);
+  color: var(--nx-color-text);
   letter-spacing: 0.02em;
   height: 32px;
   line-height: 1;

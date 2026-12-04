@@ -26,6 +26,12 @@ function note(target, group, name, reason) {
   reportLines.push(`- [${target}] ${group}.${name}: ${reason}`);
 }
 
+// Convierte camelCase a kebab-case para nombres de variable CSS web.
+// Ejemplos: focusRing → focus-ring, borderControl → border-control, durationFast → duration-fast.
+function toKebab(name) {
+  return name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+}
+
 // Resuelve una referencia DTCG anidada {grupo.nivel.nombre} o devuelve el valor literal.
 function resolveRef(ref, visited = new Set()) {
   if (typeof ref !== "string" || !ref.startsWith("{") || !ref.endsWith("}")) return ref;
@@ -113,7 +119,7 @@ function emitCss() {
           note("web", group, `${level}.${name}`, `no se pudo renderizar: ${e.message}`);
           cssValue = String(v);
         }
-        const varName = `--nx-${group}-${level ? level + "-" : ""}${name}`;
+        const varName = `--nx-${group}-${toKebab(name)}`;
         out.push(`  ${varName}: ${cssValue};`);
       }
     }
@@ -122,10 +128,10 @@ function emitCss() {
   out.push("");
   out.push("  /* Reduced motion: colapsar duraciones y desactivar animaciones continuas */");
   out.push("  @media (prefers-reduced-motion: reduce) {");
-  out.push("    --nx-motion-semantic-durationInstant: 1ms;");
-  out.push("    --nx-motion-semantic-durationFast: 1ms;");
-  out.push("    --nx-motion-semantic-durationBase: 1ms;");
-  out.push("    --nx-motion-semantic-durationSlow: 1ms;");
+  out.push("    --nx-motion-duration-instant: 1ms;");
+  out.push("    --nx-motion-duration-fast: 1ms;");
+  out.push("    --nx-motion-duration-base: 1ms;");
+  out.push("    --nx-motion-duration-slow: 1ms;");
   out.push("  }");
   out.push("}");
   out.push("");
@@ -140,7 +146,7 @@ function emitTokensJson() {
   for (const [group, gtokens] of Object.entries(tokens)) {
     for (const [level, ltokens] of Object.entries(gtokens)) {
       for (const [name, token] of Object.entries(ltokens)) {
-        flat[`--nx-${group}-${level ? level + "-" : ""}${name}`] = tokenValue(token);
+        flat[`--nx-${group}-${toKebab(name)}`] = tokenValue(token);
       }
     }
   }
@@ -157,18 +163,18 @@ function emitTailwind() {
   for (const [group, gtokens] of Object.entries(tokens)) {
     for (const [level, ltokens] of Object.entries(gtokens)) {
       for (const [name, token] of Object.entries(ltokens)) {
-        const twKey = `nx-${group}-${level}-${name}`;
+        const twKey = `nx-${group}-${toKebab(name)}`;
         if (token.$type === "color") {
-          colors[twKey] = `var(--nx-${group}-${level ? level + "-" : ""}${name})`;
+          colors[twKey] = `var(--nx-${group}-${toKebab(name)})`;
         }
         if (token.$type === "dimension" && name.startsWith("radius")) {
-          radii[`nx-${name}`] = `var(--nx-${group}-${level ? level + "-" : ""}${name})`;
+          radii[`nx-${toKebab(name)}`] = `var(--nx-${group}-${toKebab(name)})`;
         }
         if (token.$type === "dimension" && name.startsWith("space")) {
-          spacing[`nx-${name.replace("space", "")}`] = `var(--nx-${group}-${level ? level + "-" : ""}${name})`;
+          spacing[`nx-${toKebab(name).replace("space", "")}`] = `var(--nx-${group}-${toKebab(name)})`;
         }
         if (token.$type === "shadow") {
-          shadows[twKey] = `var(--nx-${group}-${level ? level + "-" : ""}${name})`;
+          shadows[twKey] = `var(--nx-${group}-${toKebab(name)})`;
         }
       }
     }

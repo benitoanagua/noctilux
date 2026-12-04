@@ -17,20 +17,20 @@
 
 .nx-toast {
     pointer-events: auto; /* Re-enable for the toast itself */
-    background: rgb(var(--nx-color-primitive-surface) / 0.85); /* Use RGB variable if available or fallback */
-    background: rgb(var(--nx-color-primitive-surface) / 0.85);
+    background: rgb(var(--nx-color-surface) / 0.85); /* Use RGB variable if available or fallback */
+    background: rgb(var(--nx-color-surface) / 0.85);
     backdrop-filter: blur(16px) saturate(180%);
     -webkit-backdrop-filter: blur(16px) saturate(180%);
-    border: 1px solid rgb(var(--nx-color-primitive-ink) / 0.08);
+    border: 1px solid rgb(var(--nx-color-ink) / 0.08);
     border-radius: 18px;
     padding: 16px 20px;
     box-shadow: 
-        0 20px 40px rgb(var(--nx-color-primitive-shadow) / 0.4),
-        0 0 0 1px rgb(var(--nx-color-primitive-ink) / 0.05);
+        0 20px 40px rgb(var(--nx-color-shadow) / 0.4),
+        0 0 0 1px rgb(var(--nx-color-ink) / 0.05);
     display: flex;
     align-items: center;
     gap: 16px;
-    transition: all var(--nx-motion-semantic-durationBase) var(--nx-motion-semantic-easeStd);
+    transition: all var(--nx-motion-duration-base) var(--nx-motion-ease-std);
     cursor: pointer;
     user-select: none;
     overflow: hidden; /* Ensures progress bar clips correctly to border-radius */
@@ -49,7 +49,7 @@
 /* ── Semantic Transitions (LiveView) ─────────────────────────── */
 
 .nx-toast-entrance {
-    transition: all var(--nx-motion-semantic-durationSlow) var(--nx-motion-semantic-easeElastic);
+    transition: all var(--nx-motion-duration-slow) var(--nx-motion-ease-elastic);
 }
 
 .nx-toast-start {
@@ -63,7 +63,7 @@
 }
 
 .nx-toast-exit {
-    transition: all var(--nx-motion-semantic-durationFast) var(--nx-motion-semantic-easeStd);
+    transition: all var(--nx-motion-duration-fast) var(--nx-motion-ease-std);
 }
 
 .nx-toast-exit-start {
@@ -78,28 +78,28 @@
 
 .nx-toast:hover {
     transform: translateY(-2px);
-    background: rgb(var(--nx-color-primitive-surface) / 0.95);
-    border-color: rgb(var(--nx-color-primitive-ink) / 0.15);
+    background: rgb(var(--nx-color-surface) / 0.95);
+    border-color: rgb(var(--nx-color-ink) / 0.15);
 }
 
 .nx-toast.nx-toast-info {
-    border-color: rgb(var(--nx-color-primitive-info) / 0.4);
-    box-shadow: 0 15px 35px rgb(var(--nx-color-primitive-shadow) / 0.4), 0 0 15px rgb(var(--nx-color-primitive-info) / 0.15);
+    border-color: rgb(var(--nx-color-info) / 0.4);
+    box-shadow: 0 15px 35px rgb(var(--nx-color-shadow) / 0.4), 0 0 15px rgb(var(--nx-color-info) / 0.15);
 }
 
 .nx-toast.nx-toast-success {
-    border-color: rgb(var(--nx-color-primitive-accent) / 0.4);
-    box-shadow: 0 15px 35px rgb(var(--nx-color-primitive-shadow) / 0.4), 0 0 15px rgb(var(--nx-color-primitive-accent) / 0.15);
+    border-color: rgb(var(--nx-color-accent) / 0.4);
+    box-shadow: 0 15px 35px rgb(var(--nx-color-shadow) / 0.4), 0 0 15px rgb(var(--nx-color-accent) / 0.15);
 }
 
 .nx-toast.nx-toast-warning {
-    border-color: rgb(var(--nx-color-primitive-warning) / 0.4);
-    box-shadow: 0 15px 35px rgb(var(--nx-color-primitive-shadow) / 0.4), 0 0 15px rgb(var(--nx-color-primitive-warning) / 0.15);
+    border-color: rgb(var(--nx-color-warning) / 0.4);
+    box-shadow: 0 15px 35px rgb(var(--nx-color-shadow) / 0.4), 0 0 15px rgb(var(--nx-color-warning) / 0.15);
 }
 
 .nx-toast.nx-toast-error {
-    border-color: rgb(var(--nx-color-primitive-danger) / 0.4);
-    box-shadow: 0 15px 35px rgb(var(--nx-color-primitive-shadow) / 0.4), 0 0 15px rgb(var(--nx-color-primitive-danger) / 0.15);
+    border-color: rgb(var(--nx-color-danger) / 0.4);
+    box-shadow: 0 15px 35px rgb(var(--nx-color-shadow) / 0.4), 0 0 15px rgb(var(--nx-color-danger) / 0.15);
 }
 
 .nx-toast-icon-wrapper {
@@ -110,27 +110,27 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgb(var(--nx-color-primitive-ink) / 0.03);
+    background: rgb(var(--nx-color-ink) / 0.03);
 }
 
 .nx-toast-info .nx-toast-icon-wrapper {
-    color: var(--nx-color-primitive-info);
-    background: rgb(var(--nx-color-primitive-info) / 0.1);
+    color: var(--nx-color-info);
+    background: rgb(var(--nx-color-info) / 0.1);
 }
 
 .nx-toast-success .nx-toast-icon-wrapper {
-    color: var(--nx-color-primitive-accent);
-    background: rgb(var(--nx-color-primitive-accent) / 0.1);
+    color: var(--nx-color-accent);
+    background: rgb(var(--nx-color-accent) / 0.1);
 }
 
 .nx-toast-warning .nx-toast-icon-wrapper {
-    color: var(--nx-color-primitive-warning);
-    background: rgb(var(--nx-color-primitive-warning) / 0.1);
+    color: var(--nx-color-warning);
+    background: rgb(var(--nx-color-warning) / 0.1);
 }
 
 .nx-toast-error .nx-toast-icon-wrapper {
-    color: var(--nx-color-primitive-danger);
-    background: rgb(var(--nx-color-primitive-danger) / 0.1);
+    color: var(--nx-color-danger);
+    background: rgb(var(--nx-color-danger) / 0.1);
 }
 
 .nx-toast-icon-wrapper i {
@@ -144,37 +144,37 @@
 
 .nx-toast-title {
     display: block;
-    font-family: var(--nx-font-semantic-mono);
+    font-family: var(--nx-font-mono);
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     margin-bottom: 2px;
-    color: rgb(var(--nx-color-primitive-ink) / 0.4);
+    color: rgb(var(--nx-color-ink) / 0.4);
 }
 
 .nx-toast-message {
     font-size: 13px;
     font-weight: 500;
-    color: var(--nx-color-semantic-text);
+    color: var(--nx-color-text);
     line-height: 1.4;
 }
 
 .nx-toast-close-btn {
     background: transparent;
     border: none;
-    color: rgb(var(--nx-color-primitive-ink) / 0.3);
+    color: rgb(var(--nx-color-ink) / 0.3);
     cursor: pointer;
     padding: 6px;
     border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all var(--nx-motion-semantic-durationFast);
+    transition: all var(--nx-motion-duration-fast);
 }
 
 .nx-toast-close-btn:hover {
-    background: rgb(var(--nx-color-primitive-ink) / 0.08);
+    background: rgb(var(--nx-color-ink) / 0.08);
     color: white;
 }
 
@@ -184,29 +184,29 @@
     left: 0;
     height: 3px;
     width: 100%;
-    background: rgb(var(--nx-color-primitive-ink) / 0.2);
+    background: rgb(var(--nx-color-ink) / 0.2);
     transform-origin: left;
-    animation: toast-progress-bar var(--nx-motion-semantic-durationSlow) linear forwards;
+    animation: toast-progress-bar var(--nx-motion-duration-slow) linear forwards;
 }
 
 .nx-toast-info .nx-toast-progress {
-    background: var(--nx-color-primitive-info);
-    box-shadow: 0 0 10px var(--nx-color-primitive-info);
+    background: var(--nx-color-info);
+    box-shadow: 0 0 10px var(--nx-color-info);
 }
 
 .nx-toast-success .nx-toast-progress {
-    background: var(--nx-color-primitive-accent);
-    box-shadow: 0 0 10px var(--nx-color-primitive-accent);
+    background: var(--nx-color-accent);
+    box-shadow: 0 0 10px var(--nx-color-accent);
 }
 
 .nx-toast-warning .nx-toast-progress {
-    background: var(--nx-color-primitive-warning);
-    box-shadow: 0 0 10px var(--nx-color-primitive-warning);
+    background: var(--nx-color-warning);
+    box-shadow: 0 0 10px var(--nx-color-warning);
 }
 
 .nx-toast-error .nx-toast-progress {
-    background: var(--nx-color-primitive-danger);
-    box-shadow: 0 0 10px var(--nx-color-primitive-danger);
+    background: var(--nx-color-danger);
+    box-shadow: 0 0 10px var(--nx-color-danger);
 }
 
 @keyframes toast-progress-bar {
@@ -227,33 +227,33 @@
 
 /* ─── Persistent Inline Notices (Based on Toast System) ─── */
 .nx-notice {
-    background: rgb(var(--nx-color-primitive-surface) / 0.4);
+    background: rgb(var(--nx-color-surface) / 0.4);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgb(var(--nx-color-primitive-ink) / 0.05);
+    border: 1px solid rgb(var(--nx-color-ink) / 0.05);
     border-radius: 12px;
     padding: 16px 20px;
     display: flex;
     align-items: center;
     gap: 16px;
     width: 100%;
-    margin-bottom: var(--nx-sizing-semantic-spaceMd);
-    transition: all var(--nx-motion-semantic-durationBase) var(--nx-motion-semantic-easeStd);
+    margin-bottom: var(--nx-sizing-space-md);
+    transition: all var(--nx-motion-duration-base) var(--nx-motion-ease-std);
 }
 
 .nx-notice.nx-notice-warning {
-    border-color: rgb(var(--nx-color-primitive-warning) / 0.2);
-    background: rgb(var(--nx-color-primitive-warning) / 0.03);
+    border-color: rgb(var(--nx-color-warning) / 0.2);
+    background: rgb(var(--nx-color-warning) / 0.03);
 }
 
 .nx-notice.nx-notice-error {
-    border-color: rgb(var(--nx-color-primitive-danger) / 0.2);
-    background: rgb(var(--nx-color-primitive-danger) / 0.03);
+    border-color: rgb(var(--nx-color-danger) / 0.2);
+    background: rgb(var(--nx-color-danger) / 0.03);
 }
 
 .nx-notice.nx-notice-success {
-    border-color: rgb(var(--nx-color-primitive-accent) / 0.2);
-    background: rgb(var(--nx-color-primitive-accent) / 0.03);
+    border-color: rgb(var(--nx-color-accent) / 0.2);
+    background: rgb(var(--nx-color-accent) / 0.03);
 }
 
 .nx-notice.nx-notice-media {
@@ -268,12 +268,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgb(var(--nx-color-primitive-ink) / 0.03);
+    background: rgb(var(--nx-color-ink) / 0.03);
 }
 
-.nx-notice-warning .nx-notice-icon-wrapper { color: var(--nx-color-primitive-warning); background: rgb(var(--nx-color-primitive-warning) / 0.1); }
-.nx-notice-error .nx-notice-icon-wrapper { color: var(--nx-color-primitive-danger); background: rgb(var(--nx-color-primitive-danger) / 0.1); }
-.nx-notice-success .nx-notice-icon-wrapper { color: var(--nx-color-primitive-accent); background: rgb(var(--nx-color-primitive-accent) / 0.1); }
+.nx-notice-warning .nx-notice-icon-wrapper { color: var(--nx-color-warning); background: rgb(var(--nx-color-warning) / 0.1); }
+.nx-notice-error .nx-notice-icon-wrapper { color: var(--nx-color-danger); background: rgb(var(--nx-color-danger) / 0.1); }
+.nx-notice-success .nx-notice-icon-wrapper { color: var(--nx-color-accent); background: rgb(var(--nx-color-accent) / 0.1); }
 
 /* Notice Media Thumbnails */
 .nx-notice-media-thumbnail {
@@ -285,7 +285,7 @@
     background: transparent;
     align-self: flex-start;
     border-radius: 6px;
-    border: 1px solid var(--nx-color-semantic-borderDivider);
+    border: 1px solid var(--nx-color-border-divider);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -309,20 +309,20 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    font-family: var(--nx-font-semantic-mono);
+    font-family: var(--nx-font-mono);
     font-size: 9px;
     font-weight: 850;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: var(--nx-color-primitive-muted);
+    color: var(--nx-color-muted);
 }
 
-.nx-notice-warning .nx-notice-header-label { color: var(--nx-color-primitive-warning); }
+.nx-notice-warning .nx-notice-header-label { color: var(--nx-color-warning); }
 
 .nx-notice-message {
     font-size: 11px;
     font-weight: 600;
-    color: var(--nx-color-semantic-text);
+    color: var(--nx-color-text);
     line-height: 1.4;
     text-transform: uppercase;
     letter-spacing: 0.02em;

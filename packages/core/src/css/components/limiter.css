@@ -11,10 +11,10 @@
   right: 1.5px;
   bottom: 1.5px;
   padding: 12px 16px;
-  font-family: var(--nx-font-semantic-sans);
+  font-family: var(--nx-font-sans);
   font-size: 14px;
   line-height: 1.2;
-  color: var(--nx-color-semantic-text);
+  color: var(--nx-color-text);
   white-space: pre-wrap;
   word-wrap: break-word;
   pointer-events: none;
@@ -29,7 +29,7 @@
 /* Base style for inputs that use the limiter */
 .nx-input-with-limiter {
   color: transparent !important;
-  caret-color: var(--nx-color-semantic-text) !important;
+  caret-color: var(--nx-color-text) !important;
   position: relative !important;
   z-index: 2 !important;
   background: transparent !important;
@@ -37,7 +37,7 @@
 
 /* Ensure placeholder is visible */
 .nx-input-with-limiter::placeholder {
-  color: rgb(var(--nx-color-primitive-muted) / 0.4) !important;
+  color: rgb(var(--nx-color-muted) / 0.4) !important;
 }
 
 /* If the element is a textarea, we need to adjust the alignment */
@@ -54,32 +54,32 @@ textarea + .nx-input-limiter-mirror {
 }
 
 .nx-input-limiter-mirror .nx-limit-overflow {
-  color: var(--nx-color-primitive-danger) !important;
+  color: var(--nx-color-danger) !important;
   font-weight: 700 !important;
-  text-decoration: underline wavy var(--nx-color-primitive-danger) !important;
-  background: rgb(var(--nx-color-primitive-danger) / 0.15) !important;
+  text-decoration: underline wavy var(--nx-color-danger) !important;
+  background: rgb(var(--nx-color-danger) / 0.15) !important;
 }
 
 .nx-input-limiter-badge {
   position: absolute;
   top: -8px;
   right: 12px;
-  background: var(--nx-color-semantic-surface2);
+  background: var(--nx-color-surface2);
   padding: 2px 6px;
   border-radius: 4px;
-  font-family: var(--nx-font-semantic-mono);
+  font-family: var(--nx-font-mono);
   font-size: 9px;
   font-weight: 700;
-  color: var(--nx-color-primitive-muted);
-  border: 1px solid var(--nx-color-semantic-borderDivider);
+  color: var(--nx-color-muted);
+  border: 1px solid var(--nx-color-border-divider);
   z-index: 10;
   pointer-events: none;
-  transition: all var(--nx-motion-semantic-durationFast);
+  transition: all var(--nx-motion-duration-fast);
 }
 
 .nx-input-limiter-badge.nx-overlimit {
-  color: var(--nx-color-primitive-danger) !important;
-  border-color: var(--nx-color-primitive-danger) !important;
-  background: var(--nx-color-semantic-surface2) !important;
-  box-shadow: 0 0 10px rgb(var(--nx-color-primitive-danger) / 0.2);
+  color: var(--nx-color-danger) !important;
+  border-color: var(--nx-color-danger) !important;
+  background: var(--nx-color-surface2) !important;
+  box-shadow: 0 0 10px rgb(var(--nx-color-danger) / 0.2);
 }

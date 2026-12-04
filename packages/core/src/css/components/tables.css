@@ -14,14 +14,14 @@
 }
 
 .nx-table thead tr {
-  background: rgb(var(--nx-color-primitive-shadow) / 0.2);
+  background: rgb(var(--nx-color-shadow) / 0.2);
 }
 
 .nx-table th {
   padding: 14px 20px;
-  border-bottom: 1.5px solid var(--nx-color-semantic-borderDivider);
-  color: var(--nx-color-primitive-muted);
-  font-family: var(--nx-font-semantic-mono);
+  border-bottom: 1.5px solid var(--nx-color-border-divider);
+  color: var(--nx-color-muted);
+  font-family: var(--nx-font-mono);
   font-size: 10px;
   font-weight: 850;
   text-transform: uppercase;
@@ -31,27 +31,27 @@
 
 .nx-table td {
   padding: 12px 20px;
-  color: var(--nx-color-semantic-text);
+  color: var(--nx-color-text);
   font-size: 14px;
-  border-bottom: 1px solid var(--nx-color-semantic-borderDivider);
-  transition: background var(--nx-motion-semantic-durationFast) var(--nx-motion-semantic-easeStd);
+  border-bottom: 1px solid var(--nx-color-border-divider);
+  transition: background var(--nx-motion-duration-fast) var(--nx-motion-ease-std);
   vertical-align: middle;
   height: 64px;
 }
 
 /* Base row style */
 .nx-neon-row {
-  transition: all var(--nx-motion-semantic-durationFast) var(--nx-motion-semantic-easeStd);
+  transition: all var(--nx-motion-duration-fast) var(--nx-motion-ease-std);
 }
 
 .nx-neon-row:hover {
-  background: rgb(var(--nx-color-primitive-shadow) / 0.25);
+  background: rgb(var(--nx-color-shadow) / 0.25);
 }
 
 /* Use a simple left border on the first cell for the kinetic accent */
 .nx-neon-row td:first-child {
-  border-left: 0 solid var(--nx-color-primitive-accent);
-  transition: border-width var(--nx-motion-semantic-durationFast) var(--nx-motion-semantic-easeStd);
+  border-left: 0 solid var(--nx-color-accent);
+  transition: border-width var(--nx-motion-duration-fast) var(--nx-motion-ease-std);
 }
 
 .nx-neon-row:hover td:first-child {
@@ -75,10 +75,10 @@
 
 /* Table Index Styling */
 .nx-table-index-text {
-  font-family: var(--nx-font-semantic-mono);
+  font-family: var(--nx-font-mono);
   font-size: 10px;
   font-weight: 800;
-  color: var(--nx-color-primitive-accent);
+  color: var(--nx-color-accent);
   opacity: 0.4;
   letter-spacing: 0.05em;
 }
@@ -99,22 +99,22 @@
 /* Inputs Ghost Premium */
 .nx-edit-input-glow, .nx-edit-select-glow {
   width: 100%;
-  background: rgb(var(--nx-color-primitive-accent) / 0.05) !important;
-  border: 1px solid rgb(var(--nx-color-primitive-accent) / 0.2) !important;
+  background: rgb(var(--nx-color-accent) / 0.05) !important;
+  border: 1px solid rgb(var(--nx-color-accent) / 0.2) !important;
   border-radius: 6px;
-  color: var(--nx-color-primitive-accent);
-  font-family: var(--nx-font-semantic-sans);
+  color: var(--nx-color-accent);
+  font-family: var(--nx-font-sans);
   font-size: 0.85rem;
   font-weight: 500;
   height: 32px;
   padding: 0 10px;
-  transition: all var(--nx-motion-semantic-durationFast) var(--nx-motion-semantic-easeStd);
+  transition: all var(--nx-motion-duration-fast) var(--nx-motion-ease-std);
 }
 
 .nx-edit-input-glow:focus, .nx-edit-select-glow:focus {
-  background: rgb(var(--nx-color-primitive-accent) / 0.1) !important;
-  border-color: var(--nx-color-primitive-accent) !important;
-  box-shadow: 0 0 10px rgb(var(--nx-color-primitive-accent) / 0.15);
+  background: rgb(var(--nx-color-accent) / 0.1) !important;
+  border-color: var(--nx-color-accent) !important;
+  box-shadow: 0 0 10px rgb(var(--nx-color-accent) / 0.15);
 }
 
 .nx-edit-select-glow {
@@ -129,28 +129,28 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgb(var(--nx-color-primitive-danger) / 0.08);
+  background: rgb(var(--nx-color-danger) / 0.08);
   padding: 4px 4px 4px 14px;
   border-radius: 10px;
-  border: 1px solid rgb(var(--nx-color-primitive-danger) / 0.2);
-  animation: fadeIn var(--nx-motion-semantic-durationFast) var(--nx-motion-semantic-easeStd);
+  border: 1px solid rgb(var(--nx-color-danger) / 0.2);
+  animation: fadeIn var(--nx-motion-duration-fast) var(--nx-motion-ease-std);
 }
 
 .nx-confirm-text {
-  font-family: var(--nx-font-semantic-mono);
+  font-family: var(--nx-font-mono);
   font-size: 0.7rem;
   font-weight: 800;
-  color: var(--nx-color-primitive-danger);
+  color: var(--nx-color-danger);
   letter-spacing: 0.05em;
 }
 
 /* Estados de Fila */
 .nx-row-editing {
-  background: rgb(var(--nx-color-primitive-accent) / 0.03) !important;
-  border-left: 3px solid var(--nx-color-primitive-accent) !important;
+  background: rgb(var(--nx-color-accent) / 0.03) !important;
+  border-left: 3px solid var(--nx-color-accent) !important;
 }
 
 .nx-row-confirming {
-  background: rgb(var(--nx-color-primitive-danger) / 0.03) !important;
-  border-left: 3px solid var(--nx-color-primitive-danger) !important;
+  background: rgb(var(--nx-color-danger) / 0.03) !important;
+  border-left: 3px solid var(--nx-color-danger) !important;
 }
