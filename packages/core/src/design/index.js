@@ -1,7 +1,4 @@
-import {
-  readExperienceArtifact,
-  validateExperienceArtifact
-} from "../experience/index.js";
+import { validateExperienceArtifact } from "../experience/index.js";
 
 const ELEMENT_TYPES = new Set(["group", "text", "input", "search", "select", "button", "image", "divider", "list"]);
 
@@ -71,7 +68,7 @@ function translateElement(element, path, diagnostics) {
   }
 }
 
-function translateRegion(region, screenId, path, diagnostics) {
+function translateRegion(region, path, diagnostics) {
   return {
     id: region.id,
     role: region.role,
@@ -100,7 +97,6 @@ export function translateDesignToExperience(source, { designSchema, experienceSc
   if (!designSchema || typeof designSchema !== "object") {
     return { valid: false, artifact: null, errors: [{ code: "DESIGN_SCHEMA_REQUIRED", path: "", message: "A Design Source JSON Schema is required." }], diagnostics };
   }
-  const { validateProjectConventions: _unused } = {};
   // The Core schema validator is reused via Experience Artifact validation for the output.
   const designValidation = validateAgainstSchema(design, designSchema);
   if (!designValidation.valid) {
@@ -119,7 +115,7 @@ export function translateDesignToExperience(source, { designSchema, experienceSc
       name: screen.name,
       role: screen.role,
       regions: screen.regions.map((region, regionIndex) =>
-        translateRegion(region, screen.id, `/screens/${screenIndex}/regions/${regionIndex}`, diagnostics)),
+        translateRegion(region, `/screens/${screenIndex}/regions/${regionIndex}`, diagnostics)),
       states: screen.states,
       ...(screen.visual ? { visual: screen.visual } : {})
     })),
@@ -164,7 +160,7 @@ export function translateDesignToExperience(source, { designSchema, experienceSc
 // Kept local to avoid making the design translator depend on a third-party validator.
 function validateAgainstSchema(value, schema) {
   const errors = [];
-  const pointer = (path, key) => `${path}/${String(key).replace(/~/g, "~0").replace(/\\//g, "~1")}`;
+  const pointer = (path, key) => `${path}/${String(key).replaceAll("~", "~0").replaceAll("/", "~1")}`;
   const resolve = (root, ref) => ref.startsWith("#/")
     ? ref.slice(2).split("/").reduce((node, part) => node?.[part.replace(/~1/g, "/").replace(/~0/g, "~")], root)
     : undefined;

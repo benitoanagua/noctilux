@@ -4,7 +4,7 @@ function integrationSource(target, flowId, stateId) {
   const flow = JSON.stringify(flowId);
   const state = JSON.stringify(stateId);
   const templates = {
-    react: `import { ExperienceRenderer } from "noctilux-react";\n\nexport function GeneratedExperience({ experience, currentStateId = ${state}, collections = {}, fieldValues = {}, mediaSources = {}, onAction, onFieldChange }) {\n  return <ExperienceRenderer artifact={experience} flowId={${flow}} currentStateId={currentStateId} collections={collections} fieldValues={fieldValues} mediaSources={mediaSources} onAction={onAction} onFieldChange={onFieldChange} />;\n}\n`,
+    react: `import { ExperienceRenderer } from "@noctilux/react";\n\nexport function GeneratedExperience({ experience, currentStateId = ${state}, collections = {}, fieldValues = {}, mediaSources = {}, onAction, onFieldChange }) {\n  return <ExperienceRenderer artifact={experience} flowId={${flow}} currentStateId={currentStateId} collections={collections} fieldValues={fieldValues} mediaSources={mediaSources} onAction={onAction} onFieldChange={onFieldChange} />;\n}\n`,
     django: `# views.py: pass these values in the template context.\nexperience_context = {\n    "experience": experience,\n    "flow_id": ${flow},\n    "current_state_id": ${state},\n    "project_conventions": project_conventions,\n    "collections": collections,\n    "field_values": field_values,\n    "media_sources": media_sources,\n}\n\n# template.html\n{% load noctilux %}\n{% noctilux_experience experience flow_id current_state_id project_conventions collections field_values media_sources %}\n`,
     laravel: `{{-- Pass the host-owned values from your controller. --}}\n@noctiluxExperience($experience, ${flow}, ${state}, $projectConventions, $collections, $fieldValues, $mediaSources)\n`,
     rails: `<%= noctilux_experience(\n  @experience,\n  flow_id: ${flow},\n  current_state_id: ${state},\n  project_conventions: @project_conventions,\n  collections: @collections,\n  field_values: @field_values,\n  media_sources: @media_sources\n) %>\n`,
@@ -31,7 +31,6 @@ export function generateExperienceScaffold({ artifact, target, flowId, currentSt
   if (!state) return { valid: false, files: [], errors: [{ code: "STATE_NOT_FOUND", path: "/flows", message: "Flow has no initial state to scaffold." }], diagnostics: [] };
   const prettyArtifact = `${JSON.stringify(artifact, null, 2)}\n`;
   const source = integrationSource(target, flow.id, state.id);
-  const extension = { react: "tsx", django: "md", laravel: "blade.php", rails: "html.erb", phoenix: "ex" }[target];
   const filename = { react: "Experience.tsx", django: "integration.md", laravel: "experience.blade.php", rails: "experience.html.erb", phoenix: "experience.ex" }[target];
   const manifest = {
     generator: "noctilux-core",
