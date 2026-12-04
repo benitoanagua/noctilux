@@ -143,7 +143,7 @@ public sealed class NoctiluxExperienceRenderer : ComponentBase
         var kind = ReadString(element, "kind");
         var label = ReadString(element, "label");
         if (string.IsNullOrEmpty(label)) label = ReadString(element, "description");
-        JsonElement? itemValue = item is { } row && TryProperty(row, id, out var property) ? property : null;
+        JsonElement? itemValue = item is { } itemRecord && TryProperty(itemRecord, id, out var property) ? property : null;
         switch (kind)
         {
             case "text":

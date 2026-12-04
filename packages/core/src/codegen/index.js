@@ -4,7 +4,7 @@ function integrationSource(target, flowId, stateId) {
   const flow = JSON.stringify(flowId), state = JSON.stringify(stateId);
   if (target === "react") return `import { ExperienceRenderer } from "@noctilux/react";\n\nexport function GeneratedExperience({ experience, currentStateId = ${state}, collections = {}, fieldValues = {}, mediaSources = {}, onAction, onFieldChange }) {\n  return <ExperienceRenderer artifact={experience} flowId={${flow}} currentStateId={currentStateId} collections={collections} fieldValues={fieldValues} mediaSources={mediaSources} onAction={onAction} onFieldChange={onFieldChange} />;\n}\n`;
   if (target === "flutter") return [
-    "import 'package:flutter/material_ui.dart';",
+    "import 'package:material_ui/material_ui.dart';",
     "import 'package:noctilux_tokens/noctilux_experience.dart';",
     "",
     "class GeneratedExperience extends StatelessWidget {",
