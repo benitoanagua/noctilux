@@ -39,6 +39,21 @@ if (!validation.valid) {
 }
 ```
 
+
+- `validateProjectConventions(conventions, schema)`: validates the optional, versioned project conventions document.
+- `resolveSurfaceVisual({ surface, projectConventions })`: resolves supported visual values with fixed precedence: Noctilux defaults, then project conventions, then surface-level experience declarations. It returns both resolved values and their source.
+- `resolveExperienceVisuals({ artifact, projectConventions })`: resolves the visual conventions for every surface in an artifact.
+
+## Project conventions v1.0.0
+
+The project conventions document is separate from an experience artifact and may be shared by multiple experiences. Its schema is published as `noctilux/project-conventions.schema` and defined in `src/contracts/project-conventions.schema.json`.
+
+Only the existing visual vocabulary is supported in v1.0.0: `density`, `emphasis` and `token_refs`. Scalar values use nearest-layer-wins precedence. Arrays replace the previous array; they are never concatenated. The Core baseline supplies `density: "comfortable"`; project values refine it, and a surface's explicit `visual` values take final precedence.
+
+The resolver does not accept alternate themes, arbitrary token values, runtime target overrides or UX behavior settings. Target adapters may translate resolved values into native implementation details, but may not redefine Noctilux identity. The resolver is pure and does not mutate the artifact or project conventions.
+
+Example project document: `examples/project/noctilux.conventions.json`.
+
 ## Transition semantics
 
 The resolver is a pure decision function. It does not execute action handlers, emit signals, mutate the artifact, own current state, access networks or implement application business rules.
