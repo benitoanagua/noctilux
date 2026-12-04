@@ -337,7 +337,7 @@ function emitCompose() {
   kt.push("  }", "");
 
   kt.push("  object Shadow {");
-  for (const [level, ltokens] of Object.entries(tokens.shadows)) {
+  for (const [level, ltokens] of Object.entries(tokens.shadow)) {
     kt.push("    object " + levelName(level) + " {");
     for (const [name, token] of Object.entries(ltokens)) {
       const value = resolveShadow(tokenValue(token));
