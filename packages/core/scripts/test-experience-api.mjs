@@ -6,10 +6,14 @@ import {
   normalizeExperienceArtifact,
   readExperienceArtifact,
   resolveTransition,
-  validateExperienceArtifact
+  resolveExperienceVisuals,
+  resolveSurfaceVisual,
+  validateExperienceArtifact,
+  validateProjectConventions
 } from "../src/experience/index.js";
 
 const schema = JSON.parse(fs.readFileSync("src/contracts/experience.schema.json", "utf8"));
+const projectConventionsSchema = JSON.parse(fs.readFileSync("src/contracts/project-conventions.schema.json", "utf8"));
 const source = fs.readFileSync("../../examples/experience/product-management.json", "utf8");
 const artifact = readExperienceArtifact(source);
 const flow = artifact.flows[0];
@@ -102,5 +106,35 @@ const normalized = normalizeExperienceArtifact(artifact);
 assert.equal(JSON.stringify(artifact), before, "normalization does not mutate its input");
 assert.deepEqual(Object.keys(normalized), [...Object.keys(normalized)].sort());
 assert.deepEqual(normalized.surfaces.map((surface) => surface.id), artifact.surfaces.map((surface) => surface.id));
+
+
+const projectConventions = {
+  schema_version: "1.0.0",
+  visual: { density: "compact", emphasis: "primary", token_refs: ["color.brand"] }
+};
+assert.equal(validateProjectConventions(projectConventions, projectConventionsSchema).valid, true);
+assert.ok(validateProjectConventions({ ...projectConventions, theme: "alternate" }, projectConventionsSchema)
+  .errors.some((error) => error.code === "ADDITIONAL_PROPERTY"));
+
+const surfaceOverrides = {
+  ...artifact.surfaces[0],
+  visual: { emphasis: "subtle", token_refs: ["color.surface"] }
+};
+const resolvedVisual = resolveSurfaceVisual({ surface: surfaceOverrides, projectConventions });
+assert.deepEqual(resolvedVisual, {
+  visual: { density: "compact", emphasis: "subtle", token_refs: ["color.surface"] },
+  sources: { density: "project", emphasis: "experience", token_refs: "experience" }
+});
+assert.deepEqual(resolveSurfaceVisual({ surface: { id: "minimal-surface" } }), {
+  visual: { density: "comfortable" },
+  sources: { density: "noctilux" }
+});
+assert.deepEqual(resolveExperienceVisuals({ artifact, projectConventions })["product-list"].visual,
+  { density: "comfortable", emphasis: "primary", token_refs: ["color.brand"] });
+assert.throws(() => resolveSurfaceVisual({
+  surface: { id: "invalid-surface", visual: { theme: "other-identity" } }
+}), /Unsupported visual convention/);
+assert.throws(() => resolveSurfaceVisual({ surface: null }), /surface object is required/);
+assert.deepEqual(projectConventions.visual.token_refs, ["color.brand"], "resolution does not mutate project conventions");
 
 console.log("✔ Experience API: v0.2 parsing, schema/reference validation, reachability, transition resolution and normalization");
