@@ -8,3 +8,7 @@ deps/
 # Generados por el build de Noctilux Core (no versionar)
 packages/core/dist/
 .tmp/
+
+# Build/generación output de adaptadores y targets (no versionar; se regeneran con npm run build / npm run generate-tokens)
+packages/react/dist/
+packages/tokens/targets/compose/
