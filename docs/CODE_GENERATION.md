@@ -1,47 +1,27 @@
 # Experience integration code generation
 
-The Core code generator creates **framework integration scaffolding** from a validated Experience Artifact. It does not generate a complete application or invent business behavior.
+The Core generator creates target-native integration scaffolds from a validated Experience Artifact. It does not generate a complete application or invent business behavior.
 
-Supported targets:
+## Accepted target names
 
-- React
-- Django
-- Laravel
-- Rails
-- Phoenix LiveView
+The public target identifiers are:
 
-## API
+| Identifier | Target | Scope |
+|---|---|---|
+| `flutter-desktop` | Flutter / Dart | Desktop only |
+| `compose-android` | Kotlin / Jetpack Compose | Android only |
+| `uno-wasm` | Uno Platform / .NET / C# | WebAssembly |
 
-```js
-import { generateExperienceScaffold } from "noctilux/codegen";
+These identifiers are the accepted architecture. They must not be treated as implemented until each target has a renderer, generated scaffold, target-specific tests and shared conformance coverage.
 
-const result = generateExperienceScaffold({
-  artifact,
-  target: "django",
-  flowId: "inspect-product"
-});
+## API direction
 
-if (result.valid) {
-  for (const file of result.files) {
-    // Write file.path and file.content in the host tool or application.
-  }
-}
-```
+The Core API will expose `generateExperienceScaffold({ artifact, target, flowId, currentStateId })` for the three identifiers above. The generator validates target identifiers and emits a target-specific entry point plus the canonical artifact and a manifest of host responsibilities.
 
-Each scaffold includes the artifact JSON, a framework-specific integration entry, a generation manifest and a README describing the remaining host responsibilities. The API returns diagnostics, including `HOST_BEHAVIOR_REQUIRED`.
+## Deliberately unsupported targets
 
-## CLI
-
-```sh
-noctilux generate experience.json --target react --output generated/react
-noctilux generate experience.json --target django --output generated/django
-noctilux generate experience.json --target laravel --output generated/laravel
-noctilux generate experience.json --target rails --output generated/rails
-noctilux generate experience.json --target phoenix --output generated/phoenix
-```
-
-Existing output files are protected. Use `--force` only when intentionally replacing them.
+React is legacy during migration. Phoenix, Django, Laravel, Rails and standalone Blazor are not supported targets. Do not add new scaffolds or compatibility aliases for these targets.
 
 ## Deliberate boundary
 
-Generated code wires the artifact to the target materializer. The consuming application must still implement current-state lifecycle, event handling, data fetching, authorization, domain validation and persistence. The generator never creates fake handlers, mock persistence or fallback transitions. Unsupported semantics must remain diagnosable and must not be silently reinterpreted.
+Renderers materialize supported Experience Artifact elements and declared presentation states. They do not execute business operations or change the current state. Unsupported target semantics are reported explicitly. The consuming application validates the canonical artifact, owns data and permissions, handles callbacks and decides when to advance state.
