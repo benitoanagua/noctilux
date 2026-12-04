@@ -84,7 +84,7 @@ ExperienceRenderResult translateExperienceToFlutter({
     final visual = <String, dynamic>{'density': 'comfortable', ...projectVisual,
       ...Map<String, dynamic>.from(surface['visual'] as Map? ?? const {})};
     final density = visual['density'];
-    final padding = density == 'compact' ? NoctiluxSizingSemantic.spaceSm : density == 'spacious' ? NoctiluxSizingSemantic.spaceXl : NoctiluxSizingSemantic.spaceMd;
+    final padding = density == 'compact' ? NoctiluxSizingSemantic.spaceSm.toDouble() : density == 'spacious' ? NoctiluxSizingSemantic.spaceXl.toDouble() : NoctiluxSizingSemantic.spaceMd.toDouble();
     final stateKind = presentationState['kind']?.toString() ?? 'custom';
     if (surface['role'] == 'dialog' || surface['role'] == 'overlay') {
       diagnostics.add(ExperienceDiagnostic('SURFACE_INTERACTION_UNSUPPORTED', surfaceId, 'Dialog and overlay roles require host-managed route and focus behavior.'));
@@ -121,7 +121,7 @@ ExperienceRenderResult translateExperienceToFlutter({
       container: true,
       label: surface['name']?.toString(),
       liveRegion: stateKind == 'loading' || stateKind == 'error',
-      child: Card(color: NoctiluxColorComponent.cardSurface, elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(NoctiluxSizingSemantic.radiusLg)), child: Padding(padding: EdgeInsets.all(padding), child: Column(
+      child: Card(color: NoctiluxColorComponent.cardSurface, elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(NoctiluxSizingSemantic.radius.toDouble()Lg.toDouble())), child: Padding(padding: EdgeInsets.all(padding), child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [notice, ...regions],
       ))),
@@ -174,9 +174,9 @@ Widget _renderElement(
           prefixIcon: purpose == 'search' ? const Icon(Icons.search) : null,
           filled: true,
           fillColor: NoctiluxColorComponent.inputBg,
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(NoctiluxSizingSemantic.radius)),
-          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(NoctiluxSizingSemantic.radius), borderSide: BorderSide(color: NoctiluxColorComponent.inputBorder, width: NoctiluxSizingSemantic.borderWidthControl)),
-          focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(NoctiluxSizingSemantic.radius), borderSide: BorderSide(color: NoctiluxColorComponent.inputFocusRing, width: NoctiluxSizingSemantic.borderWidthControl)),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(NoctiluxSizingSemantic.radius.toDouble())),
+          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(NoctiluxSizingSemantic.radius.toDouble()), borderSide: BorderSide(color: NoctiluxColorComponent.inputBorder, width: NoctiluxSizingSemantic.borderWidthControl.toDouble())),
+          focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(NoctiluxSizingSemantic.radius.toDouble()), borderSide: BorderSide(color: NoctiluxColorComponent.inputFocusRing, width: NoctiluxSizingSemantic.borderWidthControl.toDouble())),
         ),
       );
     case 'action':
@@ -193,8 +193,8 @@ Widget _renderElement(
         style: FilledButton.styleFrom(
           backgroundColor: NoctiluxColorComponent.buttonPrimaryBg,
           foregroundColor: NoctiluxColorComponent.buttonPrimaryText,
-          padding: EdgeInsets.symmetric(horizontal: NoctiluxSizingSemantic.spaceLg, vertical: NoctiluxSizingSemantic.spaceSm),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(NoctiluxSizingSemantic.radius)),
+          padding: EdgeInsets.symmetric(horizontal: NoctiluxSizingSemantic.spaceLg.toDouble(), vertical: NoctiluxSizingSemantic.spaceSm.toDouble()),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(NoctiluxSizingSemantic.radius.toDouble())),
         ),
         onPressed: onAction == null ? null : () => onAction(ExperienceActionEvent(actionId: id, transition: resolvedTransition, item: item)),
         child: Text(label, style: TextStyle(fontFamily: NoctiluxFontSemantic.sans.first)),
@@ -202,7 +202,7 @@ Widget _renderElement(
     case 'collection':
       final values = collections[id] ?? const <ExperienceRecord>[];
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: values.map((row) =>
-        Card(color: NoctiluxColorComponent.cardSurface, elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(NoctiluxSizingSemantic.radius)), child: Padding(padding: EdgeInsets.all(NoctiluxSizingSemantic.spaceSm), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch,
+        Card(color: NoctiluxColorComponent.cardSurface, elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(NoctiluxSizingSemantic.radius.toDouble())), child: Padding(padding: EdgeInsets.all(NoctiluxSizingSemantic.spaceSm.toDouble()), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch,
           children: (element['item_template'] as List? ?? const []).whereType<Map>().map((child) =>
             _renderElement(Map<String, dynamic>.from(child), diagnostics, available, transitions, currentStateId, collections, fieldValues, mediaSources, onAction, onFieldChange, row)).toList())))).toList());
     case 'media':
