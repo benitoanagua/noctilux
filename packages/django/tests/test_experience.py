@@ -6,10 +6,10 @@ from noctilux_django.experience import render_experience
 
 
 ARTIFACT = json.loads(
-    (Path(__file__).resolve().parents[2] / "examples/experience/product-management.json").read_text()
+    (Path(__file__).resolve().parents[3] / "examples/experience/product-management.json").read_text()
 )
 CONVENTIONS = json.loads(
-    (Path(__file__).resolve().parents[2] / "examples/project/noctilux.conventions.json").read_text()
+    (Path(__file__).resolve().parents[3] / "examples/project/noctilux.conventions.json").read_text()
 )
 
 
