@@ -33,12 +33,6 @@ await build({
   external: ["react", "noctilux"]
 });
 const { Button, Badge, Toggle, Progress, StatCard, EmptyState, Avatar, Modal } = await import(pathToFileURL(process.cwd() + "/" + output).href);
-const reactNodeModules = process.cwd() + "/../react/node_modules";
-let linkedReactDependencies = false;
-if (!fs.existsSync(reactNodeModules)) {
-  fs.symlinkSync(process.cwd() + "/node_modules", reactNodeModules, "junction");
-  linkedReactDependencies = true;
-}
 const reactEsmPath = process.cwd() + "/../react/dist/index.js";
 const reactCjsPath = process.cwd() + "/../react/dist/index.cjs";
 const reactTypesPath = process.cwd() + "/../react/dist/index.d.ts";
@@ -59,6 +53,13 @@ assert.equal(packed.status, 0, packed.stderr || "React package dry-run pack succ
 const packedFiles = JSON.parse(packed.stdout)[0].files.map((file) => file.path);
 for (const file of ["dist/index.js", "dist/index.cjs", "dist/index.d.ts"]) {
   assert.ok(packedFiles.includes(file), "React package archive includes " + file);
+}
+
+const reactNodeModules = process.cwd() + "/../react/node_modules";
+let linkedReactDependencies = false;
+if (!fs.existsSync(reactNodeModules)) {
+  fs.symlinkSync(process.cwd() + "/node_modules", reactNodeModules, "junction");
+  linkedReactDependencies = true;
 }
 const packagedEsm = await import(pathToFileURL(reactEsmPath).href);
 assert.equal(typeof packagedEsm.Modal, "function", "React ESM package exports Modal");
