@@ -1,66 +1,40 @@
 # Experience translation and target support
 
-Noctilux separates the portable Experience Artifact v0.2.0 from target-specific materialization. Translators preserve the artifact's intent and state-machine contract; renderers materialize one selected flow state. Neither layer executes application business logic.
+Noctilux separates the portable Experience Artifact v0.2.0 from target-specific materialization. Translators preserve artifact intent and state-machine contracts; renderers materialize a selected flow state. Neither layer executes application business logic.
 
-## Implemented translation pipeline
+The accepted platform architecture is defined in [Platform Architecture Decision](PLATFORM_ARCHITECTURE.md).
 
-### Design Source → Experience Artifact
+## First-class targets
 
-The Core package accepts normalized Design Source v1.0.0 and translates it into the canonical Experience Artifact v0.2.0:
+| Target | Technology | Scope | Migration status |
+|---|---|---|---|
+| Desktop | Flutter / Dart | Windows, macOS, Linux | Existing renderer work must be constrained and verified for desktop |
+| Android | Kotlin / Jetpack Compose | Android only | Native token target exists; Experience renderer is required |
+| WebAssembly | Uno Platform / .NET / C# | Uno WASM | New native Uno renderer is required |
 
-- API: `translateDesignToExperience(options)`
-- Contract: `packages/core/src/contracts/design-source.schema.json`
-- Reference input: `examples/design/product-management.json`
-- Guide: [Design Source → Experience Artifact](DESIGN_TO_ARTIFACT.md)
+React is legacy during migration, not a first-class target. Phoenix LiveView, Django, Laravel, Rails and standalone Blazor are not supported targets. Do not add new features or scaffolds for them.
 
-This is a normalized, tool-agnostic interchange contract, not a native Figma, Sketch or Penpot importer. Unsupported design elements produce diagnostics; the translator does not infer missing journeys, operations, permissions or data bindings.
+## Core contract
 
-### Experience → framework scaffold
+The canonical Experience Artifact remains platform-neutral. Shared behavior includes schema validation, flow and transition semantics, presentation-state resolution, token references and structured diagnostics.
 
-The Core package also provides `generateExperienceScaffold({ artifact, target, flowId, currentStateId })` for `react`, `django`, `laravel`, `phoenix` and `rails`. It emits integration scaffolding, not generated business logic or a complete application. The selected artifact, flow and state remain the source of truth.
+Each renderer must:
+- Consume the canonical Experience Artifact, not a target-specific fork.
+- Render only declared surfaces, regions, elements and states.
+- Expose declared actions to the host without executing business operations.
+- Report unsupported semantics explicitly.
+- Pass the shared target conformance fixtures.
 
-## Implemented renderers
+## Native implementation boundaries
 
-All five targets have an Experience Artifact v0.2.0 materializer and target-specific tests.
+- **Flutter Desktop:** Flutter widgets and desktop-native keyboard, focus, window, navigation and accessibility behavior. Do not advertise Android, iOS or web support.
+- **Compose Android:** Jetpack Compose and Android-native lifecycle, navigation, system back, touch and accessibility behavior. Do not advertise desktop or iOS support.
+- **Uno Platform WASM:** Uno controls and XAML-oriented native composition compiled to WebAssembly. This is not Blazor and must not use a Razor component renderer as its UI implementation.
 
-| Target | Public API | Tests |
-|---|---|---|
-| React | `translateExperienceToReact(options)`, `ExperienceRenderer(options)` | `packages/react` |
-| Django | `noctilux_django.render_experience(...)`, `{% noctilux_experience ... %}` | `packages/django/tests/test_experience.py` |
-| Laravel | `ExperienceRenderer::render(...)`, `ExperienceRenderer::toHtml(...)`, Blade directive | `packages/laravel/tests/ExperienceRendererTest.php` |
-| Phoenix LiveView | `Noctilux.Experience.render/4`, `Noctilux.Experience.to_html/4` | `packages/phoenix/test/noctilux/experience_test.exs` |
-| Rails | `Noctilux::Rails::ExperienceRenderer.render(...)`, view helper | `packages/rails/test/experience_renderer_test.rb` |
+## Token generation
 
-## Shared materialization contract
-
-The renderers implement these common behaviors:
-
-- Validate the v0.2.0 artifact and cross-references before rendering.
-- Render only surfaces declared by the selected experience state's `presentation`.
-- Render only actions with a declared outgoing transition from the selected state.
-- Preserve transition IDs and target state IDs as data attributes; the host handles the event and state update.
-- Receive collection records, field values and media sources from the host application.
-- Escape rendered content and host-provided values.
-- Apply Noctilux defaults → project conventions → surface-level visual precedence.
-- Return validation errors separately from non-fatal diagnostics.
-- Report missing media, invalid collection rows and unsupported host-specific behavior instead of inventing fallbacks.
-
-The element mapping is consistent across targets: `group` → group container, `text` → text span, `field` → labelled input, `collection` → list, `action` → state-aware button, `media` → image or unresolved placeholder, and `separator` → horizontal rule.
-
-## Known capability boundaries
-
-The current shared materialization contract does not make every host-specific interaction portable. Dialog/overlay focus management, overlay positioning and `collapse-secondary` responsive behavior require framework-owned behavior and are reported as diagnostics by the renderers. Region layout modes and responsive modes must be checked against each target's current mapping before relying on identical pixel-level output.
-
-The framework renderers currently maintain target-local validation/materialization code. They have matching behavioral tests, but are not yet generated from one shared cross-language implementation. Future parity work should promote shared fixtures and assertions into a language-neutral conformance suite and prevent semantic drift between adapters.
+`packages/tokens/tokens.json` remains the canonical DTCG source of truth during migration. Native outputs are required for Flutter/Dart, Kotlin/Compose and .NET/Uno. CSS, Tailwind and React outputs are legacy compatibility outputs and must not define the future runtime architecture. Retire them only after their public exports and consumers have been inventoried and a migration plan is documented.
 
 ## Application boundaries
 
-Every target leaves these responsibilities to the consuming application:
-
-- Loading and binding application data.
-- Validating user input and enforcing authorization.
-- Executing action operations and signals.
-- Owning current state and transition timing.
-- Routing, persistence, network access and domain behavior.
-
-No renderer may invent a fallback transition, infer business rules or silently discard unsupported semantics.
+Every target leaves data loading and binding, input validation, authorization, action execution, state lifecycle, routing decisions, persistence and domain behavior to the consuming application. No renderer may invent a fallback transition or silently discard unsupported semantics.
