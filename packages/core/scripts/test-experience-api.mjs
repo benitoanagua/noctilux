@@ -52,7 +52,7 @@ ambiguous.flows[0].transitions.push({
   id: "duplicate-open-transition",
   from_state_id: "browsing",
   trigger: { type: "action", action_id: "open-product" },
-  to_state_id: "products-error"
+  to_state_id: "load-failed"
 });
 assert.ok(validateExperienceArtifact(ambiguous, schema).errors.some((error) => error.code === "AMBIGUOUS_TRANSITION"));
 assert.equal(resolveTransition({
@@ -62,7 +62,7 @@ assert.equal(resolveTransition({
 }).status, "ambiguous");
 
 assert.deepEqual(getAvailableActions(flow, "browsing"), ["open-product"]);
-assert.deepEqual(getAvailableActions(flow, "products-error"), ["retry-products"]);
+assert.deepEqual(getAvailableActions(flow, "load-failed"), ["retry-products"]);
 assert.deepEqual(getAvailableActions(flow, "no-products"), []);
 
 assert.deepEqual(resolveTransition({
