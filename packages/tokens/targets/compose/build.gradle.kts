@@ -20,7 +20,6 @@ android {
         jvmTarget = "17"
     }
 
-    sourceSets["main"].java.srcDir(".")
 }
 
 dependencies {
