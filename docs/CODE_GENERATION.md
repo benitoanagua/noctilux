@@ -2,11 +2,15 @@
 
 The Core generator creates target-native integration scaffolds from a validated Experience Artifact. It does not generate a complete application or invent business behavior.
 
-## Supported targets
+## Accepted targets
 
-- React — state-aware Experience renderer.
-- Flutter — native Dart/Flutter Experience renderer.
-- Blazor WebAssembly — native Blazor component renderer.
+| CLI target | Technology | Generated entry |
+|---|---|---|
+| `flutter-desktop` | Flutter / Dart | `lib/generated_experience.dart` |
+| `compose-android` | Kotlin / Jetpack Compose | `src/main/kotlin/generated/GeneratedExperience.kt` |
+| `uno-wasm` | Uno Platform / .NET / C# | `GeneratedExperience.cs` |
+
+These are the only supported target identifiers. React is legacy during migration. Phoenix, Django, Laravel, Rails and standalone Blazor are unsupported.
 
 ## API
 
@@ -15,23 +19,23 @@ import { generateExperienceScaffold } from "noctilux/codegen";
 
 const result = generateExperienceScaffold({
   artifact,
-  target: "flutter",
+  target: "compose-android",
   flowId: "inspect-product"
 });
 ```
 
-Each scaffold includes the artifact JSON, a target-specific entry file, a generation manifest and a README describing host responsibilities. All targets report `HOST_BEHAVIOR_REQUIRED`: state lifecycle, events, data fetching, validation, authorization and persistence remain application-owned.
+Each scaffold includes the canonical artifact, a target-specific entry file, a generation manifest and a README describing host responsibilities. The generator reports `HOST_BEHAVIOR_REQUIRED`: state lifecycle, events, data fetching, validation, authorization and persistence remain application-owned.
 
 ## CLI
 
 ```sh
-noctilux generate experience.json --target react --output generated/react
-noctilux generate experience.json --target flutter --output generated/flutter
-noctilux generate experience.json --target blazor --output generated/blazor
+noctilux generate experience.json --target flutter-desktop --output generated/flutter
+noctilux generate experience.json --target compose-android --output generated/android
+noctilux generate experience.json --target uno-wasm --output generated/uno
 ```
 
-Existing output files are protected. Use `--force` only when intentionally replacing them.
+The generator refuses to overwrite existing files unless `--force` is supplied.
 
 ## Deliberate boundary
 
-Renderers materialize supported Experience Artifact elements and declared state transitions; they do not execute business operations or change the current state. Unsupported target semantics are reported explicitly. The consuming application validates the canonical artifact, owns data and permissions, handles callbacks and decides when to advance state.
+Renderers materialize supported Experience Artifact elements and declared presentation states. They do not execute business operations or change the current state. Unsupported target semantics are reported explicitly. The consuming application validates the canonical artifact, owns data and permissions, handles callbacks and decides when to advance state.
