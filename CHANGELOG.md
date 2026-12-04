@@ -4,15 +4,14 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/), y este proyecto adhiere a [Versionado Semántico](https://semver.org/es/spec/v2.0.0.html) para el paquete core.
 
-Noctilux maneja tres esquemas de versión independientes (paquete, contrato de reglas, schema del artefacto). Véase `docs/VERSIONING.md`.
+Noctilux mantiene cuatro contratos versionados independientes (paquete Core, reglas de composición, Experience Artifact y convenciones de proyecto), además de versiones propias por adaptador. Véase `docs/VERSIONING.md`.
 
 ## [Unreleased]
 
 ### Añadido
+- Adaptador MCP `@noctilux/mcp` con servidor stdio y herramientas para validar, normalizar y resolver convenciones usando directamente el Core Experience API.
 - CLI `noctilux` con `init`, `validate`, `normalize` y `resolve-visual`; incluye scaffold de Experience Artifact y convenciones de proyecto, protección contra sobrescritura y pruebas de instalación externa.
 - Contrato versionado de convenciones de proyecto v1.0.0 y resolución visual determinista con precedencia Noctilux → proyecto → superficie, incluyendo procedencia de valores.
-
-### Añadido
 - Suite común de conformidad para validar el contrato compartido por los adaptadores.
 - Target de tokens Jetpack Compose con tipos nativos y compilación Android verificada en CI.
 - Prueba de instalación desde un proyecto npm externo que valida CommonJS, ESM, CSS, tokens JSON y el preset de Tailwind.

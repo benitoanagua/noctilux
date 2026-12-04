@@ -182,3 +182,28 @@ jobs:
       - name: Compile generated Compose tokens
         working-directory: packages/tokens/targets/compose
         run: gradle --no-daemon assembleDebug
+
+  mcp:
+    name: MCP server integration tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/mcp
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build Noctilux Core package
+        working-directory: packages/core
+        run: npm ci --no-audit --no-fund && npm run build
+
+      - name: Install MCP adapter dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run MCP protocol and stdio tests
+        run: npm test
