@@ -78,7 +78,7 @@ defmodule Noctilux.Experience do
     errors = if is_list(flows), do: errors, else: [%{code: "FLOWS_INVALID", path: "/flows", message: "Flows must be an array."} | errors]
 
     surfaces = if is_list(surfaces), do: surfaces, else: []
-    flows = if is_list(flows), do: flows, else []
+    flows = if is_list(flows), do: flows, else: []
     surface_ids = Enum.map(surfaces, & &1["id"])
     surface_map = Map.new(Enum.filter(surfaces, &object?/1), fn surface -> {surface["id"], surface} end)
     actions = Enum.flat_map(surfaces, fn surface ->
