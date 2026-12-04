@@ -9,7 +9,7 @@ const schema = JSON.parse(fs.readFileSync(path.join(root, "src/contracts/experie
 const source = fs.readFileSync(path.resolve(root, "../../examples/experience/product-management.json"), "utf8");
 
 assert.equal(schema.$schema, "https://json-schema.org/draft/2020-12/schema");
-assert.equal(schema.$id, "urn:noctilux:experience:0.1.0");
+assert.equal(schema.$id, "urn:noctilux:experience:0.2.0");
 
 const artifact = readExperienceArtifact(source);
 const result = validateExperienceArtifact(artifact, schema);
