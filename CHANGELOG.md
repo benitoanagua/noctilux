@@ -9,6 +9,9 @@ Noctilux maneja tres esquemas de versión independientes (paquete, contrato de r
 ## [Unreleased]
 
 ### Añadido
+- CLI `noctilux` con `init`, `validate`, `normalize` y `resolve-visual`; incluye scaffold de Experience Artifact y convenciones de proyecto, protección contra sobrescritura y pruebas de instalación externa.
+
+### Añadido
 - Contrato versionado de convenciones de proyecto v1.0.0 y resolución visual determinista con precedencia Noctilux → proyecto → superficie, incluyendo procedencia de valores.
 
 ### Añadido
