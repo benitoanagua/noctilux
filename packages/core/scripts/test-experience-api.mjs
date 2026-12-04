@@ -137,6 +137,15 @@ assert.deepEqual(resolveExperienceVisuals({ artifact, projectConventions })["pro
 assert.throws(() => resolveSurfaceVisual({
   surface: { id: "invalid-surface", visual: { theme: "other-identity" } }
 }), /Unsupported visual convention/);
+assert.throws(() => resolveSurfaceVisual({
+  surface: { id: "invalid-density", visual: { density: "ultra-compact" } }
+}), /density must be/);
+assert.throws(() => resolveSurfaceVisual({
+  surface: { id: "invalid-tokens", visual: { token_refs: ["color.accent", "color.accent"] } }
+}), /token_refs must be/);
+assert.throws(() => resolveSurfaceVisual({
+  surface: { id: "minimal-surface" }, projectConventions: { schema_version: "2.0.0" }
+}), /validated v1.0.0/);
 assert.throws(() => resolveSurfaceVisual({ surface: null }), /surface object is required/);
 assert.deepEqual(projectConventions.visual.token_refs, ["color.brand"], "resolution does not mutate project conventions");
 
