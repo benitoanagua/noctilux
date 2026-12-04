@@ -22,5 +22,8 @@
       "require": "./dist/index.cjs",
       "default": "./dist/index.js"
     }
+  },
+  "scripts": {
+    "prepack": "npm run build --prefix ../core"
   }
 }
