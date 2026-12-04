@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.cjs",
-  "types": "./src/index.tsx",
+  "types": "./dist/index.d.ts",
   "peerDependencies": {
     "react": ">=18",
     "noctilux": "^0.1.0"
@@ -17,7 +17,7 @@
   "module": "./dist/index.js",
   "exports": {
     ".": {
-      "types": "./src/index.tsx",
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs",
       "default": "./dist/index.js"
