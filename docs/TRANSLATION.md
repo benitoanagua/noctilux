@@ -1,41 +1,35 @@
 # Experience translation and target support
 
-Noctilux separates the portable Experience Artifact v0.2.0 from target-specific materialization. Translators preserve artifact intent and state-machine contracts; renderers materialize a selected flow state. Neither layer executes application business logic.
+Noctilux separates the portable Experience Artifact v0.2.0 from target-specific materialization. Translators preserve artifact intent and state-machine contracts; renderers materialize one selected flow state. Neither layer executes application business logic.
 
-## Implemented translation pipeline
+See the accepted [Platform Architecture Decision](PLATFORM_ARCHITECTURE.md).
 
-### Design Source → Experience Artifact
+## First-class targets
 
-The Core package accepts normalized Design Source v1.0.0 and translates it into the canonical Experience Artifact v0.2.0:
-
-- API: `translateDesignToExperience(options)`
-- Contract: `packages/core/src/contracts/design-source.schema.json`
-- Reference input: `examples/design/product-management.json`
-- Guide: [Design Source → Experience Artifact](DESIGN_TO_ARTIFACT.md)
-
-This is a normalized, tool-agnostic interchange contract, not a native Figma, Sketch or Penpot importer. Unsupported design elements produce diagnostics; the translator does not infer missing journeys, operations, permissions or data bindings.
-
-## Supported implementation targets
-
-| Target | Current capability | Status |
+| Target identifier | Technology | Scope |
 |---|---|---|
-| React | Experience Artifact renderer and integration scaffold | Implemented |
-| Jetpack Compose | Native Kotlin token generation and Android compilation | Implemented |
-| Flutter | Native Dart token generation and Experience renderer | Implemented |
-| Blazor WebAssembly | .NET token library and native Blazor component renderer | Implemented |
+| `flutter-desktop` | Flutter / Dart | Windows, macOS, Linux |
+| `compose-android` | Kotlin / Jetpack Compose | Android only |
+| `uno-wasm` | Uno Platform / .NET / C# | WebAssembly |
 
-The retired Django, Laravel, Phoenix LiveView and Rails adapters have been removed. They all materialized HTML/CSS and duplicated the web target rather than providing distinct native rendering platforms.
+React is legacy during migration, not a first-class target. Phoenix LiveView, Django, Laravel, Rails and standalone Blazor are not supported targets. Do not add new features or scaffolds for them.
+
+## Core contract
+
+The canonical Experience Artifact remains platform-neutral. Shared behavior includes schema validation, flow and transition semantics, presentation-state resolution, token references and structured diagnostics.
+
+Every renderer must consume the canonical artifact, render only declared surfaces/regions/elements/states, expose declared actions to the host without executing business operations, report unsupported semantics explicitly and pass shared conformance fixtures.
+
+## Native implementation boundaries
+
+- **Flutter Desktop:** Flutter widgets and desktop-native keyboard, focus, window, navigation and accessibility behavior. No Android, iOS or web support.
+- **Compose Android:** Jetpack Compose and Android-native lifecycle, navigation, system back, touch and accessibility behavior. No desktop or iOS support.
+- **Uno Platform WASM:** Uno/WinUI controls and XAML-oriented native composition compiled to WebAssembly. Not a Blazor or Razor component renderer.
 
 ## Token generation
 
-`packages/tokens/tokens.json` is the DTCG source of truth. The generator emits CSS variables, flat JSON and Tailwind for web; native Kotlin Compose values; Flutter `Color`, `Duration`, `Cubic`, `BoxShadow` and font-family fallbacks; and Blazor-compatible .NET color strings, dimensions, `TimeSpan`, typed easing/shadow records and font-family fallbacks.
-
-Regenerate from `packages/core` with `npm run generate-tokens`. CI compiles Compose output, analyzes Flutter output and builds the .NET token library.
-
-## Experience scaffolding
-
-The Core package exposes `generateExperienceScaffold({ artifact, target, flowId, currentStateId })` for `react`, `flutter` and `blazor`. Flutter and Blazor scaffolds call their target-native Experience renderers. Both materialize supported elements and declared action transitions, report unsupported semantics and leave host behavior to the consuming application.
+`packages/tokens/tokens.json` remains the canonical DTCG source of truth. Native outputs are generated for Flutter/Dart, Kotlin/Compose and .NET/Uno. CSS, Tailwind and React outputs are legacy compatibility surfaces and must not define the future runtime architecture. Their removal requires a separate dependency/export inventory and migration plan.
 
 ## Application boundaries
 
-Every target leaves these responsibilities to the consuming application: data loading and binding, input validation, authorization, action execution, state lifecycle, routing, persistence and domain behavior. No renderer may invent a fallback transition or silently discard unsupported semantics.
+Data loading and binding, input validation, authorization, action execution, state lifecycle, routing decisions, persistence and domain behavior remain with the consuming application. No renderer may invent a fallback transition or silently discard unsupported semantics.
