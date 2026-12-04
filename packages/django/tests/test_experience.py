@@ -34,7 +34,7 @@ class ExperienceRendererTests(unittest.TestCase):
         self.assertIn("Desk lamp", result["html"])
 
     def test_renders_only_actions_with_outgoing_transitions(self):
-        result = self.render()
+        result = self.render(collections={"product-results": [{"product-name": "Desk lamp"}]})
         self.assertIn('data-nx-action="open-product"', result["html"])
         self.assertNotIn('data-nx-action="retry-products"', result["html"])
         self.assertIn('data-nx-next-state="viewing-product"', result["html"])
