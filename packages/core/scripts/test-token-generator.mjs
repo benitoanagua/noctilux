@@ -53,7 +53,7 @@ for (const match of kotlin.matchAll(/object (Primitive|Semantic|Component) \{([\
   const names = [...match[2].matchAll(/^\s*val ([A-Za-z_][A-Za-z0-9_]*)/gm)].map((item) => item[1]);
   assert.equal(new Set(names).size, names.length, "Compose " + match[1] + " namespace has unique properties");
 }
-assert.ok(kotlin.includes("import androidx.compose.ui.graphics.Color"), "Compose colors use the native Color type");
+assert.ok(kotlin.includes("import androidx.compose.ui.graphics.Color as ComposeColor"), "Compose colors use the native Color type");
 assert.ok(kotlin.includes("Color(0x"), "Compose colors are emitted as ARGB Color values");
 assert.ok(!kotlin.includes("android.graphics.Color"), "Compose output does not leak Android integer colors");
 assert.ok(kotlin.includes("data class ShadowSpec"), "Compose shadows have a typed representation");
