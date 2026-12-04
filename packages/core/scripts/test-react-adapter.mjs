@@ -41,6 +41,9 @@ const reactTypesPath = process.cwd() + "/../react/dist/index.d.ts";
 assert.ok(fs.existsSync(reactEsmPath), "React package includes a compiled ESM entrypoint");
 assert.ok(fs.existsSync(reactCjsPath), "React package includes a compiled CommonJS entrypoint");
 assert.ok(fs.existsSync(reactTypesPath), "React package includes TypeScript declarations");
+const coreCss = fs.readFileSync("dist/noctilux.css", "utf8");
+assert.ok(coreCss.includes('.nx-experience-region[data-nx-layout="grid"]'), "Core CSS includes the Experience Artifact grid layout mapping");
+assert.ok(coreCss.includes('[data-nx-responsive="scroll"]'), "Core CSS includes the Experience Artifact horizontal scroll mapping");
 const reactManifest = JSON.parse(fs.readFileSync("../react/package.json", "utf8"));
 assert.equal(reactManifest.main, "./dist/index.cjs", "React package main points to CommonJS output");
 assert.equal(reactManifest.module, "./dist/index.js", "React package module points to ESM output");
@@ -224,6 +227,23 @@ try {
     mediaSources: {}
   }));
   assert.ok(mount.querySelector('[data-nx-unresolved="media-source"]'), "missing media is represented explicitly, not silently dropped");
+
+  const invalidCollection = translateExperienceToReact({
+    ...rendererProps,
+    collections: { "product-results": [null] }
+  });
+  assert.ok(invalidCollection.diagnostics.some((item) => item.code === "COLLECTION_ITEM_INVALID"));
+
+  const unsupportedLayout = JSON.parse(JSON.stringify(experience));
+  unsupportedLayout.surfaces[0].role = "dialog";
+  unsupportedLayout.surfaces[0].regions[1].layout = { mode: "overlay", responsive: "collapse-secondary" };
+  const unsupportedTranslation = translateExperienceToReact({
+    ...rendererProps,
+    artifact: unsupportedLayout
+  });
+  assert.ok(unsupportedTranslation.diagnostics.some((item) => item.code === "SURFACE_INTERACTION_UNSUPPORTED"));
+  assert.ok(unsupportedTranslation.diagnostics.some((item) => item.code === "LAYOUT_MODE_UNSUPPORTED"));
+  assert.ok(unsupportedTranslation.diagnostics.some((item) => item.code === "RESPONSIVE_RULE_UNSUPPORTED"));
 
   const invalidTranslation = translateExperienceToReact({
     ...rendererProps,
