@@ -99,25 +99,22 @@ export function Modal({ open, onClose, size = "md", children, label, labelledBy,
     const inerted: Array<[HTMLElement, boolean]> = [];
     body.style.overflow = "hidden";
 
-    // Inertiza el contenido exterior sin desactivar el backdrop ni el diálogo.
-    const modalRoot = ref.current?.closest(".nx-modal-root");
-    let ancestor = modalRoot?.parentElement ?? null;
-    while (ancestor) {
-      for (const sibling of Array.from(ancestor.children)) {
-        if (sibling === modalRoot || !(sibling instanceof HTMLElement)) continue;
+    // Inertiza los hermanos a lo largo de la ruta hasta body, sin inertizar el diálogo.
+    let current = modalRoot ?? null;
+    while (current?.parentElement && current.parentElement !== body) {
+      const parent = current.parentElement;
+      for (const sibling of Array.from(parent.children)) {
+        if (sibling === current || !(sibling instanceof HTMLElement)) continue;
         inerted.push([sibling, sibling.inert]);
         sibling.inert = true;
       }
-      if (ancestor === body) break;
-      const nextModalRoot = ancestor;
-      ancestor = ancestor.parentElement;
-      if (ancestor === body) {
-        for (const sibling of Array.from(body.children)) {
-          if (sibling === nextModalRoot || !(sibling instanceof HTMLElement)) continue;
-          inerted.push([sibling, sibling.inert]);
-          sibling.inert = true;
-        }
-        break;
+      current = parent;
+    }
+    if (current?.parentElement === body) {
+      for (const sibling of Array.from(body.children)) {
+        if (sibling === current || !(sibling instanceof HTMLElement)) continue;
+        inerted.push([sibling, sibling.inert]);
+        sibling.inert = true;
       }
     }
 
