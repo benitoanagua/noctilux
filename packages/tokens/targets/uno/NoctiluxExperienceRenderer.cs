@@ -6,10 +6,6 @@ using Microsoft.UI.Xaml.Media.Imaging;
 
 namespace Noctilux.Tokens;
 
-public sealed record ExperienceDiagnostic(string Code, string ElementId, string Message);
-public sealed record ExperienceActionEvent(string ActionId, string TransitionId, string NextStateId, JsonElement? Item = null);
-public sealed record ExperienceFieldChangeEvent(string FieldId, string Value, JsonElement? Item = null);
-
 /// <summary>Native Uno Platform materializer. Creates WinUI/Uno controls, never DOM or Razor components.</summary>
 public static class NoctiluxExperienceRenderer
 {
@@ -94,22 +90,6 @@ public static class NoctiluxExperienceRenderer
         return new ScrollViewer { Content = root };
     }
 
-    public static bool TryResolveAction(JsonElement flow, string stateId, string actionId, out ExperienceActionEvent? result)
-    {
-        var matches = Array(flow, "transitions").Where(transition =>
-            String(transition, "from_state_id") == stateId &&
-            Property(transition, "trigger") is { } trigger &&
-            String(trigger, "type") == "action" &&
-            String(trigger, "action_id") == actionId).ToArray();
-        if (matches.Length != 1)
-        {
-            result = null;
-            return false;
-        }
-        var transition = matches[0];
-        result = new ExperienceActionEvent(actionId, String(transition, "id"), String(transition, "to_state_id"));
-        return true;
-    }
 
     private static UIElement RenderElement(
         JsonElement element,
@@ -152,7 +132,7 @@ public static class NoctiluxExperienceRenderer
                 return input;
             case "action":
                 if (!AvailableActions(flow, stateId).Contains(id)) return new Border();
-                if (!TryResolveAction(flow, stateId, id, out var resolved) || resolved is null)
+                if (!ExperienceTransitionResolver.TryResolveAction(flow, stateId, id, out var resolved) || resolved is null)
                 {
                     onDiagnostic?.Invoke(new("ACTION_TRANSITION_UNRESOLVED", id, "Action must resolve to exactly one declared transition."));
                     return new Border();
