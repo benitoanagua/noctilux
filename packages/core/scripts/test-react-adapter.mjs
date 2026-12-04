@@ -102,6 +102,7 @@ try {
   const trigger = document.createElement("button");
   trigger.textContent = "Open dialog";
   document.body.insertBefore(trigger, mount);
+  trigger.inert = false;
   trigger.focus();
   document.body.style.overflow = "auto";
   let closeCount = 0;
