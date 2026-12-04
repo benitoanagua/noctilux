@@ -6,7 +6,7 @@ static void Check(bool condition, string message)
     if (!condition) throw new InvalidOperationException(message);
 }
 
-var fixturePath = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../tests/conformance/experience-renderer.json"));
+var fixturePath = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../tests/conformance/experience-renderer.json"));
 using var fixture = JsonDocument.Parse(await File.ReadAllTextAsync(fixturePath));
 var root = fixture.RootElement;
 var artifact = root.GetProperty("artifact");
